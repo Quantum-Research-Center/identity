@@ -1,0 +1,439 @@
+\documentclass[aps,pra,reprint,superscriptaddress,nofootinbib]{revtex4-2}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{physics}
+\usepackage{qcircuit}
+
+\begin{document}
+
+\title{Identity Under Noise}
+
+\author{Mithilesh Kumar}
+\email{mithilesh.kumar@krea.edu.in}
+\affiliation{Krea University, Sri City, Andhra Pradesh 517646, India}
+
+\author{Haneen Muhammed}
+\email{haneenmuhammed2005@gmail.com}
+% \affiliation{Institution, City, Country}
+
+\author{Donita Lemek}
+\email{donitalemek@gmail.com}
+% \affiliation{Institution, City, Country}
+
+\author{Fathima Ak}
+\email{fathimaak5555@gmail.com}
+% \affiliation{Institution, City, Country}
+
+\author{Sankhana Suresh}
+\email{sankhanasuresh27@gmail.com}
+% \affiliation{Institution, City, Country}
+
+\date{\today}
+
+\begin{abstract}
+Certifying the overlap between two unknown $n$-qubit quantum states is a fundamental subroutine in quantum information theory, essential for state verification, error mitigation, and variational algorithms. On near-term hardware with restricted connectivity, evaluating the trace inner product $\Tr(\rho\sigma)$ presents a tradeoff between physical decoherence and statistical sampling costs. The standard transversal Bell-state measurement (destructive SWAP) requires $O(n)$ physical routing operations on sparse topologies, leading to an exponential decay in signal fidelity due to gate noise \cite{GarciaEscartin2013destructiveSwap}. Conversely, local randomized measurements (classical shadows) eliminate routing overhead entirely but demand an exponential number of experimental shots to bound statistical variance \cite{Huang2020classicalShadows}. In this work, we formalize this crossover boundary and propose an experimental framework on heavy-hex superconducting architectures \cite{Chamberland2022heavyHex}. By mapping the transition point where physical routing noise overtakes statistical shot noise, we define the practical limits of coherent multicopy interference on near-term hardware.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+The capacity to distinguish, compare, and verify quantum states is a cornerstone of quantum information processing. In the absence of full quantum state tomography (which requires a number of measurements that grows exponentially with the number of qubits), practitioners often target a smaller set of physically meaningful summary quantities. One such quantity is the \emph{state overlap} between two unknown states $\rho$ and $\sigma$, typically expressed as the Hilbert--Schmidt inner product $\Tr(\rho\sigma)$. For \emph{pure} states $\rho=\ket{\psi}\!\bra{\psi}$ and $\sigma=\ket{\phi}\!\bra{\phi}$ this reduces to $\Tr(\rho\sigma)=|\langle\psi|\phi\rangle|^2$, i.e., the squared inner product familiar from introductory quantum mechanics.
+
+Overlap estimation shows up in many beginner-friendly tasks:
+(i) \emph{verification/validation} (did my circuit prepare the intended state?),
+(ii) \emph{error mitigation and benchmarking} (does the output drift with depth?), and
+(iii) \emph{variational algorithms} (estimating objective functions that compare a trial state against a reference).
+
+A standard coherent approach is the SWAP test, which uses an ancilla and a controlled-SWAP (Fredkin) operation to estimate $\Tr(\rho\sigma)$ \cite{Buhrman2001quantumFingerprinting}. Unfortunately, controlled-SWAP gates are not native on today\'s superconducting platforms, and decomposing them into available gates produces deep circuits that exceed the coherence window of noisy intermediate-scale quantum (NISQ) devices \cite{Preskill2018NISQ}.
+
+Two widely used NISQ-era alternatives avoid a controlled-SWAP, but they pay different ``prices'':
+
+\textbf{(1) Destructive SWAP (transversal Bell measurement).} Instead of coherently controlling the SWAP, one measures each qubit pair $(A_i,B_i)$ in the Bell basis and classically combines the outcomes to infer the SWAP expectation value \cite{GarciaEscartin2013destructiveSwap}. This method is sample-efficient (few shots can suffice when noise is low), but it requires \emph{bringing corresponding qubits together}. On hardware with limited connectivity this implies SWAP routing, which increases two-qubit gate count and therefore noise.
+
+\textbf{(2) Randomized measurements / classical shadows.} One avoids any entangling operations between registers $A$ and $B$ by applying random \emph{local} single-qubit rotations followed by computational-basis measurements. From these outcomes one forms unbiased classical estimators (``snapshots'') and computes overlap estimates in post-processing \cite{Huang2020classicalShadows}. This eliminates routing overhead, but the number of experimental shots required to reach a desired precision can grow rapidly with system size \cite{Elben2018randomizedMeasurements}.
+
+The practical question for beginners planning experiments is therefore concrete: \emph{given a specific device topology and noise level, when is it better to spend coherence budget on routing for a destructive SWAP measurement, and when is it better to spend shot budget on randomized measurements?} This paper studies that crossover and outlines an IBM Quantum (heavy-hex) experimental workflow that measures both error mechanisms under a controlled resource budget.
+\section{Theoretical Framework}
+
+\subsection{What quantity is being estimated?}
+
+Throughout this work, the target observable is $\Tr(\rho\sigma)$. A few special cases are worth highlighting because they guide intuition for experimentalists:
+\begin{itemize}
+    \item If $\rho$ and $\sigma$ are pure, then $\Tr(\rho\sigma)=|\langle\psi|\phi\rangle|^2\in[0,1]$.
+    \item If $\rho=\sigma$ (two copies of the same preparation), then $\Tr(\rho^2)$ is the \emph{purity}. Measuring purity is a standard diagnostic for decoherence and noise.
+    \item For mixed states, $\Tr(\rho\sigma)$ is still operationally meaningful, but it is not the same as the Uhlmann fidelity. The methods discussed here estimate $\Tr(\rho\sigma)$ directly.
+\end{itemize}
+
+A key identity used by many overlap-estimation protocols is that the expectation value of the SWAP operator on two registers equals their Hilbert--Schmidt inner product.
+
+\subsection{Destructive SWAP (Transversal Projection)}
+
+Given two states $\rho$ and $\sigma$ residing in separate $n$-qubit registers $A$ and $B$, the overlap can be extracted by measuring the expectation value of the global SWAP operator $\mathbb{S}^{(n)}$ on $A\otimes B$. Intuitively, $\mathbb{S}^{(n)}$ exchanges the two registers: it maps $\ket{x}_A\ket{y}_B$ to $\ket{y}_A\ket{x}_B$. A standard identity then gives
+\begin{equation}
+    \Tr(\rho \sigma) = \Tr\bigl(\mathbb{S}^{(n)} (\rho \otimes \sigma)\bigr) = \langle \mathbb{S}^{(n)} \rangle_{\rho\otimes\sigma}.
+\end{equation}
+
+When we can pair qubits as $(A_i,B_i)$, the operator factorizes as $\mathbb{S}^{(n)}=\bigotimes_{i=1}^n \mathbb{S}_i$, where each $\mathbb{S}_i$ swaps the two qubits in the pair. This is the conceptual reason the protocol is called \emph{transversal}: it reduces an $n$-qubit overlap measurement to $n$ independent two-qubit measurements, plus classical post-processing.
+
+\paragraph{Bell-basis measurement as a SWAP-eigenvalue test.}
+The two-qubit SWAP has eigenvalue $-1$ on the antisymmetric Bell state $\ket{\Psi^-}$ and eigenvalue $+1$ on the three symmetric (triplet) Bell states. Therefore, the SWAP expectation value for a pair can be inferred by measuring whether the pair lands in $\ket{\Psi^-}$.
+
+The circuit in Fig.~\ref{fig:destructive-swap-circuit} maps the Bell basis to the computational basis using a CNOT (control $A_i$, target $B_i$) and a Hadamard on $A_i$, followed by measurement. Under this mapping, the outcome $11$ corresponds to $\ket{\Psi^-}$. Hence
+\begin{equation}
+    \langle \mathbb{S}_i \rangle = 1 - 2 P(|\Psi^-\rangle_i),
+\end{equation}
+where $P(|\Psi^-\rangle_i)$ is the probability of observing $11$.
+
+\paragraph{Practical limitation.}
+On ideal all-to-all connected hardware, all pairs $(A_i,B_i)$ can be measured in parallel. On sparse-connectivity devices, however, additional SWAP gates may be required to physically realize the pairing. Those extra two-qubit gates are exactly what can suppress the measured signal and motivate the crossover analysis in Sec.~III.
+
+\begin{figure}[t]
+\centering
+\[
+\Qcircuit @C=1.0em @R=.7em {
+  \lstick{|A_i\rangle} & \ctrl{1} & \gate{H} & \meter \\
+  \lstick{|B_i\rangle} & \targ    & \qw      & \meter
+}
+\]
+\caption{Bell-basis (destructive SWAP) measurement for a single qubit pair $(A_i,B_i)$. Repeating this transversally for $i=1,\dots,n$ yields an estimator of $\Tr(\rho\sigma)$.}
+\label{fig:destructive-swap-circuit}
+\end{figure}
+
+\subsection{Randomized Measurements (Classical Shadows)}
+An alternative to physical interference is to avoid entangling the two registers altogether and instead reconstruct \emph{classical estimators} of each state from randomized local measurements. In the classical-shadows protocol \cite{Huang2020classicalShadows}, one applies independent single-qubit unitaries and then measures in the computational basis.
+
+Concretely, for each qubit $i$ one draws a random unitary $U_i$ from a simple ensemble (often local Cliffords, or the smaller set $\{I,R_x(\pi/2),R_y(\pi/2)\}$ used in many experiments \cite{Elben2018randomizedMeasurements,Brydges2019probesRenyi}). After applying $U=\bigotimes_i U_i$ and measuring, one obtains a classical bitstring $b\in\{0,1\}^n$. The pair $(U,b)$ is a single experimental ``snapshot''.
+
+The power of the method is that there exists an explicit linear inverse map $\mathcal{M}^{-1}$ such that the random operator
+\begin{equation}
+    \hat{\rho}(U,b) = \mathcal{M}^{-1}\bigl(U^\dagger \ket{b}\!\bra{b} U\bigr)
+\end{equation}
+is an \emph{unbiased} estimator of the true state: $\mathbb{E}[\hat{\rho}] = \rho$. For the common choice of single-qubit Pauli measurements (equivalently, sampling $U_i$ that rotate $X,Y,Z$ into $Z$), this becomes a simple per-qubit formula,
+\begin{equation}
+    \hat{\rho} = \bigotimes_{i=1}^n \left( 3 U_i^\dagger \ket{b_i}\!\bra{b_i} U_i - \mathbb{I} \right).
+\end{equation}
+
+To estimate the overlap, one prepares $\rho$ and $\sigma$ repeatedly, collects $M$ independent snapshots for each, and then computes an empirical cross-correlation such as
+\begin{equation}
+    O = \frac{1}{M^2} \sum_{j,k=1}^M \Tr\!
+    \bigl(\hat{\rho}^{(j)} \hat{\sigma}^{(k)}\bigr).
+\end{equation}
+
+\paragraph{Practical limitation.}
+Randomized measurements trade quantum depth for shot count. No two-qubit gates between $A$ and $B$ are needed, which is ideal for sparse connectivity. However, the estimator variance typically grows rapidly with $n$. For local Pauli measurements, achieving additive precision $\epsilon$ can require $M$ scaling on the order of $3^n/\epsilon^2$ in worst-case settings \cite{Elben2018randomizedMeasurements}, which becomes prohibitive beyond modest system sizes.
+
+
+\begin{figure}[t]
+\centering
+\[
+\Qcircuit @C=1.0em @R=.7em {
+  \lstick{|A_i\rangle} & \gate{U_i} & \meter \\
+  \lstick{|B_i\rangle} & \gate{V_i} & \meter
+}
+\]
+\caption{Unentangled randomized measurement for a single qubit pair. Independent single-qubit unitaries (e.g., $U_i,V_i\in\{I,R_x(\pi/2),R_y(\pi/2)\}$ or local Cliffords) are applied before computational-basis measurement; overlap estimates are formed by classical post-processing of the outcomes.}
+\label{fig:randomized-measurement-circuit}
+\end{figure}
+
+\section{The Crossover Problem on Sparse Topologies}
+
+Current superconducting architectures, including IBM\'s heavy-hex family, deliberately restrict connectivity to reduce unwanted couplings \cite{Chamberland2022heavyHex}. The experimental consequence is that ``logical neighbors'' in an algorithm are often not physical neighbors on the chip. Any protocol that requires pairing qubits across two registers therefore inherits a \emph{routing} problem.
+
+\subsection{Routing overhead for destructive SWAP}
+The destructive SWAP protocol assumes that each pair $(A_i,B_i)$ can be acted on by a CNOT. If $A_i$ and $B_i$ are not adjacent in the coupling graph, the compiler inserts SWAP gates to move quantum information along edges until the required two-qubit interaction is possible. Each SWAP is typically implemented by multiple native two-qubit gates, so the routing cost is often dominated by additional two-qubit operations.
+
+On sparse planar-like graphs, arranging $n$ disjoint pairs can require between $O(\sqrt{n})$ and $O(n)$ SWAPs depending on the embedding and whether the two registers can be placed on parallel paths. Rather than committing to a single asymptotic formula, we treat the compiler-reported quantities---added two-qubit gate count and transpiled depth---as the empirical routing cost.
+
+A simple way to see the effect on the overlap signal is to model each additional two-qubit gate as contributing a constant contraction factor $(1-p)$ to the measured correlator. Then
+\begin{equation}
+    \langle \mathbb{S}^{(n)} \rangle_{\text{noisy}} \approx (1-p)^{G_{2q}}\,\langle \mathbb{S}^{(n)} \rangle_{\text{ideal}},
+\end{equation}
+where $G_{2q}$ is the number of two-qubit gates (including those introduced by routing) in the Bell-measurement layer and any preceding SWAP network.
+
+\subsection{Shot noise for randomized measurements}
+Randomized measurement protocols eliminate inter-register routing entirely: registers $A$ and $B$ can be placed far apart on the device and measured independently. Their cost appears instead as statistical uncertainty. For a fixed shot budget $M$, the estimator has a variance that increases with $n$ (shadow norm growth), so error bars eventually become too large unless $M$ is increased \cite{Elben2018randomizedMeasurements,Huang2020classicalShadows}.
+
+\subsection{Crossover as an experimental design rule}
+The central question is identifying the critical system size $n^*$ (and corresponding device/noise regime) where the root-mean-square error (RMSE) of destructive SWAP, dominated by routing-induced decoherence and two-qubit gate error, intersects the RMSE of the randomized estimator, dominated by shot noise. This crossover depends on the total resource budget (shots $\times$ circuit duration) and on device-specific parameters such as two-qubit error rates, readout error, and coherence times.
+
+\section{Experimental Methodology}
+To empirically map this crossover boundary, experiments are executed on IBM Quantum hardware via Qiskit \cite{Qiskit,IBMQ}. The design goal is to separate (as much as possible) two different contributors to error:
+\begin{itemize}
+    \item \textbf{Coherent/physical error} that grows with transpiled depth and two-qubit gate count (dominant for destructive SWAP when routing is needed).
+    \item \textbf{Statistical error} that shrinks only as the number of shots increases (dominant for randomized measurements when $n$ grows).
+\end{itemize}
+
+\subsection{State preparation families}
+We instantiate non-orthogonal state pairs $\rho(\theta)$ and $\sigma(\theta+\delta)$ across two registers. Beginners can view this as preparing ``the same circuit with slightly different parameters'' so that the true overlap is known analytically (for product states) or can be computed classically at small $n$.
+\begin{enumerate}
+    \item \textbf{Product states (baseline).} Each qubit is prepared by a single-qubit rotation, e.g., $\ket{\psi(\theta)}=\bigotimes_{i=1}^n R_y(\theta)\ket{0}$. These states have a closed-form overlap $|\langle\psi(\theta)|\psi(\theta+\delta)\rangle|^2=\cos^{2n}(\delta/2)$, which makes it easy to validate estimators.
+    \item \textbf{Shallow entangled states (stress test).} We generate correlated states using a constant-depth pattern of CNOT gates (graph-state-like circuits). These instances probe how both protocols behave when multi-qubit correlations amplify the effect of gate noise and readout error.
+\end{enumerate}
+
+\subsection{Protocol 1: destructive SWAP with routing}
+\begin{enumerate}
+    \item Choose two logical registers $A$ and $B$.
+    \item Compile the full circuit (state preparation on both registers + transversal Bell measurement layer) to the target backend at a fixed optimization level.
+    \item Record compiler diagnostics that capture routing cost, such as transpiled depth, number of inserted SWAPs, and total two-qubit gate count $G_{2q}$.
+    \item Execute the circuit for a set of shot counts $M$.
+    \item From each shot, compute the per-pair SWAP eigenvalue (triplet vs $\Psi^-$) and multiply across $i=1,\dots,n$ to form a single-shot estimator of $\langle\mathbb{S}^{(n)}\rangle$. Average over shots to estimate $\Tr(\rho\sigma)$.
+\end{enumerate}
+
+\subsection{Protocol 2: unentangled randomized measurements}
+\begin{enumerate}
+    \item Map $A$ and $B$ to disjoint, low-error regions of the coupling graph to minimize crosstalk.
+    \item For each shot, sample independent random local rotations (e.g., $\{I,R_x(\pi/2),R_y(\pi/2)\}$) for every qubit in both registers.
+    \item Measure all qubits in the computational basis.
+    \item Classically convert each outcome into snapshots $\hat{\rho}$ and $\hat{\sigma}$ and compute the overlap estimator $O$ by cross-correlating snapshots.
+\end{enumerate}
+
+\subsection{Evaluation metrics and beginner-friendly diagnostics}
+We report (i) absolute error against the known theoretical overlap for product-state instances, and (ii) error bars (standard error / bootstrap confidence intervals) as a function of shot count $M$ and transpiled depth. The crossover is defined operationally as the region where, for equal experimental budget, randomized measurements achieve smaller error bars than destructive SWAP after routing.
+
+
+\section{Results}
+
+Both protocols were tested under identical, idealised simulation settings.
+Noise, routing on a sparsely connected architecture and larger registers
+(Secs.~III and~IV) are left for later phases, and real devices will be added
+if access becomes available.
+
+\subsection{Phase I baseline: ideal simulation}
+
+Both protocols were run on the Qiskit Aer simulator (statevector method,
+without noise and with full inter-qubit connectivity). Each register has
+$n=2$ qubits. Every qubit of register A was initialised as
+$R_y(\pi/3)|0\rangle$ and every qubit of register B as
+$R_y(5\pi/6)|0\rangle$, so that $\delta=\pi/2$ and
+\begin{equation}
+  \mathrm{Tr}(\rho\sigma)=\cos^{2n}(\delta/2)=\cos^{4}(\pi/4)=0.25 .
+\end{equation}
+Destructive SWAP was performed on the qubit pairs $(q_0,q_2)$ and $(q_1,q_3)$
+using a CNOT, a Hadamard and measurement in the computational basis. The
+Classical Shadows protocol measures each qubit in a randomly chosen $X$, $Y$
+or $Z$ basis, which is equivalent to the set $\{I,R_x(\pi/2),R_y(\pi/2)\}$
+described in Sec.~IV.C; the overlap is obtained by averaging the per-qubit
+snapshot kernel over all pairs of A and B snapshots. Identical quantum states
+were used for both protocols, and 100 separately seeded trials were run for
+each of the shot numbers $100,200,500,1000,2000,5000$ and $10000$. Errors are
+measured against the reference value $0.25$:
+\begin{equation}
+  \mathrm{MAE}=\frac{1}{T}\sum_{t=1}^{T}\bigl|\hat{O}_t-0.25\bigr|,\qquad
+  \mathrm{RMSE}=\sqrt{\frac{1}{T}\sum_{t=1}^{T}\bigl(\hat{O}_t-0.25\bigr)^{2}},
+\end{equation}
+with $T=100$. The code passed 33 automated tests.
+
+\subsection{Error versus shot count}
+
+\begin{table*}[t]
+\caption{MAE and RMSE of destructive SWAP and Classical Shadows against the
+reference overlap $0.25$ (100 trials per budget, ideal Aer simulation).}
+\label{tab:results}
+\begin{tabular}{rccccc}
+\hline\hline
+ & \multicolumn{2}{c}{MAE} & \multicolumn{2}{c}{RMSE} & RMSE ratio \\
+Shots & SWAP & Shadows & SWAP & Shadows & Shadows/SWAP \\
+\hline
+100   & 0.0810 & 0.1258 & 0.1014 & 0.1646 & 1.62 \\
+200   & 0.0631 & 0.0835 & 0.0755 & 0.1067 & 1.41 \\
+500   & 0.0333 & 0.0456 & 0.0401 & 0.0578 & 1.44 \\
+1000  & 0.0215 & 0.0366 & 0.0278 & 0.0447 & 1.61 \\
+2000  & 0.0169 & 0.0220 & 0.0210 & 0.0296 & 1.41 \\
+5000  & 0.0108 & 0.0159 & 0.0136 & 0.0196 & 1.44 \\
+10000 & 0.0074 & 0.0102 & 0.0097 & 0.0131 & 1.36 \\
+\hline\hline
+\end{tabular}
+\end{table*}
+
+As shown in Fig.~\ref{fig:mae}, the errors of both protocols approximately
+follow the $1/\sqrt{N}$ scaling. As shown in Fig.~\ref{fig:mean}, the mean
+estimates of both protocols stay close to $0.25$ at every shot number, so
+neither protocol shows a visible bias. Destructive SWAP has the lower MAE and
+RMSE at all seven shot numbers; the RMSE of Classical Shadows is $1.36$ to
+$1.62$ times larger (mean $1.47$).
+
+\begin{figure}[t]
+\includegraphics[width=\columnwidth]{mae_vs_shots.png}
+\caption{Mean absolute error versus number of shots (100 trials per budget).
+The dashed line is an illustrative $1/\sqrt{N}$ guide.}
+\label{fig:mae}
+\end{figure}
+
+\begin{figure}[t]
+\includegraphics[width=\columnwidth]{mean_overlap.png}
+\caption{Mean estimated overlap $\pm1$ standard deviation over 100 trials;
+the dashed line is the reference $0.25$.}
+\label{fig:mean}
+\end{figure}
+
+\subsection{Comparison with single-shot statistics}
+
+For destructive SWAP each shot takes the value $+1$ or $-1$ with mean $0.25$,
+so the single-shot standard deviation is $\sqrt{1-0.25^{2}}\approx0.968$ and
+the standard error after $N$ shots is $0.968/\sqrt{N}$. For Classical Shadows,
+evaluating the snapshot kernel exactly for this state pair gives a single-shot
+standard deviation of about $1.37$. The ratio is $\approx\sqrt{2}$, so
+Classical Shadows should need about twice as many shots as destructive SWAP
+for equal accuracy. Table~\ref{tab:theory} shows that the measured RMSE
+follows this prediction; for example, the RMSE of Classical Shadows at $10000$
+shots ($0.0131$) is close to that of destructive SWAP at $5000$ shots
+($0.0136$). With 100 trials, an RMSE is itself uncertain by about
+$1/\sqrt{2\times100}\approx7\%$, so differences of this size at a single shot
+number should not be over-emphasised.
+
+\begin{table*}[t]
+\caption{Measured RMSE against the theoretical standard error.}
+\label{tab:theory}
+\begin{tabular}{rcccc}
+\hline\hline
+ & \multicolumn{2}{c}{SWAP} & \multicolumn{2}{c}{Shadows} \\
+Shots & Theory & Measured & Theory & Measured \\
+\hline
+100   & 0.0968 & 0.1014 & 0.1369 & 0.1646 \\
+200   & 0.0684 & 0.0755 & 0.0968 & 0.1067 \\
+500   & 0.0433 & 0.0401 & 0.0612 & 0.0578 \\
+1000  & 0.0306 & 0.0278 & 0.0433 & 0.0447 \\
+2000  & 0.0216 & 0.0210 & 0.0306 & 0.0296 \\
+5000  & 0.0137 & 0.0136 & 0.0194 & 0.0196 \\
+10000 & 0.0097 & 0.0097 & 0.0137 & 0.0131 \\
+\hline\hline
+\end{tabular}
+\end{table*}
+
+\subsection{Scope of these results}
+
+These results were obtained with an idealised simulation and involve only
+$n=2$ qubits per register and a single pair of product states. They contain
+no gate or measurement noise, no routing on a sparse connectivity graph, and
+no larger registers or entangled states. They therefore neither confirm nor
+refute the crossover between routing noise and shot noise (Sec.~III.C). They
+do provide the ideal benchmark against which the noise-model and
+routing-aware simulations of later phases will be compared.
+
+\section{Discussion and Conclusion}
+\paragraph*{Phase I summary.}
+In ideal simulation with $n=2$, both estimators are unbiased and their errors
+decrease as $1/\sqrt{N}$. Destructive SWAP is statistically sharper by a factor
+of about $\sqrt{2}$ in standard error, in agreement with the single-shot
+variance calculation. The advantage of Classical Shadows is architectural
+(no inter-register gates), which an all-to-all simulator cannot reveal. The
+crossover question therefore remains open and is the subject of the next phase.
+\textit{[To be completed post-experiment. Expected discussion points include the viability of dynamical decoupling during idle routing times, the scaling limits of transversal overlap tests, and guidelines for compiling multicopy variational quantum algorithms.]}
+
+\appendix
+\section{Distinguishing identical quantum states: a quick primer}
+\label{app:distinguish}
+
+The core primitive behind overlap estimation is the question: given copies of two states, are they \emph{the same} or \emph{different}? For pure states $\ket{\psi}$ and $\ket{\phi}$, the overlap
+\begin{equation}
+    \gamma \;\equiv\; \bigl|\langle \psi\,|\,\phi\rangle\bigr|^2
+\end{equation}
+controls how well they can be distinguished: if $\gamma=1$ they are identical (up to a global phase), while smaller $\gamma$ means they are more distinguishable.
+
+If $\ket{\psi}$ and $\ket{\phi}$ are \emph{known} and occur with equal prior probability, the optimal single-copy discrimination error (Helstrom bound) is
+\begin{equation}
+    P_{\rm err}^\star 
+    \,=\, \tfrac{1}{2}\Bigl(1-\sqrt{1-\bigl|\langle \psi\,|\,\phi\rangle\bigr|^2}\Bigr).
+\end{equation}
+In many NISQ workflows, however, the states are not known classically (they come from circuits), so we instead estimate $\gamma$ (or its mixed-state generalization $\Tr(\rho\sigma)$) using experimentally accessible measurements.
+
+\subsection{Why overlap estimation shows up everywhere}
+Overlap estimation is a recurring subroutine in near-term quantum algorithms.
+Examples include: (i) verifying that two state-preparation routines implement the same target, (ii) estimating purities $\Tr(\rho^2)$ (by setting $\sigma=\rho$), which diagnose entanglement and decoherence, (iii) evaluating loss functions in variational compilation and ansatz learning, and (iv) quantum-kernel methods where similarity between data-encoded states is the core primitive.
+In all of these settings, one typically has a circuit description for preparing $\rho$ and $\sigma$ but no efficient classical representation of the output states.
+
+\subsection{The SWAP identity and what is actually measured}
+A key identity is that the two-copy SWAP operator $\mathsf{SWAP}$ on registers $A$ and $B$ satisfies
+\begin{equation}
+    \expval{\mathsf{SWAP}}_{\rho\otimes\sigma} \,=\, \Tr\bigl[(\rho\otimes\sigma)\,\mathsf{SWAP}\bigr] \,=\, \Tr(\rho\sigma).
+\end{equation}
+Thus, estimating $\Tr(\rho\sigma)$ reduces to estimating the expectation value of a fixed observable on two copies.
+For pure states, $\Tr(\rho\sigma)=\bigl|\langle \psi\,|\,\phi\rangle\bigr|^2$ is the usual overlap.
+For mixed states, $\Tr(\rho\sigma)$ is the Hilbert--Schmidt overlap: it is easy to access experimentally but should not be confused with the Uhlmann fidelity $F(\rho,\sigma)$ (which generally requires different measurements or more copies).
+
+This appendix collects the standard circuits and interpretations behind SWAP-based overlap estimation and contrasts them with the ``no-interference'' approach of randomized measurements used in classical shadows.
+
+\subsection{The SWAP test (coherent, ancilla-assisted)}
+The SWAP test estimates the SWAP expectation value, which equals $\Tr(\rho\sigma)$ for two input registers. For pure inputs, $\expval{\mathsf{SWAP}} = \bigl|\langle \psi\,|\,\phi\rangle\bigr|^2$.
+
+\begin{figure}[t]
+\centering
+\[
+\Qcircuit @C=1.0em @R=1.0em {
+\lstick{\ket{0}} & \gate{H} & \ctrl{1} & \gate{H} & \meter \\
+\lstick{\ket{\psi}} & \qw      & \qswap     & \qw      & \qw \\
+\lstick{\ket{\phi}} & \qw      & \qswap \qwx & \qw      & \qw
+}
+\]
+\caption{Standard SWAP test circuit. Measuring the ancilla in $Z$ yields $\Pr(0)=\tfrac{1+\Tr(\rho\sigma)}{2}$.}
+\label{fig:swaptest_circuit}
+\end{figure}
+
+\subsection{Destructive SWAP via Bell-basis measurements (no ancilla)}
+A hardware-friendly alternative is to measure each qubit pair in the Bell basis (a ``destructive SWAP test''). For a single pair, a Bell measurement can be implemented by a CNOT followed by a Hadamard and computational-basis readout.
+
+\begin{figure}[t]
+\centering
+\[
+\Qcircuit @C=1.0em @R=1.0em {
+\lstick{A} & \ctrl{1} & \gate{H} & \meter \\
+\lstick{B} & \targ    & \qw      & \meter
+}
+\]
+\caption{Bell-basis measurement for one pair $(A,B)$. Applied transversally across pairs $(A_i,B_i)$, the resulting parity statistics can be combined to estimate $\expval{\mathsf{SWAP}}$ (and hence $\Tr(\rho\sigma)$), at the cost of routing on sparse connectivity.}
+\label{fig:bellmeas_circuit}
+\end{figure}
+
+\subsection{A more operational view: symmetric vs.
+antisymmetric subspaces}
+Another way to phrase ``are they the same?'' is to ask whether the two-copy state lives in the symmetric or antisymmetric subspace. The projectors are
+\begin{equation}
+    \Pi_{\pm} \,=\, \tfrac{1}{2}(\mathbb{I} \pm \mathsf{SWAP}).
+\end{equation}
+Measuring these projectors yields
+\begin{equation}
+    p_{+} \,=\, \Tr\bigl[\Pi_{+}(\rho\otimes\sigma)\bigr] \,=\, \tfrac{1+\Tr(\rho\sigma)}{2},
+\end{equation}
+\begin{equation}
+    p_{-} \,=\, \Tr\bigl[\Pi_{-}(\rho\otimes\sigma)\bigr] \,=\, \tfrac{1-\Tr(\rho\sigma)}{2}.
+\end{equation}
+For pure states, $p_- = \tfrac{1-\bigl|\langle \psi\,|\,\phi\rangle\bigr|^2}{2}$. In particular, observing an antisymmetric outcome is a \emph{one-sided certificate} that $\ket{\psi}\neq\ket{\phi}$ (it never happens when the states are identical).
+
+\subsection{Scaling to many qubits: transversal pairing}
+When the two registers each contain $n$ qubits, the relevant operator is the global SWAP $\mathbb{S}^{(n)}$ that exchanges registers $A$ and $B$. If one can implement Bell-basis measurements pairwise on $(A_i,B_i)$, then multiplying the per-pair SWAP eigenvalues gives an estimator for $\expval{\mathbb{S}^{(n)}} = \Tr(\rho\sigma)$. This is the basis of the destructive SWAP protocol studied in the main text.
+
+\subsection{Where classical shadows enter (a circuit-level snapshot)}
+Classical shadows avoid any two-register interference: they apply random local unitaries and then measure in $Z$.
+
+\begin{figure}[t]
+\centering
+\[
+\Qcircuit @C=1.0em @R=1.0em {
+\lstick{A_1} & \gate{U_{A_1}} & \meter \\
+\lstick{\vdots} & \vdots & \vdots \\
+\lstick{A_n} & \gate{U_{A_n}} & \meter \\
+\lstick{B_1} & \gate{U_{B_1}} & \meter \\
+\lstick{\vdots} & \vdots & \vdots \\
+\lstick{B_n} & \gate{U_{B_n}} & \meter
+}
+\]
+\caption{Classical shadows: apply random single-qubit rotations $\{U_{A_i}\}$ and $\{U_{B_i}\}$ independently on each register, then measure all qubits in the computational basis and post-process classically to estimate overlap-related quantities.}
+\label{fig:shadows_layer}
+\end{figure}
+
+\subsection{From pure to mixed states}
+For mixed states $\rho$ and $\sigma$, the SWAP-based primitives above estimate the Hilbert--Schmidt overlap $\Tr(\rho\sigma)$. When one specifically wants the Uhlmann fidelity $F(\rho,\sigma)$, additional structure (more copies or different measurements) is generally required; in this work we focus on $\Tr(\rho\sigma)$ because it is directly accessible and is the quantity that cleanly exposes the routing-vs-sampling tradeoff.
+
+\begin{acknowledgments}
+This research was supported by Krea University. We acknowledge the use of IBM Quantum services for this work.
+\end{acknowledgments}
+
+\bibliographystyle{apsrev4-2}
+\bibliography{main}
+% Bibliography is stored in main.bib.
+
+\end{document}

@@ -1,0 +1,195 @@
+\clearpage
+\section{Study IV. When is the extra bit worth keeping?}\label{sec:study4}
+
+\subsection{A comparison with direct measurement}
+We now allow an arbitrary state at the input of the analyzer. We test
+identity with $I/d$ and use the same candidate sites for two experiments.
+In one, a neighboring qubit carries the reference. In the other, we
+rotate and measure the candidate qubit directly. The second option
+shows what we could gain if we were free to change the apparatus.
+
+Use the first $2n$ sites of each path in Fig.~\ref{fig:paths}, for
+$n=1,\ldots,5$. Candidate and reference alternate along the path.
+In the comparison circuit each active pair needs one native two-qubit
+gate. There is no routing. The direct control needs no such gate.
+For a factor $I$ the site contributes a constant one. At each active
+site we draw a fair reference sign, prepare its eigenstate along the
+scheduled axis, and apply the right circuit in Fig.~\ref{fig:swap}.
+The source reports the product of all the reference signs using one
+bit for the whole register. We consider keeping the bit, discarding it
+while using the same comparison parity, and independently flipping
+the reported bit 10\% of the time.
+
+Study~IV starts with the candidate already prepared. The reference
+preparation gates and analyzer are noisy. We fit the sign response of
+each pair using candidate inputs $\ket0,\ket1,(\ket0+\ket1)/\sqrt2$
+and $(\ket0+i\ket1)/\sqrt2$. The pairs act independently, so their
+response matrices combine by tensor product. This holds even when the
+candidate is entangled. We checked three settings ($YY,ZX,XY$) on an
+entangled two-qubit input against a full four-wire simulation on each
+chip. The largest sign discrepancy was below $10^{-12}$ across the
+four noise profiles. Calibration is exact within each simulated model
+and its cost is excluded. We compare equal allocation with the weighted
+schedule of Appendix~\ref{sec:realweights} for both types of measurement.
+
+\subsection{How we judge a schedule}
+For each of the $L=4^n-1$ products $Q\ne I$, use the alternative
+$\rho_Q=(I+.30Q)/d$. Each is at trace distance .15 from the target.
+Only one product average changes in the ideal input. We do not tell the
+test which one. These examples include changes on a single site, changes
+on all sites, and changes invisible to a Bell population measurement.
+
+Use $N=240L$ candidate copies. At five qubits this costs 245,520 runs.
+Under equal allocation every question gets 240 runs. Under weighting
+the total stays fixed. Each setting gives a count of positive signs.
+From the calibrated null probability we calculate a two-sided binomial
+test, allowing probability $.05/(2L)$ in each tail. We reject if any
+count falls in its rejection region. The probability of any false
+alarm is at most .05. Using disjoint sets of copies, we compute the
+probability of detection as one minus the product of the probabilities
+of passing every check. These results use exact binomial sums, with no
+Monte Carlo error. They require stable calibration and independent runs.
+This experiment allows no corrupted batch.
+
+The lowest detection rate asks how well the test works if the fault
+happens to affect its least sensitive question. The average gives all
+$L$ alternatives the same importance. Neither quantity describes every
+state at distance .15. For example, a state may spread its change over
+many small correlations. The general separation result in
+Theorem~\ref{thm:alloc} applies to a different criterion.
+
+\clearpage
+\subsection{A better worst case can cost average performance}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/reference_bit.pdf}
+\caption{The lowest detection probability across the $4^n-1$ changes on
+each high-score path using the archived device model. At each size the
+methods use the same number of candidate copies. The budget grows with
+size. The direct control needs no reference qubits.}\label{fig:reference}
+\end{figure}
+
+\begin{table}[htbp]
+\centering\small
+\caption{Lowest detection percentages at three qubits and 15,120 runs.
+Both weighted columns use their own calibration. The preparation bit
+is recorded correctly in both one-bit columns.}\label{tab:reference}
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+&&&\multicolumn{2}{c}{One bit}&\multicolumn{2}{c}{Direct}\\
+\cmidrule(lr){4-5}\cmidrule(l){6-7}
+Chip & Path & Discard & Equal & Weighted & Equal & Weighted\\
+\midrule
+Sherbrooke & Low    & 3.69 & 71.94 & 80.09 & 86.03 & 86.16\\
+           & Middle & 3.68 & 32.36 & 55.64 & 83.79 & 84.92\\
+           & High   & 3.68 & 38.31 & 59.68 & 76.63 & 79.02\\
+Torino     & Low    & 3.68 & 61.08 & 74.57 & 83.45 & 84.66\\
+           & Middle & 3.68 & 24.70 & 48.66 & 37.03 & 45.49\\
+           & High   & 3.68 & 26.12 & 50.26 & 73.64 & 76.79\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+With ideal hardware at three qubits, either direct measurement or the
+correctly recorded bit gives 90.36\% detection for each change. Losing
+the bit reduces this to the false alarm probability, 3.68\%.
+On the archived models, weighting improved the lowest rate for the
+one-bit method in all 30 combinations of chip, path and size. Its
+average rate fell in 14. Across all 720 simulated designs the largest
+false alarm probability was below 4.50\%.
+
+The four-qubit high-score Sherbrooke path illustrates the cost. At
+61,200 runs equal allocation gave the lowest rate of 4.65\% for $YYYY$
+and an average of 25.04\%. Weighting assigned between 74 and 557 runs
+per question. It raised the lowest rate to 11.35\%, but reduced the
+average to 13.24\%. A 10\% recording error lowered the minimum to
+6.36\%. If a weak detector limits the experiment, changing sites can
+matter more than redistributing runs.
+
+Direct measurement with weighting achieved a higher minimum than the
+weighted one-bit test in 26 of 30 comparisons. The exceptions all
+occurred on the middle Torino path, from one through four qubits.
+This pattern prompted a further experiment.
+
+\clearpage
+\subsection{Where should we read the answer?}\label{sec:relay}
+On Torino the middle path begins with sites 50 and 49. Their recorded
+readout errors are 10.4\% and 2.0\%, respectively. The direct test reads
+the first site. In the Bell circuit the $Z$ answer is read on the second.
+Could we use that detector without preparing a random reference at all?
+
+We added a control after examining Table~\ref{tab:reference}. Rotate
+the candidate into the desired measurement basis. Use a controlled NOT
+to transfer the resulting binary answer to a neighbor initialized in
+$\ket0$ and measure just the neighbor. This works because the gate
+maps $\alpha\ket{00}+\beta\ket{10}$ to
+$\alpha\ket{00}+\beta\ket{11}$. The second bit now has the required
+probabilities. The gate has created a correlation. It has not made an
+independent copy of an unknown state.
+
+\begin{figure}[htbp]\centering
+\begin{minipage}{.44\linewidth}\centering\small\textbf{Read the candidate}
+\[
+\Qcircuit @C=1.2em @R=1em {
+\lstick{50}&\gate{U}&\meter\\
+\lstick{49}&\qw&\qw
+}
+\]
+\end{minipage}
+\begin{minipage}{.49\linewidth}\centering\small\textbf{Read the neighbor}
+\[
+\Qcircuit @C=1.2em @R=1em {
+\lstick{50}&\gate{U}&\ctrl{1}&\qw\\
+\lstick{49:\ \ket0}&\qw&\targ&\meter
+}
+\]
+\end{minipage}
+\caption{Two ways to obtain the same ideal answer. $U$ rotates the
+chosen axis into $Z$. Using the right circuit costs one additional
+two-qubit gate. Related schemes encode an answer redundantly before
+readout \cite{active}. Here we read a single detector.}\label{fig:relay}
+\end{figure}
+
+\begin{table}[htbp]\centering\small
+\caption{Lowest detection percentages on the middle Torino path at
+three qubits and 15,120 runs. Every method uses its own weighted
+allocation. The last column selects the detector before collecting
+the candidate data.}\label{tab:relay}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Model & One bit & Direct & Neighbor & Select by calibration\\
+\midrule
+Ideal & 90.36 & 90.36 & 90.36 & 90.36\\
+Readout only & 52.53 & 45.47 & 82.23 & 82.23\\
+Gate only & 85.75 & 90.36 & 85.75 & 90.36\\
+Snapshot & 48.66 & 45.49 & 78.87 & 78.87\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:relay} separates the benefit of a better detector from
+the cost of the extra gate. Under gate noise alone direct measurement
+wins. Under readout noise alone the neighbor wins. This explains why
+an advantage over a fixed detector need not be a benefit of the
+preparation record itself.
+
+A simple calculation tells us when the extra gate pays for itself.
+Suppose that the direct detector, neighboring detector and transfer
+each independently reverse the intended bit with probabilities
+$r_d,r_n,g<1/2$. The neighbor reports the wrong answer when exactly
+one of transfer and readout fails. Its error is $r_n+g(1-2r_n)$.
+It improves the answer precisely when
+\[
+                   g<\frac{r_d-r_n}{1-2r_n}.
+\]
+For sites 50 and 49 the threshold is about 8.8\%. Here $g$ is the
+chance of a wrong transferred bit for this check. A gate's published
+average error need not equal $g$.
+
+For every site and axis we also chose the larger calibrated response
+relative to its standard deviation at the target, using the direct
+detector in a tie. We then recalculated the schedule. Always using the
+neighbor beat direct readout in only five of the 30 snapshot comparisons.
+Selecting by calibration improved the minimum in 12, tied in 18 and
+exceeded the one-bit method in all 30. This follow-up is exploratory.
+New calibrations are needed to assess how well the choices transfer.

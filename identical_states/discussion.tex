@@ -1,0 +1,60 @@
+\clearpage
+\section{Discussion}\label{sec:discussion}
+The two laboratories in the introduction could have spent a year
+collecting perfectly matching bits and still missed the sign change.
+Before asking how many runs to buy, it helps to name a change that
+would matter to the next experiment and follow it through the proposed
+measurement. Does it affect the raw bits? Does it survive the way we
+summarize them? Could a detector error explain the difference?
+
+\subsection{What can the laboratory change?}
+With only archived SWAP records, start with the four counts. A source
+that draws Bell labels can change 15\% of its recipe and still give
+39 matches per hundred in expectation. The evidence is in the other
+61 comparisons. Saving only the overlap loses that evidence permanently.
+
+With control over the reference source, an additional bit can make
+even a completely uninformative comparison useful. Two preparations
+can have the same density matrix and support different experiments if
+one comes with a classical record. The physical object we give the
+observer then includes both the register and the record. The reference
+construction requires knowledge of the target and the ability to
+implement its two branches. Some branches are rare or hard to prepare.
+
+With control over the detector as well, first try a simpler experiment.
+For a source known to draw Bell labels one can read those labels
+directly or measure $XX,YY,ZZ$ on separate copies. On a noisy chip even
+the choice of which qubit to read can reverse the apparent advantage
+of a method. The Torino comparison illustrates why each proposal needs
+a control with access to the same physical sites.
+
+\subsection{Limits and a hardware test}
+Studies II and III allow one unreliable batch. A drifting detector
+shared by several placements can defeat that guarantee. Study IV
+assumes stable calibrated responses. All studies omit calibration time.
+The two archived calibrations cannot represent all devices.
+Collective, adaptive and distillation methods have different resource
+requirements \cite{povm,restricted,distill}.
+
+A prospective check would fix the selection and allocation rules,
+recalibrate on a later date, then compare interleaved runs on the chosen
+and unchosen detectors. Report time, copies and calibration uncertainty
+alongside the lowest and mean detection rates. This would test whether
+the advantage survives changes in hardware performance.
+
+\section{Conclusion}\label{sec:conclusion}
+Identity is a claim about every possible future measurement. The
+evidence comes from the few measurements we can actually make.
+A credible test explains why those measurements suffice for the target,
+how noise weakens the evidence and which alternatives remain possible
+when the experiment finds no difference.
+
+\subsection*{Data and code availability}
+The project includes Qiskit programs in \texttt{experiments/}, tables in
+\texttt{data/}, instructions in the README and the original study in
+\texttt{phase1/}. We retain its aggregate results. Its raw trials,
+simulation code and 33 reported tests were unavailable.
+
+\smallskip\noindent\textbf{Acknowledgments.}
+The original study acknowledged Krea University and IBM Quantum services.
+The new results use local simulations of archived device models.

@@ -1,0 +1,212 @@
+\clearpage
+\section{Connectivity, routing and overlap error}\label{app:analysis}
+\subsection{Maximum number of simultaneous pairs}\label{sec:capacity}
+Imagine placing the two registers so that every pair in a destructive SWAP
+measurement can interact in one layer. We need one link per pair and cannot use
+any qubit twice. This is a \emph{matching} of the connectivity graph. We count
+each physical link once and allow local gates to change the direction of a
+controlled NOT. The calculation ignores any additional limits on concurrent
+pulses, crosstalk and the cost of preparing the input states.
+
+\begin{center}\small
+\captionof{table}{Connectivity before and after applying the noise screen in Section~\ref{sec:paths}.}
+\begin{tabular}{llrrrrr}
+\toprule
+Chip & Graph & Links & Largest group & Diameter & Isolated & Max.\ pairs\\
+\midrule
+Sherbrooke & Full & 144 & 127 & 26 & 0 & 54\\
+           & Screened & 134 & 121 & 28 & 4 & 52\\
+Torino & Full & 150 & 133 & 27 & 0 & 56\\
+       & Screened & 139 & 129 & 34 & 4 & 53\\
+\bottomrule
+\end{tabular}
+\end{center}
+\smallnote{The largest group consists of mutually reachable qubits. Its diameter is
+the longest shortest path between two of its sites, in links. The matching uses the
+whole graph. On Sherbrooke one of the 52 screened pairs can use the separate
+link between 7 and 8.}
+
+\subsubsection*{How to check that these counts are optimal}
+A list of $h$ disjoint links proves that $h$ pairs fit. For an upper bound, find a
+set $C$ of sites touching every link, called a vertex cover. Each simultaneous
+pair needs a different member of $C$. The file \texttt{data/connectivity.csv}
+gives both lists for every row. They have the same length in each case, proving
+that no larger matching exists.
+
+We split sites into left and right sets by the parity of their grid coordinates
+$x+y$. Every link crosses the split. Starting from unmatched left sites, we follow
+unused links to the right and matched links back to the left. If $Z$ is the set
+reached from these starts, take the left sites outside $Z$ and the right sites in
+$Z$. The program checks every link against this cover and verifies disjointness
+of the proposed pairs.
+
+\subsubsection*{A lower bound when the inputs are already in place}
+Let $d_i$ be the initial shortest distance between the two members of pair $i$.
+Suppose qubit states can move only by swapping neighbors. Each pair must
+become adjacent before its measurement. The sum of excess distances
+$\sum_i(d_i-1)$ over unmeasured pairs falls by at most two per swap, because
+each moved qubit belongs to one pair and moves one edge. Removing a measured
+adjacent pair subtracts zero. Therefore the number of routing swaps obeys
+\[
+ S\ \geq\ \left\lceil\tfrac12\sum_i(d_i-1)\right\rceil .
+\]
+If partners lie in different components, no such route exists. When paths share
+a narrow connection, moving the qubits through it can take more swaps than
+the bound suggests. The next circuit attains the bound on a line.
+
+\clearpage
+\subsection{Minimum number of neighbor swaps on a line}\label{sec:control}
+Start with $A_0,\ldots,A_{n-1},B_0,\ldots,B_{n-1}$ on a line of $2n$ sites.
+Every pair starts $n$ links apart. Move $B_0$ left to sit beside $A_0$, then
+$B_1$ beside $A_1$, and continue in order. For $n=3$ the order changes as follows.
+\[
+\begin{array}{c@{\quad}c@{\quad}c}
+ A_0\, A_1\, A_2\, B_0\, B_1\, B_2
+ &\xrightarrow{\ 2\ \text{swaps}\ }&
+ A_0\, B_0\, A_1\, A_2\, B_1\, B_2\\
+ &&\downarrow\ \text{1 swap}\\
+ && A_0\, B_0\, A_1\, B_1\, A_2\, B_2
+\end{array}
+\]
+At step $i$ the qubit $B_i$ moves $n-1-i$ places. This gives
+$S=\sum_{i=0}^{n-1}(n-1-i)=n(n-1)/2$, exactly the line bound. There is no
+need to restore the order after measurement. Each swap uses three controlled
+NOTs. The Bell measurements use one more per pair. For these circuits each
+controlled NOT compiled to one native entangling gate.
+
+\begin{center}\small
+\captionof{table}{Native two-qubit gate counts on both chips for $n$ qubits per register.}
+\begin{tabular}{lrrrrr}
+\toprule
+Native two-qubit gates & $n=1$ & $n=2$ & $n=3$ & $n=4$ & $n=5$\\
+\midrule
+Basic routing, measured counts & 1 & 11 & 30 & 58 & 95\\
+Interleaving after preparation, $n+3S$ & 1 & 5 & 12 & 22 & 35\\
+Adjacent from the start & 1 & 2 & 3 & 4 & 5\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Figure~\ref{fig:route} compares the resulting errors at fixed execution count.
+On the low-score Torino path at $n=3$, shortening the route lowered RMSE
+from .0203 to .0136, enough to beat shadows at .0190.
+
+\begin{center}\small
+\captionof{table}{Shots at which shadows overtake basic routing under snapshot noise on the low-score paths. Each row uses the same overlap of .25.}
+\begin{tabular}{lrrrr}
+\toprule
+Chip & $n=2$ & $n=3$ & $n=4$ & $n=5$\\
+\midrule
+Sherbrooke & 22,557 & 11,493 & 1,789 & 1,950\\
+Torino & 80,765 & 7,477 & 1,869 & 2,217\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\smallnote{The optimality claim concerns neighbor swaps on a line. It allows neither
+remote operations nor a joint synthesis of routing and measurement.
+Run \texttt{experiments/routing\_analysis.py} to reproduce the new circuits.}
+
+\clearpage
+\subsection{Moments of the all-pairs shadow estimator}\label{sec:moments}
+For the product states in Section~\ref{sec:overlapsize}, the angle between the
+two single-qubit Bloch vectors $x,y$ is $\delta_n$. Write $c=x\cdot y=\cos\delta_n$,
+$t=(1+c)/2$ and $O=t^n=1/4$. Both vectors have length one. The following
+calculation assumes ideal, independent, uniformly random Pauli axes at every
+site in each register.
+
+\subsubsection*{Why a reused record contributes twice to the variance calculation}
+For independent records $X,Y$ let $h(X,Y)$ be their estimated overlap.
+Average all pairs to get $\widehat O=M^{-2}\sum_{j,k=1}^M h(X_j,Y_k)$.
+Write $\mu=E h$, $r(X)=E[h\mid X]-\mu$, $c_0(Y)=E[h\mid Y]-\mu$
+and $w=h-\mu-r-c_0$. The residual $w$ has mean zero given either
+record. Distinct residuals have zero covariance even when they share
+one record. The two individual terms appear $M$ times each in the sum,
+so $a=\mathrm{Var}(r)+\mathrm{Var}(c_0)$ and $b=Ew^2$ in \eqref{eq:mse}.
+
+\subsubsection*{One site gives all four moments}
+For axes $u,v$ and signs $s,z$, the reconstructed single-site operators are
+$(I+3sP_u)/2$ and $(I+3zP_v)/2$. Taking the trace of their product
+gives $h_i=(1+9sz\,\mathbf 1\{u=v\})/2$. The full score is
+$h(X,Y)=\prod_{i=1}^n h_i$. The axes agree with probability $1/3$,
+and $E[sz\,\mathbf 1\{u=v\}]=\sum_j x_jy_j/9=c/9$. Hence
+\[
+ E h_i=t,\qquad E h_i^2=\frac{1+2c+81/3}{4}=7+\frac c2.
+\]
+Fixing the first record gives $E[h_i\mid u,s]=(1+3s y_u)/2$. Squaring and
+averaging uses $E[y_u^2]=1/3$ and $E[s y_u]=c/3$. Thus
+\[
+ E\!\left[E[h_i\mid u,s]^2\right]=1+c/2.
+\]
+Conditioning on the other record gives the same value. Multiplying the local
+moments across sites and using \eqref{eq:mse} gives the exact variance
+$a/M+b/M^2$ with
+\[
+ \boxed{a=2[(1+c/2)^n-O^2],\qquad
+ b=(7+c/2)^n-2(1+c/2)^n+O^2.}
+\]
+At $n=2$ this gives $a=1.875$ and $b=47.0625$. By $n=5$ the values are
+$6.173$ and $20{,}133$. The ideal RMSE at 10,000 shots has risen to .0286.
+
+\subsubsection*{The cost of a fixed accuracy}
+Solving $a/M+b/M^2\leq\epsilon^2$ gives
+\[
+ M\geq\frac{a+\sqrt{a^2+4b\epsilon^2}}{2\epsilon^2}.
+\]
+Here $c=2\exp(-\log(4)/n)-1$, so $n(1-c)$ tends to $2\log 4$.
+The two bases approach $1.5$ and $7.5$ with deviations proportional to
+$1/n$, changing their $n$th powers by constant factors. At fixed positive
+$\epsilon$ the $\sqrt b$ term eventually dominates. The shot cost grows as
+$\Theta((\sqrt{7.5})^n)$ for this estimator and this family of inputs.
+
+\subsubsection*{Where the noisy curves cross}
+Let $B$ be the squared bias of SWAP minus that of shadows and $A$ the difference
+of their leading coefficients in the same order. Using the noisy shadow
+coefficient $b$, the squared RMSE difference times $M^2$ is
+$P(M)=BM^2+AM-b$. SWAP wins where $P(M)<0$. For $B\ne0$ keep real roots
+$(-A\pm\sqrt{A^2+4Bb})/(2B)$ at least one. For $B=0$ use the linear equation,
+or compare constants if $A=0$. Check the sign on either side of each root.
+At $n=5$ on low-score Sherbrooke, interleaving moves the crossing from
+1,950 to 4,184 shots under snapshot noise.
+
+\clearpage
+\subsection{Reported errors and the finite-sample correction}\label{sec:historic}
+The original ideal experiment compared its measured errors with the
+leading large-sample approximations. The archived comparison is reproduced
+below to distinguish those predictions from \eqref{eq:mse}.
+
+\begin{center}\small
+\captionof{table}{The original theoretical and measured RMSE values. The reported shadow theory column retains only the leading variance term.}
+\begin{tabular}{rcccc}
+\toprule
+ & \multicolumn{2}{c}{SWAP} & \multicolumn{2}{c}{Shadows} \\
+Shots & Theory & Measured & Theory & Measured \\
+\midrule
+100   & 0.0968 & 0.1014 & 0.1369 & 0.1646 \\
+200   & 0.0684 & 0.0755 & 0.0968 & 0.1067 \\
+500   & 0.0433 & 0.0401 & 0.0612 & 0.0578 \\
+1000  & 0.0306 & 0.0278 & 0.0433 & 0.0447 \\
+2000  & 0.0216 & 0.0210 & 0.0306 & 0.0296 \\
+5000  & 0.0137 & 0.0136 & 0.0194 & 0.0196 \\
+10000 & 0.0097 & 0.0097 & 0.0137 & 0.0131 \\
+\bottomrule
+\end{tabular}
+\end{center}
+The original shadow theory column uses just $\sqrt{1.875/M}$. Its coefficient
+$1.369$ describes the large-sample limit. The standard deviation of one independent
+pair score is $\sqrt{49-0.25^2}\simeq6.996$. Including reuse gives RMSE $0.1532$ at
+100 shots and $0.0137$ at 10,000. The correction matters most on the first row.
+At large $M$ shadows need about twice as many shots for this pair.
+
+
+\begin{center}
+\includegraphics[width=.94\linewidth]{figures/overlap_size.pdf}
+\captionof{figure}{The original size comparison under snapshot noise at
+10,000 executions. Each register has $n$ qubits. The placements coincide
+at $n=1$. Figure~\ref{fig:route} adds the interleaving control.}
+\end{center}
+For independent product inputs and local measurement errors, the noisy
+shadow kernel also factors. We compute $Eh$, $Eh^2$,
+$E[(E[h\mid X])^2]$ and $E[(E[h\mid Y])^2]$ by multiplying the appropriate
+local moments. The joint density matrix supplies the SWAP probabilities
+without this factorization.

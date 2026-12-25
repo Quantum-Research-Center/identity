@@ -1,0 +1,101 @@
+\clearpage
+\section{How noise changes the number of copies}\label{sec:bounds}
+\subsection{Where to spend the next run}
+For a fixed list of measurements, define
+\begin{equation}\label{eq:V}
+ V^2=\sum_{P\in\pa}\frac{1}{m_P^2g_P^4}.
+\end{equation}
+Small $m_P$ and weak detectors both increase $V$. At the uniformly
+mixed target the exact null variance of $U$ is
+$\sum_P 2/[m_P(m_P-1)g_P^4]$. It lies between $2V^2$ and $4V^2$.
+The bound away from the target is important too. A small false alarm
+probability alone would be easy to achieve by always accepting.
+
+\begin{theorem}[A sufficient budget for any known target]\label{thm:upper}
+Assume independent copies, fixed local Pauli bases and independent
+symmetric detector errors with $0<\eta_{ia}\le1$. Put
+$B_\sigma=\sqrt{d\Tr(\sigma^2)}$ and $0<\delta\le1/2$.
+If $V\le\delta^2/(100 B_\sigma)$, rejecting when $U>2\delta^2$
+has false alarm probability at most $.05$ and detection probability
+at least $.90$ for every $D\ge\delta$.
+\end{theorem}
+The constant is deliberately conservative. This statement follows
+from a variance bound, without any approximation of the sampling
+distribution. The simulations use model-based thresholds for greater
+sensitivity at smaller budgets.
+
+Let $w_b$ be the fraction of the budget assigned to basis $b$ and
+$c_P=\sum_{b:P\preceq b}w_b$. Ignoring rounding, $m_P=Nc_P$.
+To reduce $V$ we minimize $W(w)=NV$ over all fractions, allowing
+the choices of axes at different sites to be correlated.
+
+\begin{theorem}[Allocation for independent detectors]\label{thm:design}
+Define $z_i=\sum_{a=X,Y,Z}\eta_{ia}^{-4/3}$. The optimal fractions
+for minimizing $W$ and the resulting value are
+\begin{equation}\label{eq:w}
+ w_b^*=\prod_i\frac{\eta_{i b_i}^{-4/3}}{z_i},
+ \qquad W_*=\left[\prod_i(1+z_i^3)-1\right]^{1/2}.
+\end{equation}
+\end{theorem}
+The formula gives a deterministic list of run counts. There is no
+need to toss a coin for each site. Assigning $\lceil N_0 w_b^*\rceil+1$
+runs to each basis uses at most $N_0+2\cdot3^n$ copies and ensures
+$V\le W_*/N_0$. Theorem~\ref{thm:upper} therefore applies for
+$N_0\ge100 B_\sigma W_*/\delta^2$.
+
+Why the exponent $4/3$? The uncertainty of a squared difference costs
+four inverse powers of the gain. Differentiating the inverse square
+of the number of runs gives an inverse cube. Balancing the marginal
+improvements gives $4/3$. The extra step in Appendix~\ref{app:design}
+shows that the same balance works when each run serves many questions.
+The earlier inverse-square allocation protected the weakest single
+signal. These two objectives can recommend different schedules.
+
+\clearpage
+\subsection{Can another decision rule use substantially fewer copies?}
+For a uniformly mixed target with perfect detectors, $z_i=3$ and
+$W_*=\sqrt{28^n-1}$. The number 28 has a simple origin. A product
+acting on $j$ qubits is covered by a fraction $3^{-j}$ of the bases
+and costs a factor $9^j$ in \eqref{eq:V}. There are
+$\binom nj3^j$ such products, so the sum is
+$\sum_{j=1}^n\binom nj27^j=28^n-1$.
+
+\begin{theorem}[Fixed schedules, ideal detectors]\label{thm:main}
+Let the target be $I/d$, $d=2^n$, and $0<\delta\le .15$.
+Among deterministic schedules of local $X,Y,Z$ bases on separate
+copies, with unrestricted processing of the full bit strings, the
+minimum number of copies needed for the error probabilities in
+Section~\ref{sec:scope} is
+\[
+                \Theta(28^{n/2}/\delta^2).
+\]
+\end{theorem}
+
+The lower bound allows a test to use the records in any way. Its proof
+constructs a random collection of difficult states for each proposed
+schedule. Directions that are measured very accurately receive little
+weight. One must also check that the resulting matrices are positive
+and far enough from the target. Appendix~\ref{app:lower} supplies these
+steps and states the conditions for extending the lower bound to noisy
+detectors and nonuniform targets. The claim concerns scaling up to
+constant factors as $n$ grows. It gives no numerical minimum at five qubits.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.97\linewidth]{figures/pooled_cost.pdf}
+\caption{Ideal standard deviation at equality relative to pooling
+across bases. All three estimates use two independent halves of a
+balanced schedule. The ratios are analytic, at equal total copies,
+before integer rounding. The vertical axis is logarithmic.}
+\label{fig:cost}
+\end{figure}
+
+\subsection{What changes relative to earlier bounds?}
+For the two-half estimates the squared spreads, after removing the
+common factor $4/N^2$, are $(4^n-1)^3$ for one separately measured
+product per run, $30^n-3^n$ for combining squares within bases
+\cite{adly}, and $28^n-1$ for pooling before multiplication.
+This comparison isolates the improvement due to pooling. Using all
+distinct pairs improves a constant further. None of these fixed
+designs competes in copy scaling with the best randomized schedule
+in \cite{adly}. Their appeal is that a laboratory can specify the exact
+list of settings and tolerate any state chosen in response to that list.

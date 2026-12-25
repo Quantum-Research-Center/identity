@@ -1,0 +1,243 @@
+\clearpage
+\section{What a preparation record can reveal}\label{app:reference}
+\subsection{Recognition and tomography}
+Write $d=2^n$. Any fixed experiment on one candidate and a known
+reference gives probabilities linear in the candidate density matrix.
+This remains true if we include the preparation record. Suppose that
+two distinct states give identical answers. Their difference $H$ is a
+nonzero traceless Hermitian matrix invisible to the measurements. If
+$\sigma$ has strictly positive eigenvalues, $\sigma+tH$ is a state for
+$|t|\|H\|_\infty<\lambda_{\min}(\sigma)$. Any such $t\ne0$ defeats
+recognition. Conversely, knowing the entire state settles identity.
+This argument about exact probabilities uses the geometry of membership
+problems \cite{membership}. It does not equate the copy costs of testing
+and estimation or cover joint measurements on several candidate copies.
+
+\subsection{The complete Bell record}
+Let $P$ range over products of $I,X,Y,Z$ and put $r_P=\Tr(P\rho)$,
+$u_P=\Tr(P\omega)$ for independent inputs. The two Bell bits $a,b$
+give signs $(-1)^a,(-1)^b$ for $X\otimes X,Z\otimes Z$. Their product
+is the negative of the $Y\otimes Y$ sign. For each $P$ form $s_P(y)$
+by multiplying the appropriate signs across pairs, using $1$ for $I$.
+Thus $\mathbb E s_P=r_Pu_P$. Each sign is a distinct parity of bits
+up to an overall sign. The $d^2$ functions are therefore orthogonal
+under the uniform law on the $d^2$ bit strings. Expanding in this basis,
+\begin{equation}\label{eq:belllaw}
+ p(y\mid\rho,\omega)=d^{-2}\left[1+\sum_{P\ne I}s_P(y)r_Pu_P\right].
+\end{equation}
+This is the familiar auxiliary state method \cite{universal,jiang}.
+When $\omega=I/d$ the entire record is uniform. For a two-qubit Bell
+label only $XX,YY,ZZ$ can have nonzero means besides the identity.
+Even keeping the full reference label leaves twelve averages invisible.
+
+\subsection{One bit with a prescribed average reference}\label{sec:flagproof}
+\begin{theorem}\label{thm:flag}
+For every known $n$-qubit target $\sigma$ there is an ensemble of at
+most two states averaging to $\sigma$ such that ideal pairwise Bell
+results and the ensemble label distinguish $\sigma$ from every other
+candidate. One fixed ensemble suffices for all runs. Zero bits cannot
+suffice in general for this measurement.
+\end{theorem}
+\begin{proof}
+Let $\Pi$ project onto the support of $\sigma$, the span of eigenvectors
+with positive eigenvalues. Let $\mathcal V$ contain the nonidentity
+Pauli products with $\Pi P\Pi\ne0$. Choose a unit vector $v$ in this
+support with $\bra vP\ket v\ne0$ for every $P\in\mathcal V$.
+Each excluded equality is the zero set of a nonzero real quadratic
+polynomial on the support. The finite union has measure zero. One
+can draw a continuous random vector on the support, normalize it and
+check the finitely many inequalities.
+
+Write $\phi=\ket v\bra v$. With probability $p$ send $\phi$ and
+otherwise send $\omega_0=(\sigma-p\phi)/(1-p)$. This works whenever
+\[
+ 0<p<1,\qquad p\leq p_*=\frac{1}{\bra v\sigma^{-1}\ket v}.
+\]
+The inverse acts on the support. Conjugating $\sigma-p\phi$ there by
+$\sigma^{-1/2}$ gives the identity minus a rank-one matrix of norm $p/p_*$.
+
+If the marked record probabilities match those for the target,
+\eqref{eq:belllaw} forces $\Tr(PH)=0$ on $\mathcal V$ for $H=\rho-\sigma$.
+In the expansion $H=d^{-1}\sum_{P\ne I}\Tr(PH)P$ all remaining terms
+vanish on compression to the support. Hence $\Pi\rho\Pi=\sigma$.
+This accounts for the full trace of $\rho$. Its complementary diagonal
+block is zero by positivity. Every two-dimensional principal minor
+across the two blocks then forces the corresponding cross entry to
+vanish. Thus $\rho=\sigma$. The uniform reference in \eqref{eq:belllaw}
+proves the zero-bit obstruction.
+\end{proof}
+
+For Section~\ref{sec:anytarget}, the probabilities of $\phi$ in Bell
+order are $(1/3,1/3,1/3,0)$. Consequently
+\[
+ p_*=\frac{3}{1/.55+1/.25+1/.15}=\frac{99}{412}>.20 .
+\]
+The other state $\omega_0$ cancels the off-diagonal entries of the
+marked branch in the average. Preparing it may require a new circuit.
+Changing a label on an existing Bell recipe cannot do this.
+
+\subsection{What finite accuracy buys us}
+Let $r$ be the rank of $\sigma$, $u_P=\Tr(P\phi)$ and let $e_P$ bound
+the absolute gap of the true marked means from the target. Write
+\[
+ a=\sqrt{\frac{r}{d}\sum_{P\in\mathcal V}\frac{e_P^2}{u_P^2}}.
+\]
+Then $\|\Pi H\Pi\|_1\le a$. Indeed only terms in $\mathcal V$
+contribute. Pauli orthogonality bounds the Frobenius norm of their
+sum with the $1/d$ normalization by
+$(\sum_{P\in\mathcal V} e_P^2/u_P^2)^{1/2}$. Compression cannot
+increase this norm and the trace norm costs at most another $\sqrt r$.
+The mass $\ell=\Tr[(I-\Pi)\rho]$ is at most $a$. Factoring the cross
+block as $\Pi\sqrt\rho\,\sqrt\rho(I-\Pi)$ bounds its trace norm by
+$\sqrt{(1-\ell)\ell}$. The triangle inequality now gives
+\[
+ D\leq\min\{1,a+\sqrt a\},\qquad
+ D\leq\min\{1,a/2\}\quad\text{if }r=d .
+\]
+With known ideal target means and $m>0$ independent marked shots,
+take $e_P$ equal to the observed absolute gap plus
+$\sqrt{2\log(2|\mathcal V|/\alpha)/m}$ simultaneously with confidence
+$1-\alpha$ \cite{hoeffding}. This holds conditional on the number
+marked when marks are generated independently. No marked shots give
+no such bound. Small $p$ or $|u_P|$ can make the bound impractical.
+The square-root loss at a boundary is real. Relative to $\ket0$,
+$\sqrt{1-x}\ket0+\sqrt x\ket1$ changes the $Z$ mean by $2x$ at
+trace distance $\sqrt x$.
+
+\clearpage
+\subsection{The best worst-case separation with one noisy bit}\label{sec:optimal}
+The target is $I/d$. A publicly known setting selected independently
+of the inputs specifies any binary ensemble with average $I/d$
+\emph{for each setting}. Its label is independently reversed with
+probability $f\in[0,1/2]$. The only quantum measurement is the fixed
+Bell analyzer. A random pattern of bit flips is added to its output,
+independently of inputs, setting and preparation bit. Correlations
+within this pattern are allowed. The resulting law preserves a uniform
+output and multiplies each coefficient in \eqref{eq:belllaw} by
+$\lambda_P$, the mean sign picked up by $s_P$ under the flips.
+
+For the complete record $z$ (setting, received bit and Bell outcomes)
+measure separation by Pearson's chi-square divergence
+\[
+ J(\rho)=\sum_{z:\,p_0(z)>0}
+     \frac{[p_\rho(z)-p_0(z)]^2}{p_0(z)},\qquad p_0=p_{I/d}.
+\]
+It measures squared changes relative to baseline probabilities.
+Related criteria appear in restricted testing and experimental design
+\cite{restricted,fisher,designopt}. Our objective concerns one run.
+It makes no claim about optimal copy complexity or finite-sample power.
+
+\begin{theorem}\label{thm:alloc}
+For $0<\delta\leq1/2$ and nonzero $\lambda_P$, the largest possible
+minimum of $J(\rho)$ over $D(\rho,I/d)\geq\delta$ is
+\begin{equation}\label{eq:optimal}
+ \frac{4\delta^2(1-2f)^2}{\displaystyle\sum_{P\ne I}|\lambda_P|^{-2}} .
+\end{equation}
+If a $\lambda_P$ vanishes the best minimum is zero.
+\end{theorem}
+\begin{proof}
+Fix a setting. Let $\tau_j$ denote the prepared states with probabilities
+$p_j$ and $u_{jP}=\Tr(P\tau_j)$. Since $p_j\tau_j\le I/d$,
+$d p_j\Tr(\tau_j^2)\le 1$ for each nonempty branch. Pauli orthogonality
+gives a total budget
+\[
+ \sum_{P\ne I}\sum_j p_j u_{jP}^2
+   =d\sum_j p_j\Tr(\tau_j^2)-1\le1.
+\]
+For every $P\ne I$, $u_{jP}$ has mean zero. Write $p$ for the
+probability of a one, $p'=f+(1-2f)p$, and $T$ for the received bit.
+The variance of $\mathbb E[u_{jP}\mid T]$ is the original variance times
+\[
+ (1-2f)^2\frac{p(1-p)}{p'(1-p')}\le(1-2f)^2 .
+\]
+Indeed $u_{jP}$ is a multiple of $j-p$ for nonconstant bits and
+$\operatorname{Cov}(j,T)=(1-2f)p(1-p)$. Constant bits contribute zero.
+The inequality uses $p'(1-p')\ge p(1-p)$.
+
+Average these conditional second moments over settings to obtain
+$a_P$. Then $\sum a_P\le(1-2f)^2$. Orthogonality in
+\eqref{eq:belllaw} gives $J=\sum_{P\ne I}\lambda_P^2 a_P r_P^2$.
+For every $Q\ne I$ the state $\rho_Q=(I+2\delta Q)/d$ has distance
+$\delta$ and gives $J=4\delta^2\lambda_Q^2a_Q$. By the total budget
+the smallest $\lambda_Q^2a_Q$ is at most
+$(1-2f)^2/\sum_{P\ne I}|\lambda_P|^{-2}$. An erased direction gives
+zero directly.
+
+For equality choose $P$ with probability $w_P$ in
+\eqref{eq:allocate}, prepare $(I\pm P)/d$ with equal probabilities
+and send its sign. Then $a_P=(1-2f)^2w_P$. All coefficients of
+$r_P^2$ in $J$ coincide. Finally
+$\sum_{P\ne I}r_P^2=d\Tr[(\rho-I/d)^2]\ge4D^2$ by the trace and
+Frobenius norm inequality. The states $\rho_Q$ attain equality.
+\end{proof}
+
+For Bell mixtures only, a single unbalanced question also reaches
+the analogous three-direction optimum when the bit is perfect and
+the visibilities are equal. Asking whether the reference was $\Phi^+$
+gives conditional means of magnitudes $1$ and $1/3$ for each of
+$XX,YY,ZZ$. Their second moments are all $1/3$. At $0<f<1/2$ the
+variance multiplier in the proof is strictly smaller than $(1-2f)^2$
+for this bit. Rotating among three balanced questions then gives
+strictly better worst-case separation.
+
+\subsection{From a physical calibration to a shot schedule}\label{sec:realweights}
+For setting $P$ keep the single sign of Section~\ref{sec:direction}.
+Its calibrated mean is $b_P+\sum_{Q\ne I} A_{PQ}r_Q$. At $I/d$ the
+two probabilities are $(1\pm b_P)/2$. Substitution into $J$ gives
+\[
+ R_{PQ}=\frac{A_{PQ}}{\sqrt{1-b_P^2}},\qquad
+ J_{\rm sign}=\|W r\|_2^2,\qquad W=\operatorname{diag}(\sqrt{w_P})R .
+\]
+Here $r$ is the vector of nonidentity averages. We use
+$w_P\propto |R_{PP}|^{-2}$, then round to integer counts by distributing
+leftover runs to the largest fractional remainders. This implements the
+optimal rule for the diagonal model up to rounding. We evaluate the
+full response even when there are off-diagonal entries.
+
+To check the approximation set $E=W-\operatorname{diag}(W_{PP})$.
+Let $c,h$ be its maximum absolute column and row sums. The smallest
+squared singular value of $W$ is bounded below by
+$(\min_P|W_{PP}|-\sqrt{ch})_+^2$ and above by the smallest squared
+column norm. The lower bound uses the triangle inequality and
+$\|E\|_{\mathrm{op}}\le\sqrt{ch}$. The upper bound tests every
+coordinate vector. Multiplying both bounds by $4\delta^2$ also brackets
+the minimum separation at $D\geq\delta$ for $0<\delta\le1/2$, using
+the alternatives in Theorem~\ref{thm:alloc}. For the 30 weighted
+snapshot designs using a perfect bit the lower bound was always at
+least 99.8\% of the upper. This checks the sensitivity of the chosen
+designs. It does not establish optimality among general noisy circuits.
+
+\subsection{How many runs could be needed?}
+Under Theorem~\ref{thm:alloc} let $J_*$ denote \eqref{eq:optimal}
+and suppose $J_*>0$. Assume independent runs and a schedule fixed
+before seeing any candidate data. For a false alarm limit $\alpha$ and
+miss probability at most $\beta$ with $\alpha+\beta<1$, any such
+one-bit scheme needs at least
+\[
+ N\ge \frac{\log[1+4(1-\alpha-\beta)^2]}{J_*}.
+\]
+Indeed, apply the upper bound in the proof of Theorem~\ref{thm:alloc}
+to the average of the $N$ designs. Some single alternative $\rho_Q$
+has average per-run divergence at most $J_*$. For this alternative the
+joint divergence satisfies $1+J_{\rm joint}=\prod_i(1+J_i)\le e^{NJ_*}$
+by factorization of the likelihood ratio. Rejection probabilities must
+differ by at least $1-\alpha-\beta$. By Cauchy--Schwarz the largest
+event difference is at most $\sqrt{J_{\rm joint}}/2$.
+
+For a sufficient budget use the schedule in \eqref{eq:allocate}
+and give setting $P$ exactly $\lceil N_0w_P\rceil$ runs. Let
+$L=d^2-1$. It suffices to choose
+\[
+ N_0>\frac{L}{J_*}
+ \left(\sqrt{2\log(2L/\alpha)}+\sqrt{2\log(2/\beta)}\right)^2 .
+\]
+For setting $P$ multiply the absolute sample mean of its corrected sign
+by the square root of its run count. Reject if any result exceeds
+$\sqrt{2\log(2L/\alpha)}$. Under equality the means are zero, so
+Hoeffding's inequality and the union bound control false alarms.
+Under the alternative the sum of the squared, count-scaled true
+means is at least $N_0J_*$. At least one scaled magnitude is
+$\ge\sqrt{N_0J_*/L}$, giving the stated miss bound by concentration on
+that one setting. Rounding adds fewer than $L$ runs. The gap between
+these necessary and sufficient budgets remains open here. Study~IV
+uses exact binomial tails for specific alternatives.

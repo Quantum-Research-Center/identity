@@ -1,0 +1,123 @@
+\section{How we modeled the experiments}\label{sec:model}
+
+\subsection{What we count and what we simulate}
+One circuit run ends with a set of measured bits. We group the runs
+according to which source we used. We refer to each of these groups
+as an \emph{arm} of the comparison. A setting specifies a circuit,
+its measurement choices and the physical qubits it uses. With two arms,
+$S$ settings and $m$ runs per setting in each arm, the total is $N=2Sm$.
+The overlap experiment instead counts $M$ runs, each preparing both
+registers. Some comparisons consume two source copies per run and others
+need an extra reference state. Equal numbers of runs need not cost the
+same amount of device time.
+
+We used the Qiskit Aer simulator with two records of how IBM chips
+performed on 26 February 2025 \cite{ibm}. A record, or \emph{snapshot},
+lists which physical qubits can interact and how accurately the gates
+and detectors worked at calibration. This use of snapshot refers to the
+chip, separate from the individual measurement records used in classical
+shadows. Sherbrooke directly supports a two-qubit gate called echoed
+cross-resonance (ECR). Torino uses a controlled phase gate (CZ). The
+compiler translates each experimental circuit into the gates the chip
+can perform. A barrier between preparation and analysis prevents it from
+cancelling a preparation against its inverse.
+
+\begin{table}[htbp]
+\centering\small
+\caption{We apply four noise models to the same compiled circuit to separate
+what happens during the gates from what happens at readout.}\label{tab:models}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Model & What can go wrong\\
+\midrule
+Ideal & Every gate and detector works perfectly.\\
+Readout only & Each detector can confuse zero and one. We use the two
+error probabilities recorded for that physical site.\\
+Gate only & After each two-qubit gate there is a 2\% chance that its
+pair loses all information, becoming the uniform mixture $I/4$,
+independent of the remaining qubits.\\
+Snapshot & Aer uses the recorded errors for individual gates and models
+loss of energy and phase information during them. We then apply the
+readout error of each final detector once.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+For each model in Table~\ref{tab:models}, the simulator calculates the
+probabilities of all possible bit strings.
+For the Bell studies we draw random counts from these probabilities.
+We use the whole bit string, so two answers extracted from one run
+remain related. We repeat each such experiment 2,000 times. Each
+repetition of the whole experiment is a \emph{trial}. If detection occurs
+in half the trials, the estimated rate has a standard error of about
+1.12 percentage points. The error curves for overlap and the detection
+probabilities for the many-qubit phase experiment and Study~IV use
+the model probabilities directly.
+
+For reproducibility we used Qiskit 2.6.3, Aer 0.18.4 and IBM Runtime
+0.53.0 with \texttt{FakeSherbrooke} and \texttt{FakeTorino}. Compilation
+used basic routing, optimization level 1 and seed 241219.
+
+\subsection{Connectivity, calibration and placement}\label{sec:paths}
+We used sites 0 through 4 of Sherbrooke for the two-qubit comparison and
+the first overlap calculation. Each arrow below points from the first to the second input of an ECR gate.
+\[
+ \boxed{0}\ \longleftarrow\ \boxed{1}\ \longrightarrow\ \boxed{2}\
+ \longleftarrow\ \boxed{3}\ \longleftarrow\ \boxed{4}.
+\]
+For the size studies we selected physical paths on both chips before
+evaluating the tests. Following the principle of noise-aware mapping
+\cite{mapping,hex}, we excluded gates with reported error at least 15\%
+and sites with readout error at least 25\%. These cutoffs are study
+choices. We scored each sequence $P$ of connected sites by
+\begin{equation}\label{eq:path}
+ C(P)=\sum_{i\in P}r_i+\sum_{\{i,j\}\ {\rm along}\ P}e_{ij},
+\end{equation}
+where $r_i$ is the readout error and $e_{ij}$ is the smaller available
+gate error on a link. This score is only a way to choose sites. The
+simulation then applies the individual error model every time the
+circuit uses a gate, including repeated uses of the same link.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.98\linewidth]{figures/chip_maps.pdf}
+\caption{Physical sites and selected ten-site paths. Squares indicate starting
+sites. Darker unselected sites have larger readout errors, with shading
+capped at 12\%. Faint links failed the screen. Overlapping paths are offset
+slightly. Appendix~\ref{app:graphs} gives all qubit IDs and gate directions.}
+\label{fig:paths}
+\end{figure}
+
+Counting a path and its reversal once, we found 921 ten-site paths without repeated sites
+on Sherbrooke and 907 on Torino. We selected the minimum, median and
+90th percentile scores on each chip (Fig.~\ref{fig:paths}). We call these
+paths low, middle and high. Each begins at the lower numbered endpoint.
+Shorter circuits start at the same endpoint and stop earlier. A path
+with a low total score can still have a poor detector near the beginning.
+
+Routing may leave a qubit at a different physical site from where it
+started. We tracked its final location to use the right detector error. As a check, we compared each compact simulation with
+200,000 shots of a reordered five-site circuit on the full backend noise
+model. The largest differences in event probabilities were .00567 on
+Sherbrooke and .00574 on Torino. This checks that simulating a small
+region reproduces the larger simulation. Checking it against a real
+processor requires a hardware experiment.
+
+\subsection{Decision thresholds and comparisons}
+For each test we allow a 5\% chance of a false alarm ($\alpha=.05$).
+Studies II and III compare two samples and allow for one bad batch.
+Study IV uses a separately calibrated prediction for a known target
+and assumes each batch works as calibrated.
+We accept proximity if the upper distance bound is at most .10. We call
+the fraction of trials that detect a particular change the estimated
+\emph{power}. To measure the effect of a lost batch, we set the largest
+observed gap across batches to zero and repeat the decision. We call
+this \emph{masking}. For a worst-case false alarm we instead raise one
+weak batch to the largest possible score.
+
+These guarantees apply to a test and budget chosen in advance. Looking
+repeatedly at accumulating data and stopping when a difference first
+appears would require a different threshold. The simulation holds the
+error rates fixed. It omits interference between concurrent gates, loss
+of information during extra waiting time, transitions outside the two
+qubit levels and drift between runs.

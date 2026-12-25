@@ -1,0 +1,184 @@
+\clearpage
+\section{A test based on how the sources disagree}\label{sec:theory}
+
+\subsection{One circuit can answer several questions}
+Keep the physical comparison unchanged. In one experiment draw a pair
+from the candidate and an independent pair from the target. In a second
+experiment draw both pairs independently from the target. We want to know
+whether replacing the first source makes any difference. We do not use
+the preparation labels when we analyze the measurements.
+
+Call the first pair $A_0,A_1$ and the second $B_0,B_1$. Apply the right
+circuit in Fig.~\ref{fig:swap} to $A_0,B_0$ and again to $A_1,B_1$.
+This gives four bits $a_0,b_0,a_1,b_1$. The usual SWAP calculation
+keeps one sign. We can also ask two questions of those same four bits.
+
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Compare these bits & If they agree & If they differ\\
+\midrule
+$a_0$ and $a_1$ & Same Bell sign & Different Bell signs\\
+$b_0$ and $b_1$ & Same Bell letter & Different Bell letters\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Why does this work? The first bit of each Bell measurement tells us
+whether the two qubits would agree in the $X$ basis. Combining the two
+bits asks whether the $X$ agreement within pair $A$ is the same as
+within pair $B$. To see this, represent a reading by $+1$ or $-1$.
+Multiplying the four readings in either order gives the same answer,
+\[
+ (X_{A_0}X_{B_0})(X_{A_1}X_{B_1})
+   =(X_{A_0}X_{A_1})(X_{B_0}X_{B_1}).
+\]
+Each product on the right is fixed by the sign of its Bell state. The
+second bits do the same for $Z$, which tells us the letter. Thus an
+ideal measurement can tell us how two labels differ without revealing
+either label individually. For example, $\Phi^+$ paired with $\Phi^-$
+gives a difference in sign only, as does $\Psi^-$ paired with $\Psi^+$.
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=.96\linewidth]{figures/bell_counts.pdf}
+\caption{How the 100 expected comparisons divide up for the two recipes
+in Table~\ref{tab:inputs}. Both give 39 matches. The other 61 results
+have a different composition. These are ideal expectations, so no
+sampling fluctuations are shown.}\label{fig:counts}
+\end{figure}
+
+Consider just the second column of Fig.~\ref{fig:counts}. For two target
+draws, the labels differ only in sign with probability
+$2(.55)(.25)+2(.15)(.05)=.29$. With one candidate draw, the probability
+is $.60(.25)+.10(.55)+.20(.05)+.10(.15)=.23$. The missing six cases per
+hundred reappear as four extra letter differences and two extra cases in
+which both features differ. Counting matches alone discards the change.
+
+There are two distinct ways to obtain one number here. We can keep the
+ordinary SWAP sign, or we can count only exact label matches. Those
+random variables differ on individual runs. Their averages both equal
+overlap for ideal Bell mixtures. For either one-number record,
+$D_{\mathcal C}=0$ in our example. Keeping the four categories makes
+$D_{\mathcal C}=.06$, the largest change in probability we can see by
+grouping those categories. The actual distance remains .15. We test
+all three ways of counting under noise in Section~\ref{sec:rescore}.
+
+\subsection{When does the reference hide information?}
+The reference itself can make a comparison uninformative. Imagine that
+the target chooses each Bell label with probability $1/4$. Whatever the
+candidate sends, each of the four ways of agreeing or disagreeing then
+has probability $1/4$. Even retaining all four counts cannot identify
+the candidate in this case.
+
+There is a simple test for deciding in advance whether a known reference
+will work. Assign $+1$ to a plus sign and $-1$ to a minus sign. Likewise
+assign $+1$ to $\Phi$ and $-1$ to $\Psi$. For a source with probabilities
+$p$, let $s(p)$ be the mean sign, $\ell(p)$ the mean letter value and
+$b(p)$ the mean of their product. These three averages determine the
+four probabilities. For example,
+\[
+ p_{\Phi^+}=\frac{1+s(p)+\ell(p)+b(p)}4 .
+\]
+We can read the average sign agreement from the four counts by adding
+the fractions with equal signs and subtracting the fractions with different
+signs. Since the sources draw independently, the result is $s(p)s(q)$.
+The other two results are $\ell(p)\ell(q)$ and $b(p)b(q)$.
+
+\textbf{The reference must have a nonzero average for each of these three
+quantities to identify every candidate mixture.} When all three are
+nonzero, division recovers all three candidate averages. If one is zero,
+the corresponding product vanishes for every candidate. Two mixtures
+can then differ in that average alone and produce the same four counts
+(Appendix~\ref{sec:xorproof}).
+
+This is where a known reference helps. Comparing two copies of the
+candidate gives $s(p)^2$, which is .16 for either $s(p)=.40$ or
+$s(p)=-.40$. Recovering a sign from such data requires extra information,
+as in work on Bell sampling \cite{graph}. Comparing with a reference
+of known mean $.40$ gives $+.16$ in the first case and $-.16$ in the
+second. The identity question itself supplies a natural reference.
+
+For the target in Table~\ref{tab:inputs}, the three averages are $.40$,
+$.60$ and $.20$. So the counts suffice in principle. But dividing by
+$.20$ multiplies sampling errors by five. This gives a practical reason
+to use a known pure Bell reference when one is available. A $\Phi^+$
+reference has all three averages equal to one. We test this alternative
+separately in Appendix~\ref{sec:destructive}.
+
+\subsection{What changes when the hardware makes errors?}
+Suppose a detector reverses a binary answer with probability $e$. If
+the true probability of a yes answer is $x$, the recorded probability is
+$(1-e)x+e(1-x)=e+(1-2e)x$. A difference of six percentage points between
+two sources becomes 4.8 points when $e=.10$. At $e=.50$ it vanishes.
+Collecting more data can resolve a small remaining difference. It cannot
+recover a difference that the detector has erased.
+
+A real circuit may mix up several answers at once. We therefore ask what
+the entire circuit would report for each known input label. This step is
+called \emph{calibration}. For example, if the circuit reports a difference
+in sign alone with probability $a_j$ on label $j$, it will report that result
+with probability $\sum_j a_jp_j$ on the mixture. Repeating this reasoning
+for every recorded answer tells us how a change in the recipe would
+appear on a particular placement. Our simulations supply these
+probabilities exactly. A laboratory must estimate them separately.
+
+This distinction matters for interpreting the results. When calibration
+includes the preparation of each label, our distance bound describes
+the intended mixing probabilities. To infer the distance between two
+arbitrary states arriving at a detector we would need measurements that
+cover more possibilities, as in Appendix~\ref{sec:registerbounds}.
+
+\subsection{What if one batch cannot be trusted?}
+Suppose we repeat the comparison on three placements. A temporary fault
+during one of them could make equal inputs look different. It could also
+hide a real difference. We therefore allow all the records from any one
+batch to be wrong. This is an additional assumption for our reliability
+study. It cannot protect against a detector that spoils several batches.
+
+For each yes-or-no event record $+1$ for yes and $-1$ for no. Its mean is
+twice the probability of yes minus one. Thus the change from .29 to .23
+in Fig.~\ref{fig:counts} gives a gap of .12 in the mean sign. We calculate
+the absolute gap between the two sample means for each event and keep
+the largest gap in each batch. We call a batch a \emph{block} in the
+formulas. The rule is to report a difference only when at least two
+blocks exceed the threshold for sampling fluctuations.
+
+For example, suppose that threshold is .10. Scores of .31, .08 and .04
+give only one warning, which could come from the faulty batch. Scores of
+.31, .18 and .04 give two warnings. At least one must come from a working
+batch. In general the \emph{second largest} reported score, $T$, determines
+the decision.
+
+If we record $F$ differences in total, use $m$ independent runs for
+each source at each setting, and allow a false alarm probability
+$\alpha$, our threshold is
+\[
+ \tau=2\sqrt{\log(2F/\alpha)/m}.
+\]
+With three placements and four counts per placement, $F=12$. All four
+counts come from the same runs. The threshold allows for checking
+several possible differences. It does not require the four counts to
+be independent. Appendix~\ref{app:proofs} proves the guarantee.
+
+\subsection{How large a change could still be hidden?}
+Two explanations of a record could each blame a different batch. To
+distinguish them we have to ask what the remaining measurements reveal
+after setting aside \emph{any two} batches. For each such choice we use
+the calibration to find the largest possible ratio of the true distance
+to the largest remaining expected gap. Call the worst of these ratios
+$K$. If a nonzero change can hide completely, $K$ is infinite. If $K$
+is finite, the distance is at most
+\[
+ \min\{1,K(T+\tau)\}
+\]
+with confidence at least $1-\alpha$. One way to see the two removals is
+to set aside the largest reported score and the possibly faulty batch.
+Every surviving score is at most $T$, and sampling can account for at
+most an additional $\tau$ on the confidence event.
+
+For example, a calibrated experiment with $K=.81$, $T=.04$ and
+$\tau=.06$ gives an upper bound of .081. A tolerance of .10 is met.
+If the same observed scores came from a weaker experiment with $K=5$,
+the bound would be .50. Both experiments fall short of detecting a
+change, but only the first gives enough evidence to accept the source.
+This is why we report both detection and the distance we can rule out.

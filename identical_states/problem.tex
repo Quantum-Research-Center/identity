@@ -1,0 +1,103 @@
+\begin{abstract}
+How can we tell whether a quantum source has changed when no individual
+measurement looks unusual? On five qubits, a test that looks for one
+large discrepancy detects a change in 74.18\% of ideal experiments.
+Spreading the same change across 243 correlations drops detection to
+5.19\%, close to the 4.33\% false alarm rate. We use every measured
+bit string to estimate several correlations and combine observations
+of the same correlation across different measurement settings. At the
+same copy budget the resulting test detected the distributed change
+in 95.45\% of 2,000 simulated experiments. We derive a schedule for
+independent detector errors and give upper and lower bounds on the
+copies needed by any test with fixed local Pauli settings. For an ideal
+device and a uniformly mixed target the bounds give order
+$28^{n/2}/\delta^2$ copies at trace distance $\delta\le .15$.
+Tests with archived IBM device models show when changing the detector
+matters more than changing the schedule.
+\end{abstract}
+
+\section{Introduction}
+Two laboratories receive pairs of qubits. Before a repair, the source
+prepared $(\ket{00}+\ket{11})/\sqrt2$. After the repair it may be
+preparing $(\ket{00}-\ket{11})/\sqrt2$. Reading the bits directly
+gives matching answers in either case, half $00$ and half $11$. Even
+a year of perfect records could miss the change. If both laboratories
+first rotate their qubits with a Hadamard gate, the bits always agree
+for the first state and always disagree for the second.
+
+This distinction matters whenever a team replaces a preparation circuit,
+substitutes a processor or distributes pairs over a noisy link. A later
+experiment may depend on a property that the acceptance test overlooked.
+The most useful question is how much the substitution could change the
+probability of \emph{any} later event on one copy.
+
+In the example there was a decisive measurement once we knew what to
+look for. This paper considers a harder situation. Suppose a laboratory
+has measured enough properties to distinguish every possible state in
+principle. Every individual discrepancy is small enough to be explained
+by chance. Could their combined effect still be large enough to matter?
+We will see that this can happen even with perfect gates and detectors.
+
+\subsection{What counts as a correct decision?}
+Write $\sigma$ for the known target and $\rho$ for the state produced
+independently on each run. The trace distance
+\begin{equation}\label{eq:distance}
+ D(\rho,\sigma)=\max_{0\le E\le I}|\Tr[E(\rho-\sigma)]|
+              =\tfrac12\|\rho-\sigma\|_1
+\end{equation}
+is the largest difference in probabilities of a yes answer. Here $E$
+specifies the measurement event and the trace norm adds the absolute
+eigenvalues of the difference. Thus $D=.15$ means that some experiment
+can change by 15 percentage points and none can change by more.
+
+We test $H_0:\rho=\sigma$ against $H_1:D(\rho,\sigma)\ge\delta$.
+The gap $\delta$ matters because a finite sample cannot reliably
+separate equality from every arbitrarily small change. If the test
+does not reject, it may still be compatible with an unacceptable error.
+A claim of proximity requires an upper confidence bound on distance.
+
+\subsection{What is fixed before data arrive?}\label{sec:scope}
+In our model a team books a list of local measurements on particular
+qubits. The list specifies the measurement axes and the number of runs
+of each circuit. The source may have any fixed state, including one
+that is particularly hard for this list. The team can use every measured
+bit. It has a classical description of the target and a calibration of
+the apparatus. The cost is the number $N$ of fresh candidate copies.
+
+For a set $\mathcal M_N$ of permitted schedules and a rejection rule
+$T$, the design question is
+\begin{equation}\label{eq:minimax}
+ \max_{M\in\mathcal M_N,\ T:\ \Pr_{\sigma,M}(T=1)\le\alpha}
+ \ \inf_{\rho:\ D(\rho,\sigma)\ge\delta}\Pr_{\rho,M}(T=1).
+\end{equation}
+The inner expression asks how often the test detects its hardest
+alternative. We seek the number of copies needed to make this at least
+$.90$ at false alarm probability at most $.05$. The mathematical
+guarantees address all alternatives. A simulation over a chosen list
+of states can only describe that list.
+
+We study deterministic schedules. Randomness in state preparation,
+detector errors and the final statistical decision is allowed.
+Randomly choosing a fresh measurement schedule after the source state
+has been fixed changes the order of choices in \eqref{eq:minimax}.
+Such protocols can have lower copy cost \cite{fixed,adly}. We also
+exclude adapting future settings to the results of previous runs.
+
+\subsection{Contributions}
+\begin{enumerate}\setlength{\itemsep}{3pt}\setlength{\topsep}{2pt}
+\item We exhibit a family of equally distant states that separates the
+ability to see a change from the ability to detect it with finite data.
+It supplies a check on tests evaluated only on one large discrepancy.
+\item We derive how to combine compatible observations before squaring
+their mean. We account for correlations between answers extracted
+from one shot and determine how to distribute runs using calibrated
+local noise levels.
+\item We construct difficult physical states for any fixed schedule.
+For a range of targets and noise profiles this gives matching upper
+and lower bounds up to constants. We state where the lower bound
+requires extra assumptions.
+\item We compare the statistics on the same simulated outcomes, then
+change the measurement schedule and detector separately. The controls
+include the original nonuniform two-qubit target and a change in phase
+information that its four label frequencies miss.
+\end{enumerate}

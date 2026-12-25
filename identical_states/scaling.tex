@@ -1,0 +1,99 @@
+\section{Study III. Layout and register size}\label{sec:size}
+The sign in the opening example gives a way to study larger systems. We first change a
+phase that is visible only to a whole-register measurement. We then change
+one pair in a product of Bell pairs. Both alternatives have $D=.15$ for
+every register size. The first experiment asks how the signal survives a
+longer circuit. The second asks what it costs to search more locations.
+
+\subsection{A phase change across the register}\label{sec:ghz}
+Let $\ket{G_\pm}=(\ket{0^n}\pm\ket{1^n})/\sqrt2$ be Greenberger--Horne--Zeilinger
+(GHZ) states \cite{ghz}. Here $0^n$ means a string of $n$ zeros and
+$1^n$ a string of $n$ ones. If we leave out even one qubit, every
+measurement on the others has the same probabilities for both signs. Mix the two labels with weights $(.85,.15)$
+for the target and $(.70,.30)$ for the candidate. Measuring all qubits in $X$ and multiplying their signs gives
+an average of $.85-.15=.70$ for the target and $.70-.30=.40$ for the
+candidate. The ideal gap is .30.
+
+We prepare $(\ket{0}\pm\ket{1})/\sqrt2$ on wire zero, then apply controlled NOTs
+from wire $i$ to $i+1$ along the chain. The parity circuit measures every
+wire in $X$ and multiplies the signs. The inverse circuit reverses the chain
+and measures only wire zero in $X$. We compare each natural chain with an
+assignment that lists even path positions first, then odd positions, keeping
+the same sites. Each of three batches uses $m=N/6$ shots per arm.
+If $p$ is the probability that one batch exceeds the threshold, the exact
+detection probability is $3p^2-2p^3$ for independent batches and $p^3$
+after masking. We compute $p$ by summing the tails of the difference of
+two binomial counts (Appendix~\ref{sec:visibility}).
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=\linewidth]{figures/ghz_power.pdf}
+\caption{Detection of the GHZ phase change at 3,780 executions under snapshot
+noise. Solid curves follow the physical chain. Dashed curves use the reordered
+assignment. Low and high refer to the full-path scores in \eqref{eq:path}.}
+\label{fig:ghz}
+\end{figure}
+
+On the low-score Sherbrooke path, the ten-qubit inverse used 18 ECR gates
+and detected the change with probability 95.7\%. Reordering the same
+sites raised the count to 96 and reduced detection to 2.5\%
+(Fig.~\ref{fig:ghz}). On the natural chain, masking reduced the inverse
+probability from 95.7\% to 66.9\%.
+
+Parity avoids the reversed chain but depends on every detector. On the
+high-score Sherbrooke path the eighth site, qubit 64, has 20.3\% readout
+error. The modeled detection probability fell from 52.6\% at seven sites
+to 2.9\% at eight. Both the circuit and the set of detectors changed.
+Table~\ref{tab:phase} isolates the readout and gate conditions at ten sites.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Detection probability for ten-qubit parity on the natural chain at
+3,780 executions, with no batch replacement. The two-qubit depolarization
+rate is uniform in the gate-only model.}\label{tab:phase}
+\begin{tabular}{llrrrr}
+\toprule
+Chip & Path score & Ideal & Readout & Gate only & Snapshot\\
+\midrule
+Sherbrooke & Low & 99.997\% & 98.3\% & 99.0\% & 84.8\%\\
+Sherbrooke & High & 99.997\% & 4.1\% & 99.0\% & 1.4\%\\
+Torino & Low & 99.997\% & 87.7\% & 99.0\% & 75.4\%\\
+Torino & High & 99.997\% & 5.4\% & 99.0\% & 1.0\%\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{A change at one unknown pair}\label{sec:manypairs}
+For $n=2k$ qubits the target consists of $k$ independent copies of the two-qubit
+state $\sigma$, written $\sigma^{\otimes k}$. Exactly one of the
+$k$ independent Bell pairs changes from $q$ to $p$ in Table~\ref{tab:inputs}.
+The candidate overlap and target purity both equal $.39^k$. The trace
+distance stays at .15 because the other factors are identical. We test
+every possible changed location.
+
+For each chip and score rank we select a five-site path, remove its sites
+and repeat until six disjoint paths are available. We simulate the same
+setting on all $k$ paths in parallel by combining independent records.
+The largest design reserves five sites per pair, so a 12-qubit input
+can require 30 physical sites with reference states and helper qubits. The execution
+count stays fixed as the number of qubits per copy increases.
+
+Searching more positions gives noise more chances to look like a change.
+We take the largest gap across all pairs in each batch and replace $F$
+by $kF$ in the threshold in \eqref{eq:rule}. Figure~\ref{fig:pair} averages the detection
+rates over the possible changed positions. We reuse unchanged records
+across sizes and positions, so these rates are statistically dependent.
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=\linewidth]{figures/pair_power.pdf}
+\caption{Detection percentages at 15,120 executions for independent pairs
+under snapshot noise. Each cell averages 2,000 trials per possible changed
+position. The tests use local pair records and may miss a change in
+correlations between pairs.}\label{fig:pair}
+\end{figure}
+
+At $n=12$ the repeated Pauli control on Sherbrooke detected 94.5\% of
+changes on the low-score paths and 58.7\% on the high-score paths.
+Individual high-score locations ranged from 17.3\% to 78.6\%. At 967,680
+executions controlled SWAP reached 100\% on the low-score Sherbrooke paths
+in this sample. A mean over locations can conceal a particularly weak
+placement, even when the register size and budget are fixed.

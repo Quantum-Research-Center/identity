@@ -1,0 +1,367 @@
+\section{Circuits and detailed results for Study II}\label{app:methods}
+\newcommand{\method}[2]{\subsection{#1}\label{sec:#2}\def\currentfile{#2}\def\designname{#1}}
+\newcommand{\plotresult}[1]{\par\smallskip
+\begin{minipage}{\linewidth}
+\centering
+\includegraphics[width=.965\linewidth]{figures/\currentfile.pdf}
+\captionof{figure}{\designname. The dotted line shows detection after masking.}\label{fig:plan-\currentfile}
+\end{minipage}\par
+#1\par\vfill{\small\color{sea}Simulation code \enspace \texttt{experiments/\currentfile.py}}\par}
+\method{Inverse Bell decoder}{inverse}
+An inverse preparation followed by a test for all zeros measures fidelity
+with a pure target \cite{inverse}. For a Bell mixture we keep all four
+labels. A controlled NOT and a Hadamard undo the Bell preparation.
+\[
+\Qcircuit @C=1.5em @R=.85em {
+\lstick{A_0} & \ctrl{1} & \gate{H} & \meter & \rstick{a}\cw \\
+\lstick{A_1} & \targ & \qw & \meter & \rstick{b}\cw
+}
+\]
+\flow{decode each copy}{keep $a,b,a\oplus b$}{compare three placements}
+
+\subsubsection*{Use the full label on three placements}
+Run both sources on each of $(0,1),(2,3),(3,4)$. Treat each placement as a block.
+For each bit or parity record $+1$ for zero and $-1$ for one. These three signs
+reuse the same two measurements. There are $S=3$ settings and $F=9$ contrasts.
+
+With labels numbered $j=a+2b$, the three ideal mean differences are the rows of
+\[
+ \begin{pmatrix}1&-1&1&-1\\1&1&-1&-1\\1&-1&-1&1\end{pmatrix}v=Hv.
+\]
+The constant row completes a Hadamard matrix. Thus $v=H^\top Hv/4$ on the
+zero-sum subspace. If every surviving gap is at most $u$, the largest singleton
+mass change is at most $3u/4$, and a two-label change is at most $u/2$.
+The bound $K=3/4$ is sharp because all three gaps can equal $u$.
+Any one placement recovers all three gaps ideally. In the snapshot model $K=0.809$.
+
+\plotresult{At 3,780 executions the snapshot model detected \powerat{inverse}{3780} of population changes,
+or \masked{inverse}{3780} after masking. At 30,240 executions it certified proximity in \closeat{inverse}{30240} of equal-input
+trials. An ideal decoder cannot see coherence between labels. If those terms could
+matter, include the measurements in Appendix~\ref{sec:tomography}.}
+
+\clearpage
+\method{Local Pauli and tilted-axis measurements}{stabilizers}
+Local Pauli measurements can verify entangled states without an entangling
+measurement gate \cite{dfe,verify,noisy}. On a Bell mixture the three correlations
+$c_i=\langle P_i\otimes P_i\rangle$, for $P_i=X,Y,Z$, determine all populations
+\cite{local}. Losing just one axis in a single scan leaves a blind direction.
+
+\subsubsection*{The circuit}
+Measure along unit vectors $u$ and $w$. For direction $(\theta,\phi)$, the circuit
+applies $R_z(-\phi)$ then $R_y(-\theta)$, written together as $R_u$. Multiply
+the two measured signs.
+\[
+\Qcircuit @C=1.6em @R=.75em {
+\lstick{A_0}&\gate{R_u}&\meter\\
+\lstick{A_1}&\gate{R_w}&\meter
+}
+\]
+\flow{three Pauli axes}{four tilted axes}{seven parity gaps}
+
+\subsubsection*{Add four checks with tilted axes}
+Keep three standard settings, then set $u=(1,1,1)/\sqrt3$ and
+$w=s/\sqrt3$ for the four signs $s=(+++),(+--),(-+-),(--+)$.
+A Bell mixture has no off-diagonal Pauli correlations, so each new mean is
+\[
+ \langle (u\cdot P)\otimes(w\cdot P)\rangle
+ =\sum_i u_i w_i c_i=s\cdot c/3.
+\]
+Treat each of the seven settings as its own block, cycling across the three
+placements of Appendix~\ref{sec:inverse}. Two deletions either leave all Pauli axes,
+or leave at least three tilted vectors. Any three of the four sign vectors span
+three dimensions. The extra checks therefore preserve identifiability. They dilute
+a one-axis change by a factor of three. The ideal worst-case factor is $K=1.50$.
+
+\plotresult{At 15,120 executions, detection in the snapshot model fell from \powerat{stabilizers}{15120} to \masked{stabilizers}{15120}
+under masking. A simpler control repeats $XX,YY,ZZ$ on three placements, treating
+each complete scan as a block. It reached \masked{repeat}{15120} under masking at that budget.
+The difference is small relative to sampling uncertainty. Repeating the scan uses
+nine settings and three larger blocks. The control is in \texttt{repeat.py}.}
+
+\clearpage
+\method{Controlled SWAP with seven probes}{controlled}
+The ancilla SWAP test compares two registers without reconstructing either
+state \cite{controlled}. For an input $\rho$ and a probe $\omega$, the ancilla returns zero
+with probability $(1+\Tr(\rho\omega))/2$. Using only $\omega=\sigma$ would give
+the same answer for both mixtures in Table~\ref{tab:inputs}.
+
+\subsubsection*{The circuit}
+The ancilla controls one swap for each pair of corresponding qubits. The figure
+draws one pair. The two-qubit register in the simulation requires two such swaps
+between the Hadamards.
+\[
+\Qcircuit @C=1.35em @R=1.65em {
+\lstick{\ket{0}} &\gate{H}&\ctrl{1}&\gate{H}&\meter\\
+\lstick{A_i}&\qw&\qswap&\qw&\qw\\
+\lstick{B_i}&\qw&\qswap\qwx&\qw&\qw
+}
+\]
+\flow{choose a Bell probe}{read the ancilla}{compare seven responses}
+
+\subsubsection*{Mix probes to protect missing labels}
+Let $P_j$ denote the projector onto Bell label $j$. Use four pure probes and
+three equal mixtures $(P_0+P_j)/2$ with $j=1,2,3$. A fair coin selects the
+component afresh on every shot. Each probe defines one block. The ideal differences
+between the candidate and target ancilla signs are
+\[
+ v_0,\ v_1,\ v_2,\ v_3,\ (v_0+v_1)/2,\ (v_0+v_2)/2,\ (v_0+v_3)/2.
+\]
+After any two deletions at least three pure probes remain, or all three mixtures
+remain. Three pure responses give the fourth by normalization. If all mixture
+gaps vanish then $v_j=-v_0$ for $j>0$, so the zero sum forces $v=0$.
+This guarantees ideal sensitivity, but $K$ grows from 3.00 to 5.28 in the snapshot model.
+
+\plotresult{On sites $(0,1,3,4)$ with the ancilla at 2, the compiled circuit used 45 ECR
+gates and depth 139. At 120,960 executions, detection was \powerat{controlled}{120960} in the IBM
+model and \masked{controlled}{120960} after masking. Probe redundancy preserves information in theory.
+For these inputs, much shorter circuits reached the same power sooner.}
+
+\clearpage
+\method{Destructive SWAP with Bell syndromes}{destructive}
+Destructive SWAP measures each pair in the Bell basis \cite{destructive}. Only
+the antisymmetric outcome $11$ contributes a negative sign. The product of the signs
+estimates $\Tr(\rho\omega)$. For a known Bell probe, the raw bits contain more
+information. Bell sampling and graph-basis characterization exploit related
+structure \cite{bell,graph}.
+
+\subsubsection*{The circuit}
+Prepare the probe $B$ in $\Phi^+$. Run the circuit for both $i=0,1$.
+\[
+\Qcircuit @C=1.3em @R=.8em {
+\lstick{A_i} &\ctrl{1}&\gate{H}&\meter&\rstick{a_i}\cw\\
+\lstick{B_i} &\targ&\qw&\meter&\rstick{b_i}\cw
+}
+\]
+\flow{four raw bits}{two cross-pair parities}{three sign differences}
+
+\subsubsection*{Protect both syndrome bits across routes}
+A syndrome here is a bit reporting the sign of a correlation. Use the parities
+$a_0\oplus a_1$ and $b_0\oplus b_1$ and their XOR. The first measures
+$(X_{A_0}X_{B_0})(X_{A_1}X_{B_1})$ and the second measures the corresponding
+$Z$ product. Because the probe has both correlations equal to one,
+\[
+ E(-1)^{a_0+a_1}=\langle XX\rangle_A,\qquad
+ E(-1)^{b_0+b_1}=\langle ZZ\rangle_A.
+\]
+Their product returns $-\langle YY\rangle_A$. This gives the same ideal response
+as the inverse circuit while retaining a two-register implementation. Use three
+blocks with logical wires $(A_0,A_1,B_0,B_1)$ assigned respectively to
+$(0,1,2,3)$, $(4,3,2,1)$ and $(1,0,3,2)$. Each route alone has all three signs.
+The IBM response gives $K=0.964$.
+
+\plotresult{The compiled Bell inputs used 7 to 13 ECR gates. At 3,780 executions, detection
+was \powerat{destructive}{3780} in the snapshot model and \masked{destructive}{3780} after masking. At 7,560 executions those
+rates reached \powerat{destructive}{7560} and \masked{destructive}{7560}. For this task an inverse decoder can extract
+the same ideal information with two fewer qubits.}
+
+\clearpage
+\method{Balanced local Pauli shadows}{shadows}
+A classical shadow stores a basis and outcome for each qubit \cite{shadows}. A
+single-qubit snapshot for sign $s$ along Pauli axis $P$ is $(I+3sP)/2$.
+Randomizing the axes makes the ideal snapshot unbiased. Calibrated shadow
+inversion is one way to handle measurement noise \cite{robust}.
+
+\subsubsection*{The circuit}
+For $X$ apply $H$, for $Y$ apply $S^\dagger$ then $H$, and for $Z$ do nothing.
+Use separate samples for the two preparations. The two axes within each shot
+range over the full Cartesian product.
+\[
+\Qcircuit @C=1.5em @R=.8em {
+\lstick{A_0} &\gate{R_P}&\meter\\
+\lstick{A_1} &\gate{R_Q}&\meter
+}
+\]
+\flow{nine basis pairs}{keep $XX,YY,ZZ$}{compare three scans}
+
+\subsubsection*{Test the relevant entries directly}
+For Bell mixtures we need only the three diagonal correlations. For $L$ uniformly
+sampled Pauli records the ordinary shadow estimate of $c_i$ is
+\[
+ \widehat c_i=\frac{9}{L}\sum_{\ell=1}^L
+ \mathbf 1\{P_\ell=Q_\ell=P_i\}\,s_{0\ell}s_{1\ell}.
+\]
+Balance the schedule with exactly $L/9$ shots per basis pair. Then each estimate is
+a mean of $L/9$ signs, with ideal variance $9(1-c_i^2)/L$. We can apply the common
+threshold to these conditional means. Three complete scans on the three placements
+give $S=27$, $F=9$ and $K=0.817$ in the snapshot model. All shots count toward the
+budget, including six basis pairs per scan that this score ignores.
+
+This is a stratified use of the shadow data. The original all-pairs estimate targets
+overlap and appears separately in Section~\ref{sec:cross}.
+
+\plotresult{At 15,120 executions the snapshot model detected \powerat{shadows}{15120} of population changes.
+The repeated three-axis control detected \powerat{repeat}{15120}. If all nine bases have already
+been collected for another purpose, these same records also support the more general
+check in Appendix~\ref{sec:tomography}.}
+
+\clearpage
+\method{Matched axes with a Bell probe}{matched}
+Randomized measurements allow two devices to coordinate their bases without
+interfering the registers \cite{cross}. That is useful when a gate between them is
+unavailable. Here we specialize to a known Bell probe and use the same Pauli
+axis across all four qubits in a shot.
+
+\subsubsection*{The circuit}
+Each register holds a pair. The same basis rotation is repeated on each wire.
+\[
+\Qcircuit @C=1.6em @R=.55em {
+\lstick{A_0}&\gate{R_P}&\meter\\
+\lstick{A_1}&\gate{R_P}&\meter\\
+\lstick{B_0}&\gate{R_P}&\meter\\
+\lstick{B_1}&\gate{R_P}&\meter
+}
+\]
+\flow{share $P=X,Y,Z$}{multiply four signs}{compare across layouts}
+
+\subsubsection*{Keep each axis separate}
+Let $s_A$ and $s_B$ be the two within-register parity signs. Measure the product
+$s_A s_B$. With independent registers and a fixed probe $\omega$,
+\[
+ E(s_A s_B)=c_P(\rho)c_P(\omega),\qquad
+ d_P=[c_P(\rho)-c_P(\sigma)]c_P(\omega).
+\]
+An ideal $\Phi^+$ probe has correlations $(1,-1,1)$. It preserves every absolute
+gap. A weak probe can suppress a direction, so we retain the three separate responses
+and check $K$ after removing two complete scans. The three layouts are those of
+Appendix~\ref{sec:destructive}. Balancing the three axes in each gives $S=9$ and
+$F=9$. The snapshot model gives $K=0.906$.
+
+\plotresult{At 15,120 executions, this design detected \powerat{matched}{15120} of changes and \masked{matched}{15120}
+after masking in the snapshot model. It uses fewer settings than the full shadow scan,
+but consumes an extra Bell pair each time. If reliable signed local results are
+already available, the three-axis control avoids that cost.}
+
+\clearpage
+\method{Full two-qubit Pauli scan}{tomography}
+What if the source produces a coherent superposition where we expected a mixture?
+Quantum state tomography estimates all entries of the density matrix \cite{tomo}.
+Work on corrupted sensing has also considered reconstructing a state and structured
+noise together \cite{corrupt}. Here we compare the measured entries directly.
+
+\subsubsection*{The circuit}
+Each of nine basis pairs produces two single-qubit signs and their product.
+\[
+\Qcircuit @C=1.4em @R=.85em {
+\lstick{A_0}&\gate{R_P}&\meter&\rstick{s_0}\cw\\
+\lstick{A_1}&\gate{R_Q}&\meter&\rstick{s_1}\cw
+}
+\qquad
+\begin{matrix}
+ XX&XY&XZ\\ YX&YY&YZ\\ ZX&ZY&ZZ
+\end{matrix}
+\]
+\flow{nine basis pairs}{retain both signs and product}{compare complete scans}
+
+\subsubsection*{Keep repeated local checks separate}
+Use three full scans, one per placement. Preserve each local sign in the context
+of its partner's basis. This gives $F=81$ recorded differences from $S=27$ settings.
+Repeated local means can expose a change that depends on the other qubit's setting.
+The larger $F$ increases the threshold.
+
+For two ideal qubits, let $\Delta_P=\Tr[P(\rho-\sigma)]$ for each of the 15
+nonidentity Pauli strings, including single-site operators. Orthogonality gives
+\[
+ \rho-\sigma=\tfrac14\sum_{P\ne I}\Delta_P P,\qquad
+ \D\leq \|\rho-\sigma\|_2=\tfrac12\sqrt{\textstyle\sum_P\Delta_P^2}.
+\]
+Here $\|\cdot\|_2$ is the Hilbert--Schmidt norm. One intact ideal scan determines
+all 15 entries, giving the general upper bound $\sqrt{15}(T+\tau)/2$.
+The noisy bounds plotted below use only the four calibrated Bell labels.
+General noisy certification needs a response model on the full operator space.
+
+\plotresult{The extra coherence gives $\Delta_{ZI}=\Delta_{IZ}=0.36$ ideally. At 15,120
+executions the snapshot model detected this change in \rate{tomography}{15120}{coherence}{reject} of trials. It detected
+only \powerat{tomography}{15120} of the population changes at that same budget. Which error we expect
+matters as much as the size of the change.}
+
+\clearpage
+\method{Hybrid decoder and parity measurements}{hybrid}
+Bell measurements recover three commuting correlations in one shot. Local parity
+measurements need separate settings but avoid the decoder gate \cite{local}. How
+often do we need a joint measurement to keep all three correlations visible if
+one batch becomes unreliable?
+
+\subsubsection*{The circuits}
+Choose one of the two circuits for each block. The same input goes to either
+a decoder (left) or a local parity check (right).
+\[
+\Qcircuit @C=1.1em @R=.75em {
+\lstick{A_0}&\ctrl{1}&\gate{H}&\meter\\
+\lstick{A_1}&\targ&\qw&\meter
+}
+\qquad\qquad
+\Qcircuit @C=1.1em @R=.75em {
+\lstick{A_0}&\gate{R_P}&\meter\\
+\lstick{A_1}&\gate{R_P}&\meter
+}
+\]
+\flow{two decoder blocks}{three local blocks}{five scores, nine gaps}
+
+\subsubsection*{Use only two decoder blocks}
+Decode on $(0,1)$ and $(2,3)$. Add one block each for $XX,YY,ZZ$ on the three
+placements in order. Give all five blocks equal budget. A decoder has three signs
+and each local block has one. Every axis is now present in exactly three blocks.
+
+For a design made solely of ideal decoders and individual axis checks, let $d$ be
+the decoder count and $n_i$ the number of local checks on axis $i$. Retaining all
+directions after any two losses is equivalent to
+\[
+ d+n_i\geq3\quad(i=X,Y,Z),\qquad
+ S\geq d+3\max(0,3-d).
+\]
+Necessity follows by erasing every occurrence of a deficient axis. Sufficiency
+follows because each surviving axis supplies its own coordinate. With at most
+two decoder blocks, five is the smallest possible number of blocks in this class.
+The scheme attains $K=0.75$ ideally and $0.815$ in the snapshot model.
+
+\plotresult{For Bell inputs each preparation takes one ECR and decoding adds one on
+two fifths of the shots. The mean is 1.4 ECR gates per execution versus 2 for
+the inverse test. At 7,560 executions it detected \masked{hybrid}{7560} of changes after masking
+in the snapshot model. At 3,780 it detected only \masked{hybrid}{3780} after masking. Gate savings
+per shot need to be weighed against the additional shots.}
+
+\clearpage
+\method{Comparison of two unknown sources}{paired}
+If neither source comes with a trusted description, we can compare two copies
+from the same source and one from each. Purities and overlap determine a squared
+distance \cite{cert,cross,collections}. This also works for mixed states outside
+the Bell family under ideal measurement.
+
+\subsubsection*{The circuit}
+Choose the source for each register, then apply the transverse Bell measurement.
+For each pair give outcome $11$ a negative sign. Multiply the pair signs.
+\[
+\Qcircuit @C=1.35em @R=.75em {
+\lstick{L_i}&\ctrl{1}&\gate{H}&\meter\\
+\lstick{R_i}&\targ&\qw&\meter
+}
+\qquad
+\begin{array}{ll}
+ \mathrm{like} & \rho\rho\ \text{or}\ \sigma\sigma\\
+ \mathrm{unlike} & \rho\sigma\ \text{or}\ \sigma\rho
+\end{array}
+\]
+\flow{choose either order fairly}{subtract arm means}{repeat on three routes}
+
+\subsubsection*{Balance both input orders on each route}
+Use an independent fair coin in each arm on each shot. With ideal measurements
+the contrast between the like and unlike arms is
+\[
+ d=\tfrac12[\Tr(\rho^2)+\Tr(\sigma^2)-2\Tr(\rho\sigma)]
+   =\tfrac12\|\rho-\sigma\|_2^2.
+\]
+For the mixtures in Table~\ref{tab:inputs} this is $0.015$, even though the original overlap cannot
+see the change. A signal quadratic in a small distance can require shots proportional
+to the inverse fourth power of that distance with this bounded-score rule.
+
+For a fixed noisy sign observable $W_g$, linearity gives
+$d_g=\Tr[W_g((\rho-\sigma)\otimes(\rho-\sigma))]/2$. This cancels constant and
+single-register terms even for an asymmetric response. It assumes independent
+copies and the same physical comparison for all four assignments. Noise can
+make this form insensitive to some directions. We report detection here, with one
+block per route. Appendix~\ref{sec:quadratic} adds a bound for calibrated Bell mixtures.
+
+\plotresult{The right panel shows the coherence alternative. With 967,680
+executions the snapshot model detected \powerat{paired}{967680} of the population changes, falling to
+\masked{paired}{967680} after masking. Each execution consumes two source copies. This procedure
+requires no separate trusted Bell probe.}

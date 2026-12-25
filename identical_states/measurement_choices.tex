@@ -1,0 +1,121 @@
+\clearpage
+\section{What earlier approaches try to learn}\label{sec:choices}
+\subsection{Predict everything, or check just enough?}
+Quantum state tomography aims to predict the outcome of any future
+measurement \cite{tomo}. To describe one qubit, we can read it along
+each of three axes, called $X,Y,Z$, on fresh copies. A direct reading
+uses $Z$. A Hadamard gate before readout gives $X$. A phase rotation
+followed by a Hadamard gives $Y$. We write zero as $+1$ and one as
+$-1$. The three averages describe one qubit completely.
+
+For two qubits we need their correlations as well. The two laboratories
+in the introduction each see a fair coin. Only their joint results
+carry the missing sign. We write $XZ$ for measuring the first qubit
+along $X$ and the second along $Z$ and taking the product of the
+answers. $XI$ retains the first answer alone. For $n$ qubits the
+$4^n-1$ products other than $I^{\otimes n}$ determine the state.
+
+Verification starts with a different question. What properties single
+out the target \cite{verify,noisy}? For a known pure state made by a
+circuit $U$, we could reverse $U$ and check for all zeros. For the
+first state in the introduction, perfect agreement in $Z$ limits the
+state to combinations of $\ket{00}$ and $\ket{11}$. Checking $X$
+agreement selects the plus sign. Such tests save work when a few
+properties identify the target and the apparatus can measure them
+accurately.
+
+Why is the situation different for a mixed state with positive
+eigenvalues? If two states give identical answers, their difference
+$H$ is invisible to the measurements. For a target with strictly
+positive eigenvalues, $\sigma+tH$ is still a valid state for small
+enough $t$. That makes it impossible to recognize $\sigma$ exactly from
+those answers. With fixed measurements on one candidate at a time,
+recognition of such a target from exact probabilities requires enough
+information for tomography \cite{membership}. We can still make a
+decision without estimating every entry of a density matrix precisely.
+
+\subsection{What if we can compare two preparations?}
+The SWAP test estimates the overlap $\Tr(\rho\sigma)$ by exchanging
+two registers or measuring corresponding qubits together
+\cite{controlled,destructive}. For a pure target an overlap of one
+identifies it. For a mixed target the correct value is its purity
+$\Tr(\sigma^2)$. A change in off-diagonal entries in the target's
+eigenbasis leaves that value unchanged. Comparing each source with
+itself as well gives
+\[
+ \Tr(\rho^2)+\Tr(\sigma^2)-2\Tr(\rho\sigma)=\Tr[(\rho-\sigma)^2].
+\]
+This vanishes only at equality. The cost includes preparing extra
+copies and sometimes moving qubits on the chip. More general
+measurements on many copies can reduce copy costs further \cite{cert}.
+Appendix~\ref{app:earlier} preserves the original overlap experiment
+and explains what it can establish.
+
+\clearpage
+\subsection{Which part of a measurement record should we retain?}
+If the laboratories cannot bring copies together, they can coordinate
+measurements and exchange records \cite{cross}. Classical shadows
+save settings and outcomes so that a researcher can estimate many
+properties later \cite{shadows,robust}. This flexibility has a cost.
+With independently uniform local axes, only one record in $3^w$ on
+average matches a specified product acting on $w$ sites.
+
+Even with fixed settings there is a choice. A test can keep only one
+product from a shot, or the whole string. In the first case a run of
+$XZ$ returns one sign. In the second it also tells us about $XI$ and
+$IZ$. A later run of $XY$ supplies another answer about $XI$. Our
+question is when to combine the two answers.
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}{.44\linewidth}\centering\small
+\textbf{One setting, three answers}
+\[
+\Qcircuit @C=1.1em @R=1.25em {
+\lstick{1}&\gate{H}&\meter&\rstick{x}\cw\\
+\lstick{2}&\qw&\meter&\rstick{z}\cw
+}
+\]
+$XI=x,\quad IZ=z,\quad XZ=xz$
+\end{minipage}\hfill
+\begin{minipage}{.52\linewidth}\centering\small
+\textbf{Three settings, one shared answer}\\[6pt]
+\begin{tabular}{@{}cl@{}}\toprule
+Setting & Available products\\\midrule
+$XX$ & $\mathbf{XI},\ IX,\ XX$\\
+$XY$ & $\mathbf{XI},\ IY,\ XY$\\
+$XZ$ & $\mathbf{XI},\ IZ,\ XZ$\\\bottomrule
+\end{tabular}
+\end{minipage}
+\caption{The same single-qubit information appears in several settings.
+Within a row the three answers are related. Between rows the source
+supplies fresh copies.}\label{fig:reuse}
+\end{figure}
+
+\subsection{How earlier tests combine many small discrepancies}
+Liu and Acharya reduce a fixed list of two-outcome Pauli measurements
+to a classical test of many coin biases. Their method combines evidence
+across products \cite[Sec.~7]{restricted}. In the ideal case the copy
+cost for this restriction is of order $d^3/\delta^2$, where $d=2^n$.
+A test that simply waits for one bias to become significant can miss
+changes that a collective statistical decision would detect.
+
+Acharya, Dharmavarapu, Liu and Yu analyze a richer experiment that
+retains every local outcome \cite[Sec.~4.1]{adly}. Their fixed schedule
+uses two independent groups of runs in each basis. For each product
+they multiply the two estimates from that basis, then average across
+compatible bases. This avoids the spurious positive contribution that
+would arise from squaring a noisy estimate.
+
+We reverse two operations. First combine all answers to the same
+question across bases in each group. Then multiply. This includes
+pairs of runs from \emph{different} bases that measure the same product.
+We will test the effect of that change separately from the benefit
+of using every distinct pair of runs.
+
+\textbf{Scope of the comparison.} For fixed local Pauli bases and a
+uniformly mixed target, Theorem 1.5 of \cite{adly} gives a lower bound
+with base $\sqrt{27}$ and an upper bound with base $\sqrt{30}$.
+Their randomized protocol has a different scaling and is outside our
+fixed-schedule question. Our analysis below locates the fixed-schedule
+rate at $\sqrt{28}$ under the stated error and distance conventions.

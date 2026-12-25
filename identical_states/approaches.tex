@@ -1,0 +1,251 @@
+\clearpage
+\section{How earlier approaches compare states}\label{sec:prior}
+
+\subsection{Reconstruct the state, then compare it}
+One way to settle the question is to learn enough about the source to
+predict the result of \emph{any} measurement. This is the idea behind
+quantum state tomography \cite{tomo}. For one qubit, reading zero or one
+directly is called a $Z$ measurement. A Hadamard gate before readout
+gives an $X$ measurement. A different rotation gives a $Y$ measurement,
+which is sensitive to a different relative phase. Each choice is called
+a measurement basis. The three averages, with the outcomes written as
+$+1$ and $-1$, specify a single qubit completely.
+
+For two qubits we also need to know how the results are related.
+The opening example makes the point. Each laboratory separately sees a
+fair coin for either state, even after the rotation. Only when the
+laboratories compare their results do they see the difference. Measuring
+all nine choices $XX,XY,\ldots,ZZ$ on fresh pairs supplies both individual
+averages and correlations. In $XX$, for example, both laboratories use
+the $X$ basis. The product of their signs is $+1$ for agreement and
+$-1$ for disagreement.
+
+The attraction of tomography is that we need not guess the kind of error
+in advance. Its difficulty is the number of quantities to learn.
+The table of numbers that describes the state is called a density
+matrix. In general it takes $4^n-1$ real numbers to specify one for
+$n$ qubits. Even the straightforward choice of three bases on each
+qubit gives $3^n$ settings. At ten qubits that is 59,049 settings before
+we have repeated any of them. When the only decision is whether the
+source changed, learning the whole state can be unnecessary.
+
+\subsection{Ask a question the intended state must pass}
+Suppose a circuit $U$ prepares a known pure state $\ket{\psi}$ starting
+with all zeros. Run $U$ backward on the candidate. The ideal target must
+return to all zeros. A pure state has a single state vector, such as
+$\ket{\Phi^+}$ in our opening example. A candidate $\rho$ passes with probability
+$\bra{\psi}\rho\ket{\psi}$. For a pure candidate $\ket{\phi}$ this
+probability is $|\langle\psi|\phi\rangle|^2$. A value of one forces the
+two states to be identical. This gives a direct reason to measure
+overlap for a pure target \cite{inverse,dfe}.
+
+An inverse circuit can be long or unavailable. Another strategy is to
+choose several simple checks that together single out the target.
+Pallister, Linden and Montanaro studied how to choose local tests for
+entangled states \cite{verify}. For $\Phi^+$ the two laboratories can
+check agreement in $Z$ and in $X$ on different copies. Perfect agreement
+in $Z$ confines the pair to the span of $\ket{00}$ and $\ket{11}$.
+Perfect agreement in $X$ then selects the plus combination. Neither
+check has this property on its own.
+
+The difficulty on a noisy device is that even the right state can fail.
+A bad detector can turn agreement into disagreement. Zhang and colleagues
+studied when imperfect measurements can still distinguish a target and
+how noise affects verification \cite{noisy}. Before interpreting a failure,
+we need to know how often the apparatus fails on the target itself.
+
+\subsection{Bring two preparations together and test for exchange}
+If we can prepare two states but have no short description of them, we
+can compare the copies directly. Imagine exchanging the two registers,
+where a register is the set of qubits holding one copy. Identical pure
+copies are unchanged by the exchange. Different copies can have a
+component that changes sign when exchanged. The SWAP test checks for
+that component \cite{controlled}.
+
+Let $S_{\rm swap}$ exchange the two registers. The average of its
+positive and negative outcomes is the overlap
+\begin{equation}\label{eq:overlap}
+ O(\rho,\sigma)=\Tr[S_{\rm swap}(\rho\otimes\sigma)]
+              =\Tr(\rho\sigma),\qquad
+ \Pr(-1)=\frac{1-O(\rho,\sigma)}{2}.
+\end{equation}
+The symbol $\rho\otimes\sigma$ describes independently prepared copies.
+The trace $\Tr$ adds the diagonal entries of a matrix.
+For identical pure states $O=1$. An ideal negative result therefore
+rules out identical pure inputs. A positive result alone proves little.
+Even two orthogonal pure inputs, which an appropriate measurement could
+distinguish perfectly, give a positive SWAP result half the time.
+
+The controlled SWAP circuit uses a helper qubit to compare the two
+possibilities, exchange and no exchange. The helper must control the
+exchange of every corresponding pair. Garc\'ia-Escart\'in and
+Chamorro-Posada showed how to obtain the same outcome probabilities
+by measuring the pairs directly \cite{destructive}. This second version
+is called \emph{destructive SWAP} because it consumes both copies.
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}{.46\linewidth}
+\centering\small\textbf{Controlled SWAP}
+\[
+\Qcircuit @C=1em @R=1.05em {
+\lstick{\ket{0}} &\gate{H}&\ctrl{1}&\gate{H}&\meter\\
+\lstick{A}&\qw&\qswap&\qw&\qw\\
+\lstick{B}&\qw&\qswap\qwx&\qw&\qw
+}
+\]
+\end{minipage}\hfill
+\begin{minipage}{.49\linewidth}
+\centering\small\textbf{Destructive SWAP}
+\[
+\Qcircuit @C=1.1em @R=.95em {
+\lstick{A_i}&\ctrl{1}&\gate{H}&\meter&\rstick{a_i}\cw\\
+\lstick{B_i}&\targ&\qw&\meter&\rstick{b_i}\cw
+}
+\]
+\end{minipage}
+\caption{Two ways to compare copies. Left, the helper controls a swap of
+one pair between two Hadamard gates ($H$). Right, a controlled NOT and a
+Hadamard gate turn the four Bell states into four pairs of bits. The
+meters read those bits. Outcome $11$ contributes a minus sign, and each
+other outcome contributes a plus sign. For several pairs we multiply
+the signs to get the SWAP result.}\label{fig:swap}
+\end{figure}
+
+Removing the helper reduces the work required of the circuit. It still
+leaves a physical difficulty. Suppose a chip connects four sites in a
+line, arranged as $A_0,A_1,B_0,B_1$. We must compare $A_0$ with $B_0$
+and $A_1$ with $B_1$. Neither pair is adjacent. Exchanging the middle
+two qubits places both pairs together, but the exchange itself requires
+gates. This movement of quantum information is called \emph{routing}.
+The more often a noisy gate acts, the more opportunities it has to
+alter what we were trying to measure \cite{mapping}.
+
+\subsection{Measure separately and compare the records later}
+What if the two devices have no physical link at all? Elben and
+colleagues showed how to coordinate measurement choices on separate
+platforms and compare the resulting records \cite{cross}. Another
+approach, classical shadows, was developed by Huang, Kueng and Preskill
+to estimate many properties from reusable measurement data
+\cite{shadows}. A useful feature of this approach is that the researcher
+can decide which property to estimate after collecting the records.
+
+In the version studied here, we choose $X$, $Y$ or $Z$ at random for
+each qubit and save both the choice and the outcome. That record is a
+\emph{snapshot}. Why save the choice? To estimate an $X$ average, we
+can take the sign from every $X$ reading, multiply it by three and
+count a zero for every other basis. Since we choose $X$ one third of
+the time, averaging these contributions gives the desired mean on an
+ideal device. The same records also let us estimate $Y$ and $Z$.
+
+This explains both the appeal and the cost. The two registers never
+have to interact. But for a particular product of $n$ specified axes,
+only a fraction $3^{-n}$ of the records match all those axes. Giving
+rare records more weight restores the correct average and can greatly
+increase its uncertainty. Overlap combines many such terms. Its actual
+error depends on the states and how records are reused, as we calculate
+in Study~I. Calibration can correct some systematic measurement errors,
+as in the work of Chen and colleagues \cite{robust}. Calibration itself
+requires reliable reference measurements.
+
+The original comparison is now precise. On one side, bringing the copies
+together can shift the average because gates are imperfect. On the
+other, keeping them apart can increase the number of repetitions needed
+to estimate that average. The \emph{crossover} is the budget or register
+size at which the two methods have the same error. It depends on the
+layout and on what the detectors actually measure.
+
+\subsection{Why a correct overlap can still give a wrong answer}
+So far we have asked how best to measure one number. For a mixed state
+the meaning of that number changes. A source may randomly prepare one
+of several distinct states. Even when two sources use exactly the same
+probabilities, independent draws can produce different states. Comparing
+a mixed state $\sigma$ with itself gives $\Tr(\sigma^2)$, called its
+\emph{purity}. This can be less than one. A negative SWAP result is
+therefore possible even for identical mixed sources.
+
+Here is the example we use throughout the rest of the paper. Add two
+states to the pair in the introduction,
+\[
+ \ket{\Psi^\pm}=\frac{\ket{01}\pm\ket{10}}{\sqrt{2}} .
+\]
+Together $\Phi^+,\Phi^-,\Psi^+,\Psi^-$ form the four Bell states. Their
+letters tell us whether direct readings agree ($\Phi$) or disagree
+($\Psi$). Their signs tell us whether readings after the two Hadamard
+gates agree ($+$) or disagree ($-$). The four labels can be distinguished
+perfectly by an ideal joint measurement. A source drawing these labels
+at random produces a \emph{Bell mixture} \cite{bds,local}.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Two different recipes for preparing Bell pairs. The four central
+columns give the expected number of each label per 100 preparations.
+The last column compares each recipe with an independent draw from the target.}
+\label{tab:inputs}
+\begin{tabular}{lrrrrr}
+\toprule
+Source & $\Phi^+$ & $\Phi^-$ & $\Psi^+$ & $\Psi^-$ & Overlap with target\\
+\midrule
+Target $q$    & 55 & 25 & 15 & 5 & .390\\
+Candidate $p$ & 60 & 10 & 20 & 10 & .390\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The candidate has moved 15 percentage points out of $\Phi^-$, putting
+five into each other label. A test for $\Phi^-$ alone sees the full
+change. The trace distance is half the sum of the absolute changes,
+$(.05+.15+.05+.05)/2=.15$. Yet the probability that two independent
+labels match is identical in both comparisons,
+\[
+\begin{aligned}
+ q\cdot q&=.55^2+.25^2+.15^2+.05^2=.390,\\
+ p\cdot q&=.60(.55)+.10(.25)+.20(.15)+.10(.05)=.390 .
+\end{aligned}
+\]
+For these mixtures the match probability equals the overlap because
+different Bell states are orthogonal. Equation~\eqref{eq:overlap} gives
+a negative SWAP result with probability .305 in either case.
+Even a perfect estimate of that probability cannot decide which recipe
+the candidate used.
+
+This difficulty arises for every mixed target. Each can be written as
+a mixture of perfectly distinguishable states. Take two of those states
+and replace equal amounts of each by a state that combines them with a
+plus sign. Their original frequencies still look right when we read the
+labels, yet another measurement can see the plus sign. The overlap is
+unchanged. Appendix~\ref{sec:mixedproof} gives the construction and
+Section~\ref{sec:coherence} tests it.
+
+\subsection{How earlier work goes beyond a single overlap}
+One remedy is to compare each source with itself as well as with the
+other source \cite{cert,collections,cross}. Combining the three overlaps
+gives
+\[
+ \tfrac12\big[\Tr(\rho^2)+\Tr(\sigma^2)-2\Tr(\rho\sigma)\big]
+       =\tfrac12\Tr[(\rho-\sigma)^2].
+\]
+The right side is zero exactly when the states coincide. In
+Table~\ref{tab:inputs}, the candidate purity is .420 and the other two
+overlaps are .390, giving a difference of only .015. Halving a small
+change makes this signal four times smaller. This explains why a test
+that works for general states can need many copies to detect a small
+change.
+
+The way copies may be measured matters. B\u{a}descu, O'Donnell and
+Wright showed that with suitable joint measurements, testing identity
+at trace distance $\delta$ can use order $d/\delta^2$ copies in dimension
+$d=2^n$ \cite{cert}. This is a statement about how many copies suffice
+when such measurements are available. A device that can process only
+one or two copies at a time faces different constraints
+\cite{restricted,povm}. The cost of a particular SWAP circuit is
+therefore a separate question from the best possible cost of testing.
+
+Another remedy is to retain the information present before we compute
+a single score. Bell sampling uses the individual outcomes of pairwise
+Bell measurements. Hangleiter and Gullans used them to learn properties
+of a circuit \cite{bell}. Wang and colleagues used related records to
+learn the probabilities of states in a known basis \cite{graph}. This
+suggests a direct question for the original experiment. If we already
+paid for every gate in Fig.~\ref{fig:swap}, what could we learn by
+changing only how we count its outcomes?

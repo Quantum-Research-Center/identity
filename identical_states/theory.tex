@@ -1,0 +1,268 @@
+\clearpage
+\section{Mathematical details of the identity test}\label{app:proofs}
+
+\subsection{Why trace distance measures the largest probability change}
+A density matrix is a positive semidefinite matrix of trace one.
+An event $E$ with $0\leq E\leq I$ occurs with probability $\Tr(E\rho)$
+on input $\rho$. Write $H=\rho-\sigma$. Since $\Tr H=0$, its positive
+eigenvalues sum to half the sum of the absolute eigenvalues,
+$\|H\|_1/2$. In an eigenbasis of $H$ the diagonal entries of $E$ lie
+in $[0,1]$. Hence $\Tr(EH)$ is at most the sum of the positive eigenvalues
+and at least its negative. Choosing the projection onto the positive
+eigenspace attains the upper extreme. This proves \eqref{eq:trace}.
+For two mixtures of the same orthogonal labels the eigenvalues are just
+the differences $p_i-q_i$.
+
+\subsection{What four disagreement counts determine}\label{sec:xorproof}
+Encode a label as two bits, the first indicating a minus sign and the
+second indicating the letter $\Psi$. Let $i\oplus j$ mean the two bits
+obtained by comparing the labels bit by bit, with one for a difference.
+The ideal measurement reports $i\oplus j$. For independent draws from
+$p$ and $q$ the probability of result $k$ is
+\[
+ r_k=\sum_i p_i q_{i\oplus k}.
+\]
+Write the labels in order $\Phi^+,\Phi^-,\Psi^+,\Psi^-$. The rows of
+the following matrix extract normalization, sign, letter and their product,
+\[
+ H_4=
+ \begin{pmatrix}
+ 1&1&1&1\\1&-1&1&-1\\1&1&-1&-1\\1&-1&-1&1
+ \end{pmatrix},
+ \qquad
+ H_4r=\operatorname{diag}(H_4q)H_4p.
+\]
+The second equality follows because each row evaluated on $i\oplus j$
+is the product of that row's values at $i$ and $j$. Because
+$H_4^\top H_4=4I$, the four counts identify every candidate distribution
+if and only if $s(q),\ell(q),b(q)$ are all nonzero. For necessity, if one
+of these three averages is zero, add or subtract a sufficiently small
+multiple of its row to the uniform distribution. These are different
+valid distributions with the same $r$.
+
+For the reference in Table~\ref{tab:inputs}, the map $p\mapsto r$ has
+eigenvalues $1,.40,.60,.20$. For signed event scores its matrix on
+zero-sum changes is twice this map. If all signed gaps are bounded by
+$u$, the Euclidean norm of their vector is at most $2u$. Inverting
+on zero-sum changes gives $\|p-p'\|_2\leq 2u/(2\cdot .20)=5u$.
+Consequently $\|p-p'\|_1/2\leq5u$. A small change proportional to
+the last row attains this ratio. The exact ideal $K$ for three identical
+complete batches is therefore five.
+
+\subsection{An effective measurement on a noisy circuit}
+Consider a circuit compiled on a specified layout. Let $\mathcal E_f$ denote
+the physical channel up to detection, including gates and any fixed probe.
+Let $E_{f,y}$ denote the measurement effects, including readout errors.
+For a recorded sign $s_f(y)\in\{-1,1\}$, the effective observable and expected
+difference between two arms are
+\begin{equation}\label{eq:effective}
+ W_f=\mathcal E_f^*\!\left(\sum_y s_f(y)E_{f,y}\right),
+ \qquad d_f=\Tr[W_f(\rho-\sigma)] .
+\end{equation}
+The adjoint moves the noise from the state onto the observable. Since the
+outcomes are signs, $\|W_f\|_\infty\leq1$ in operator norm, hence
+$|d_f|\leq 2D$. A change orthogonal to every $W_f$ leaves all recorded
+means unchanged. A measurement can therefore rule out equality in some
+directions while failing to certify proximity in others.
+
+Equation~\eqref{eq:effective} assumes a common physical response in both
+arms. In the Bell experiments the source instead draws a classical label
+and runs its preparation circuit. The relevant input is the distribution
+of intended labels. We calibrate the whole procedure for each label, which
+allows the preparation circuit itself to depend on the label. For the
+general Pauli scan in Appendix~\ref{sec:registerbounds}, the input is the
+quantum state arriving at the analyzer.
+
+\subsection{Testing equality with one unreliable block}
+The reason for protecting against one bad batch is related to requiring
+several positive tests and to retaining information after missing measurements
+\cite{partial,frames}. A \emph{block} is a group of settings collected together, for example a
+complete scan at one placement. Suppose $G\geq3$ blocks give $F$ sign
+contrasts in total. Each contrast is the difference $\widehat d_f$ of two
+sample means with $m$ independent shots in each arm. The arms are independent.
+Signs extracted from the same shot may be correlated. After the clean
+experiment one block may be replaced arbitrarily, even by someone who has
+seen all the records. A persistent fault affecting several blocks falls
+outside this model.
+
+For a block $g$ let $B_g$ be its largest absolute observed gap. Write $T$ for
+the second largest among the $G$ observed scores, including any replacement.
+For $0<\gamma<1$ define
+\begin{equation}\label{eq:rule}
+ B_g=\max_{f\in g}|\widehat d_f|,\qquad
+ r_\gamma=2\sqrt{\frac{\log(2F/\gamma)}{m}},\qquad
+ \tau=r_\alpha .
+\end{equation}
+We reject equality when $T>\tau$. This requires two blocks to exceed the
+threshold. For example, gaps of $.31,.08,.04$ at threshold $.10$ provide
+only one such block.
+
+\begin{theorem}[False alarms and power]\label{thm:test}
+If the clean expectations coincide under equality, the probability of
+rejection under $H_0$ is at most $\alpha$ after any one replacement. Let
+$\Delta_{(3)}$ be the third largest of the clean population scores
+$\max_{f\in g}|d_f|$. If $\Delta_{(3)}>r_\alpha+r_\beta$, rejection occurs
+with probability at least $1-\beta$ even after one replacement.
+\end{theorem}
+\begin{proof}
+For a clean contrast, Hoeffding's inequality \cite{hoeffding} applied to
+the $2m$ signed summands of range length $2/m$ gives
+$\Prob(|\widehat d_f-d_f|>t)\leq2\exp(-mt^2/4)$. A union bound over $F$
+contrasts puts every original gap within $r_\gamma$ of its expectation
+with probability at least $1-\gamma$. On this event with $\gamma=\alpha$
+under $H_0$, only the replaced block can exceed the threshold. With
+$\gamma=\beta$ under the stated alternative, at least three original
+blocks exceed it, leaving at least two after replacement.
+\end{proof}
+
+For the stress tests we sort the original empirical scores as
+$B_{(1)}\geq B_{(2)}\geq B_{(3)}\geq\cdots$. Replacing the highest score
+by zero gives the smallest possible new statistic, $B_{(3)}$. Raising a
+weak score to two gives the largest, $B_{(1)}$. We call these interventions
+\emph{masking} and \emph{inflation}. They measure the worst possible effects
+of losing one block on detection and false alarms, respectively.
+
+\subsection{Trace distance from a calibrated response}\label{sec:bound}
+For mixtures of $h$ known orthogonal states, write $p,q$ for the two label
+distributions and $v=p-q$. Then $\mathbf1^\top v=0$ and
+$D=\|v\|_1/2$. Let $A_{fj}$ be the expected sign for contrast $f$ on label
+$j$. With a common calibrated procedure, $d=Av$. For a set $J$ of blocks,
+$A_{-J}$ deletes all their rows. Define the amplification factor
+\begin{equation}\label{eq:K}
+ K=\max_{|J|=2}\ \sup_{\mathbf1^\top v=0,\ \|A_{-J}v\|_\infty\leq1}
+ \tfrac12\|v\|_1 .
+\end{equation}
+Here $\|\cdot\|_\infty$ on a vector is its largest absolute entry. A large
+$K$ means that a substantial change in the mixture can produce small
+observable gaps.
+
+For example, the ideal overlap measurement in Table~\ref{tab:inputs}
+has just one response row $q^\top$. Its kernel contains
+$v=(.05,-.15,.05,.05)^\top$. Repeating this measurement in more blocks
+leaves the same direction invisible. A Bell decoder instead measures
+three independent coordinates in each block (Appendix~\ref{sec:inverse}).
+
+\begin{proposition}[Identifiability of the means]\label{prop:id}
+The factor $K$ is finite precisely when every matrix
+$\bigl[\begin{smallmatrix}A_{-J}\\\mathbf1^\top\end{smallmatrix}\bigr]$
+has rank $h$. This is also the condition for recovering the mixture uniquely
+from exact block means when one unknown block may be replaced.
+\end{proposition}
+\begin{proof}
+A rank defect gives a nonzero zero-sum vector in the surviving kernel.
+Scaling it makes the supremum infinite. A small multiple added to the
+uniform distribution gives a second valid distribution with the same means
+outside $J$. A record using one distribution on the first disputed block
+and the other on the second is consistent with a single replacement under
+either distribution. Conversely, any two explanations of one record agree
+outside the union of their possibly replaced blocks. Full rank there forces
+the distributions to agree. In finite dimension the inverse on each surviving
+image is bounded, and there are only finitely many deletion pairs.
+\end{proof}
+
+\begin{theorem}[Distance interval]\label{thm:distance}
+For known $A$ and finite $K$, with probability at least $1-\alpha$ the
+distance satisfies the following bounds under every one-block replacement.
+\begin{equation}\label{eq:interval}
+ \max\{0,(T-\tau)/2\}\ \leq\ D\ \leq\ \min\{1,K(T+\tau)\}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Use the simultaneous clean event from Theorem~\ref{thm:test}. At least one
+of the two highest observed scores is intact. Its true gap is at least
+$T-\tau$ and at most $\|v\|_1=2D$. For the upper bound remove the largest
+observed block and the potentially spoiled one. If they coincide, remove
+one additional block. Every surviving expected gap is at most $T+\tau$.
+Equation~\eqref{eq:K} applied to $v/(T+\tau)$ proves the claim.
+\end{proof}
+
+The two deletions account for two distinct uncertainties. We do not know
+which block was spoiled, and the largest observed gap may itself be genuine.
+Deleting the two largest observed blocks without considering all possible
+pairs would give no protection against a spoiled block with a small score.
+
+\begin{corollary}[Uniform shot budget]\label{cor:power}
+For $D\geq\delta$ and finite $K$, power is at least $1-\beta$ if the
+number of shots per arm per setting satisfies
+\begin{equation}\label{eq:budget}
+ m>\frac{4K^2}{\delta^2}
+ \left(\sqrt{\log(2F/\alpha)}+\sqrt{\log(2F/\beta)}\right)^2.
+\end{equation}
+\end{corollary}
+\begin{proof}
+Delete the two largest population scores in \eqref{eq:K}. The remaining
+maximum is $\Delta_{(3)}$, so $D\leq K\Delta_{(3)}$ by homogeneity.
+Substitute $\delta/K$ into Theorem~\ref{thm:test}.
+\end{proof}
+
+For four Bell labels, $\|v\|_1/2=\max_S\sum_{j\in S}v_j$ on the zero-sum
+subspace. The feasible set is symmetric under $v\mapsto-v$, so a subset and
+its complement give the same optimum. Seven linear programs per deletion
+pair compute $K$. For $S$ measurement settings the total cost is $2Sm$.
+Equation~\eqref{eq:budget} shows why choosing a measurement solely by its
+number of settings can be misleading.
+
+\subsection{Why a single overlap cannot identify a mixed target}\label{sec:mixedproof}
+Every mixed state $\sigma$ has two orthogonal eigenvectors $\ket u,\ket v$
+with positive probabilities $a,b$. For $0<t\leq\min(a,b)$ remove weight
+$t$ from each and assign weight $2t$ to $(\ket u+\ket v)/\sqrt2$. This
+is a valid mixture, and expanding the new term gives
+\[
+ \rho-\sigma=t(\ket u\bra v+\ket v\bra u).
+\]
+The change has zero diagonal in the eigenbasis of $\sigma$, so
+$\Tr(\rho\sigma)=\Tr(\sigma^2)$. Its two nonzero eigenvalues are $\pm t$,
+so $D=t$. Thus the ideal SWAP sign has exactly the same distribution
+under equality and under this alternative, for any number of independent
+runs. The argument concerns one overlap with the target.
+
+\clearpage
+\subsection{Calibration accuracy and the scope of a guarantee}\label{sec:calibration}
+If a calibrated matrix $\widetilde A$ has entrywise error at most $\eta$,
+then $\|(\widetilde A-A)v\|_\infty\leq2\eta D$. With $\widetilde K$
+computed from $\widetilde A$, the upper bound becomes
+$\widetilde K(T+\tau)/(1-2\eta\widetilde K)$, clipped at one, provided
+$2\eta\widetilde K<1$. This follows by moving the error term to the left
+of the distance inequality. If calibration fails with probability $\zeta$,
+the joint failure allowance is at most $\alpha+\zeta$.
+
+For example, suppose we estimate each of $F$ recorded sign means for
+each of $h$ labels using $m_{\rm cal}$ independent runs per label and
+setting. Each recorded sign lies in $[-1,1]$. Hoeffding's inequality
+and a sum over the $hF$ chances of error give
+\[
+ \Pr\!\left(\max_{f,j}|\widetilde A_{fj}-A_{fj}|>\eta\right)
+ \leq 2hF\exp(-m_{\rm cal}\eta^2/2).
+\]
+Thus one may use $\eta=\sqrt{2\log(2hF/\zeta)/m_{\rm cal}}$.
+Several signs can come from the same run. This calculation requires
+independence across runs for each mean. It allows the signs within a
+run to be correlated. For the four-count experiment there are $h=4$
+first-register labels. The second register must still be prepared as
+an independent draw from the reference on each calibration run.
+
+A common calibration error is different from an offset between arms.
+If each actual difference is within $\xi$ of the modeled contrast $d_f$,
+the triangle inequality replaces $\tau$ by $\tau+\xi$ in both the rejection
+threshold and the interval. Without a bound on such an offset, a change in
+the apparatus can mimic a change in the state. Our simulations use
+the exact model response and $\xi=0$.
+
+\subsection{Two unknown preparations and nonlinear comparisons}\label{sec:nonlinear}
+When neither source has a trusted description, two independent copies allow
+a different comparison \cite{cert,collections}. In one arm choose $\rho\rho$
+or $\sigma\sigma$ equally often in expectation. In the other choose
+$\rho\sigma$ or $\sigma\rho$. With $H=\rho-\sigma$ and the same measured
+sign observable $W_g$ in all four assignments, the expected contrast is
+\begin{equation}\label{eq:two}
+ d_g=\tfrac12\Tr[W_g(H\otimes H)] .
+\end{equation}
+For the ideal SWAP observable this equals $\|H\|_2^2/2$, where
+$\|\cdot\|_2$ denotes the Hilbert--Schmidt norm. The signal is quadratic in
+the change. At fixed dimension a signal proportional to $D^2$ leads to
+a sufficient shot budget proportional to $D^{-4}$ for this bounded-sign
+test. Theorem~\ref{thm:test} still applies, while the linear interval
+\eqref{eq:interval} requires a different argument. Appendix~\ref{sec:quadratic}
+gives that argument for calibrated Bell mixtures. Appendix~\ref{sec:registerbounds}
+derives the corresponding bounds for independent pairs and for general
+states measured with full Pauli scans.

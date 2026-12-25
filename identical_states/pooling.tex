@@ -1,0 +1,107 @@
+\clearpage
+\section{A change that hides in many correlations}\label{sec:spread}
+Consider a source that should produce the uniformly mixed state $I/d$.
+An error in a single correlation is easy to describe. Take the product
+of all $Z$ readings. The target gives a mean of zero. Suppose the
+candidate gives $.30$. Positive products now occur 65\% of the time.
+A test that checks every product separately has a good chance of
+finding that one.
+
+Now rotate the direction of the error on $k$ sites, leaving every
+measurement setting fixed. Write
+\begin{equation}\label{eq:tilt}
+ B=(X+Y+Z)/\sqrt3,\qquad
+ Q_k=B^{\otimes k}\otimes Z^{\otimes(n-k)},\qquad
+ \rho_k=(I+.30Q_k)/d .
+\end{equation}
+The Pauli matrices square to the identity and anticommute in pairs,
+so $B^2=I$. Each $Q_k$ has equally many eigenvalues $+1$ and $-1$.
+Every candidate is a physical state with the same eigenvalues and
+$D(\rho_k,I/d)=.15$. Expanding the product gives $3^k$ nonzero
+correlation means, each $.30/\sqrt{3^k}$. Their squared sum stays .09.
+At five rotated sites each individual positive outcome probability
+is only about 50.96\%.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{figures/pooled_failure.pdf}
+\caption{Left, how the change is distributed on five qubits. Right,
+exact probabilities for the earlier test using one product per run
+and 240 runs per product. The spread case uses $k=n$ at each size.
+The dashed curve is the probability of rejecting a correct source.}
+\label{fig:failure}
+\end{figure}
+
+\subsection{An exact diagnostic for the earlier rule}
+There are $L=4^n-1$ individual checks. In each, count the positive
+answers from 240 independent runs. Under equality the count follows
+a binomial distribution with success probability $1/2$. Allow $.05/(2L)$
+in each tail and reject if any count is outside its acceptance interval.
+Let $h(t)$ be the probability of staying inside that interval when
+the sign mean is $t$. Independence between the separate checks gives
+\begin{equation}\label{eq:peak}
+ \Pr_{\rho_k}(\text{reject})=1-
+ h(.30/\sqrt{3^k})^{3^k}\,h(0)^{L-3^k}.
+\end{equation}
+At five qubits the interval is 89 through 151, inclusive.
+With 245,520 copies the detection rate falls from 74.18\% at $k=0$
+to 5.19\% at $k=5$. The false alarm rate is 4.33\%. Even the same
+spectrum and distance can leave a test with very different power.
+The direction $B$ is used only to build the candidates. A laboratory
+told that direction in advance could measure it directly.
+
+\clearpage
+\section{Combining answers to the same question}\label{sec:pool}
+\subsection{What the statistic should estimate}
+Let $\pa$ be the set of nonidentity Pauli products and put
+$r_P=\Tr(P\rho)$, $s_P=\Tr(P\sigma)$. Define the total squared change
+\begin{equation}\label{eq:energy}
+ x=\sum_{P\in\pa}(r_P-s_P)^2=d\Tr[(\rho-\sigma)^2]\ge4D^2 .
+\end{equation}
+The equality follows from orthogonality $\Tr(PQ)=d\,\mathbf1\{P=Q\}$.
+The inequality follows by applying Cauchy--Schwarz to the eigenvalues
+of $\rho-\sigma$. Every state at distance at least $\delta$ contributes
+at least $4\delta^2$ to $x$. The quantity $x$ can be useful for testing
+without being a precise measure of trace distance.
+
+A setting $b$ lists one axis per qubit. Write $P\preceq b$ when the
+axes match wherever $P$ acts. Let $m_P$ be the number of independent
+runs compatible with $P$. Assume the measured product $Y_{iP}=\pm1$
+has mean $g_P r_P$, with known positive attenuation $g_P$ independent
+of which compatible setting was used. For independent symmetric sign
+errors of probability $e_{ia}$ at site $i$ on axis $a$, the local
+factor is $\eta_{ia}=1-2e_{ia}$ and
+\[
+               g_P=\prod_{i:P_i\ne I}\eta_{iP_i}.
+\]
+This assumption concerns the detector. The state can be entangled.
+Section~\ref{sec:paths} explains how we handle asymmetric readout.
+
+\subsection{Why multiply different runs?}
+For a compatible shot define $Z_{iP}=Y_{iP}/g_P-s_P$. Its mean is the
+change we seek. Squaring its sample average adds a positive contribution
+from ordinary fluctuations, even for a correct source. Multiplying
+different runs removes that contribution because fresh copies are
+independent. The statistic we use is
+\begin{equation}\label{eq:U}
+ U=\sum_{P\in\pa}
+ \frac{\left(\sum_i Z_{iP}\right)^2-\sum_i Z_{iP}^2}{m_P(m_P-1)},
+ \qquad \E U=x .
+\end{equation}
+Each sum uses the compatible shots for that product, with $m_P\ge2$.
+The subtraction removes exactly the terms where a run is multiplied
+by itself. Only two running sums are needed for each product.
+
+For example, suppose we have two independent runs of each of $XX,XY,XZ$.
+Each basis supplies one pair of answers about $XI$ if we pair only
+within bases. Pooling the six answers gives 15 unordered pairs. Twelve
+of these join different bases. There are still only six independent
+observations. The proof in Appendix~\ref{app:upper} accounts both for
+reused shots and for different products of a single bit string.
+
+\subsection{When to retain a check for one large change}
+A large isolated discrepancy can be obvious on its own. Adding every
+other squared discrepancy also adds fluctuation. We therefore evaluate
+a second rule that reserves half of the false alarm allowance for the
+largest standardized discrepancy and half for $U$. This costs some
+sensitivity when all the evidence is weak. Section~\ref{sec:ideal}
+measures the tradeoff on the same records.

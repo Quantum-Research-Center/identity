@@ -1,0 +1,53 @@
+\clearpage
+\section{Physical connectivity and selected paths}\label{app:graphs}
+\subsection{Sherbrooke}\label{sec:shergraph}
+The 127 circles are physical qubits in the IBM snapshot of 26 February 2025
+\cite{ibm}. Follow an arrow from the first ECR operand to the second. For example,
+qubit 1 can apply ECR with 0 or 2 in that order. The compiler can synthesize a
+controlled NOT in either direction by adding local gates.
+
+\smallskip
+\begin{minipage}{\linewidth}
+\centerline{\includegraphics[width=.905\linewidth]{figures/sherbrooke_connectivity.pdf}}
+\captionof{figure}{Sherbrooke. The screen in Section~\ref{sec:paths} keeps 134 of 144 links. Qubits 6, 56, 84
+and 92 become isolated. Qubits 7 and 8 can still interact with each other, but cannot
+reach the other 121 connected sites. The dashed links remain part of the chip.}
+\end{minipage}
+\begin{center}\small
+\captionof{table}{Paths used in the register-size studies. Scores follow \eqref{eq:path}.}
+\begin{tabular}{llr}
+\toprule
+Path & Physical qubits in experiment order & Score $C(P)$\\
+\midrule
+Low & 101, 100, 110, 118, 119, 120, 121, 122, 123, 124 & .1583\\
+Middle & 76, 75, 90, 94, 95, 96, 109, 114, 115, 116 & .3593\\
+High & 27, 28, 35, 47, 46, 45, 54, 64, 65, 66 & .5498\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\clearpage
+\subsection{Torino}\label{sec:torgraph}
+Each line connects two of the 133 physical qubits in the IBM snapshot of
+26 February 2025 \cite{ibm}. The CZ gate is symmetric. The backend lists both
+orders for every link, so 300 ordered entries give 150 physical links.
+
+\smallskip
+\begin{minipage}{\linewidth}
+\centerline{\includegraphics[width=.905\linewidth]{figures/torino_connectivity.pdf}}
+\captionof{figure}{Torino. The screen keeps 139 links. Qubits 19, 58, 86 and 97 become isolated.
+Qubit 58 passes the readout cutoff, but both links to its neighbors fail the gate
+cutoff. The remaining 129 sites form a single connected component.}
+\end{minipage}
+\begin{center}\small
+\captionof{table}{Paths used in the register-size studies. Scores follow \eqref{eq:path}.}
+\begin{tabular}{llr}
+\toprule
+Path & Physical qubits in experiment order & Score $C(P)$\\
+\midrule
+Low & 5, 6, 7, 8, 17, 27, 28, 29, 36, 48 & .2117\\
+Middle & 50, 49, 48, 47, 46, 55, 65, 66, 67, 74 & .4278\\
+High & 28, 27, 26, 25, 35, 44, 43, 42, 41, 40 & .6004\\
+\bottomrule
+\end{tabular}
+\end{center}

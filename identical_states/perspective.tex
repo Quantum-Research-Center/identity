@@ -1,0 +1,61 @@
+\clearpage
+\subsection{Which differences are we willing to overlook?}\label{sec:meaning}
+Suppose a laboratory has a reliable test for the four Bell frequencies.
+If the supplier promises to prepare a randomly chosen Bell label, that
+test answers the laboratory's question. Now remove the promise.
+A source could preserve every frequency and introduce a relative phase
+that affects the next experiment. The records have lost none of their
+accuracy. What changed is the conclusion they support.
+
+\textbf{Learning a state and recognizing a target.}
+Tomography aims to separate every pair of possible states. Recognition
+asks whether any other state can produce the target's answers.
+Consider a single qubit. If a direct measurement always gives zero,
+the only possible state is $\ket 0$. The same device cannot distinguish
+$(\ket0+\ket1)/\sqrt2$ from $(\ket0-\ket1)/\sqrt2$. It can recognize
+one target perfectly from exact probabilities while leaving many other
+pairs of states indistinguishable. This distinction is central to work
+on deciding properties from incomplete measurements \cite{membership}.
+
+There is a catch for mixed targets. Think of a coin that always lands
+heads, then of a coin with equal chances of heads and tails. In the
+second case we can move the probability in either direction. Likewise,
+if all the eigenvalues of $\sigma$ are positive, small changes in every
+matrix direction that preserves total probability are physically possible.
+If a fixed collection of single-copy measurements misses any such
+direction, a nearby state has exactly the same records as $\sigma$.
+For this kind of target the ability to recognize it already requires
+measurements from which the whole state could in principle be recovered.
+We can still save work by making a decision directly from the data.
+Appendix~\ref{app:reference} proves the claim and explains the role of
+one copy. A test of two fresh candidate copies can use their joint
+behavior, as in Appendix~\ref{sec:paired}.
+
+This is why the question about resources matters. A joint test on many
+copies can be designed to answer only the identity question. A
+single-copy apparatus may have to preserve enough information to answer
+many other questions. Even then, the experimenter need never reconstruct
+a matrix to decide that a source has changed.
+
+\textbf{What should be trusted?}
+The inverse circuit method trusts a description of the intended preparation
+and the gates used to reverse it. Local checks trust that a small set of
+properties selects the state, as it did for $\Phi^+$. Comparing two sources
+relaxes the need for a description, but a shared error can make both
+sources agree on the wrong state. A classical shadow preserves the option
+of asking new questions later. That flexibility matters if we do not yet
+know which error to look for.
+
+\textbf{When is it safe to discard a record?}
+Imagine saving only the number of matches in Table~\ref{tab:inputs}.
+We could discard the remaining details safely for a particular decision
+if, given that number, their distribution were the same under all the
+possibilities we were comparing. Then we could simulate those details
+later without knowing the answer. Here we cannot. Even after we learn
+how many pairs disagreed, the kinds of disagreement can still tell us
+which source was present.
+
+This suggests two places to look for missing evidence. The first is
+inside the measurement record, before we compute the SWAP score.
+The second is at the source, before we forget how the reference was
+made. The next two sections explore these possibilities separately.

@@ -1,0 +1,184 @@
+\clearpage
+\section{What if the reference hides the change?}\label{sec:tag}
+
+\subsection{Two laboratories receive the same reference}
+A source flips a fair coin. On heads it sends $\ket0$, and on tails it
+sends $\ket1$. The laboratory receives the uniformly mixed qubit $I/2$.
+Another laboratory receives the same kind of qubit and also a slip of
+paper with the coin result. Both laboratories use the circuit on the
+right of Fig.~\ref{fig:swap}. They can draw strikingly different conclusions.
+
+Suppose the candidate always sends zero. Half the time its bit agrees
+with the reference. Suppose instead that it always sends one. The
+agreement rate is still one half. The laboratory with the slip can sort
+the runs by the coin result. On heads, agreement means the candidate
+gave zero. On tails, disagreement means the candidate gave zero. It can
+therefore recover the result of a direct measurement on the candidate.
+
+\begin{figure}[htbp]
+\centering
+\[
+\Qcircuit @C=1.3em @R=1.1em {
+\lstick{\text{candidate}} &\qw &\ctrl{1}&\gate{H}&\meter&\rstick{a}\cw\\
+\lstick{\ket{0}} &\gate{X^j}&\targ&\qw&\meter&\rstick{b}\cw
+}
+\qquad
+\begin{array}{ccc}
+\text{Coin }j & \text{Comparison } b & \text{Candidate bit}\\
+0 & 0 & 0\\
+0 & 1 & 1\\
+1 & 0 & 1\\
+1 & 1 & 0
+\end{array}
+\]
+\caption{A one-bit preparation record. A fair coin $j$ controls whether
+the reference bit is flipped. Outcome $b$ reports disagreement.
+The last column equals $b$ when $j=0$ and $1-b$ when $j=1$.
+The other outcome $a$ is unnecessary for this question.}\label{fig:tag}
+\end{figure}
+
+The extra information concerns the reference alone. Its coin is independent
+of the candidate. An observer who receives only the reference qubit has
+no way to tell whether the sender wrote down the result. In fact, when
+we discard the slip, \emph{all four} ideal Bell outcomes have probability
+$1/4$ for every candidate qubit. Saving more of the detector record
+cannot repair that loss. This is a different failure from the one in
+Fig.~\ref{fig:counts}.
+
+This experiment assumes a source that can select a preparation and
+release one classical bit per run. The bit may be the result of a
+controller decision already made inside the source. If we receive an
+unknown quantum reference with no access to its preparation, we cannot
+infer the missing record from its density matrix. If we can measure the
+candidate freely, reading it directly is simpler. The useful case is a
+fixed comparison apparatus paired with a programmable reference source.
+
+\subsection{Which bit should the source keep?}
+Return to a reference that chooses uniformly among the four Bell labels.
+Suppose the source reports whether its label has a plus sign.
+Combining this bit with the sign disagreement reveals the candidate's
+sign. The reference letter is still a fair coin. The two candidates
+$\Phi^+$ and $\Psi^+$ therefore remain indistinguishable.
+
+Instead ask whether the reference label was \emph{exactly} $\Phi^+$.
+A yes answer occurs only one quarter of the time. On those runs, the
+two disagreement bits identify the entire candidate label. Over many
+runs they reveal all four frequencies. A less evenly divided question
+can tell us more about the property we care about. Both strategies use
+one bit. Neither can see the phase change of Section~\ref{sec:coherence}
+if the reference is always drawn from the Bell basis.
+
+\clearpage
+\subsection{Can one bit suffice for an arbitrary target?}\label{sec:anytarget}
+Imagine that the source is free to change its recipe, provided that
+anyone ignoring the bit still receives exactly $\sigma$. Can it choose
+two preparations so that their labels and the Bell results decide if
+$\rho=\sigma$? The answer is yes for ideal measurements and exact
+outcome probabilities. How often we need to repeat the experiment is
+a separate issue.
+
+Here is the idea. A single Bell measurement tells us whether two qubits
+agree along $X$ and along $Z$. The two answers together also give an
+answer along $Y$, with a minus sign in the conversion. For several
+qubits we multiply the appropriate signs. For instance, use the $X$
+answer on the first pair and the $Z$ answer on the second. The average
+then equals
+\[
+ \underbrace{\langle XZ\rangle_{\rho}}_{\text{candidate}}
+ \ \underbrace{\langle XZ\rangle_{\omega}}_{\text{reference}},
+ \qquad \langle P\rangle_\rho=\Tr(P\rho).
+\]
+Here $\omega$ denotes the preparation selected by the source.
+Whenever the second factor is known and nonzero, we can recover the
+first. Using a known extra state to learn many properties from a fixed
+joint measurement has a long history \cite{universal,jiang}.
+Our added constraint is that the two reference preparations must average
+to the target we are testing.
+
+For Table~\ref{tab:inputs}, choose a single qubit whose averages along
+$X,Y,Z$ are all $1/\sqrt3$. Let $\phi$ be the state of two independent
+copies of this qubit. Send $\phi$ on one fifth of the runs and send
+\[
+                 \omega_0=(\sigma-.20\phi)/.80
+\]
+on the others. Record which choice was made. Appendix~\ref{sec:flagproof}
+checks that $\omega_0$ is a physical state for this particular target.
+The average is exactly $\sigma$. Every individual and two-qubit product
+average of $\phi$ is nonzero. The marked fifth of the runs can therefore
+answer all 15 questions needed to describe an arbitrary two-qubit state.
+
+In particular, consider the change in Section~\ref{sec:coherence}.
+Reading the first candidate qubit gives zero with probability .68
+instead of .50, although all four Bell frequencies stay unchanged.
+On the marked runs the mean $Z$ comparison changes by
+$(2\times.68-1)/\sqrt3\simeq.208$. Without the bit the mean stays at
+zero because $\langle ZI\rangle_\sigma=0$. The reference has the same
+average state in both experiments.
+
+\textbf{What happens at the boundary?}
+Some targets cannot contain even a small amount of an arbitrary chosen
+state. For example, a source whose average is $\ket0$ must always send
+$\ket0$. This looks like an obstacle, but perfect agreement along $Z$
+already identifies that target. In general we need only learn what
+happens in the part of the state space occupied by the target. If the
+candidate agrees there and all the probability is accounted for,
+positivity leaves no room for a difference elsewhere.
+Appendix~\ref{sec:flagproof} proves this for any number of qubits and
+gives a bound when the agreement is approximate.
+
+\clearpage
+\subsection{How should we spend a limited number of runs?}\label{sec:direction}
+The marked preparation in the previous example works for many questions
+at once. For a long product of $X,Y,Z$ readings, however, its reference
+factor falls as $(1/\sqrt3)^n$. Dividing by a tiny number amplifies
+sampling errors. There is another way to use the bit if we can change
+the recipe on a schedule.
+
+Start with the uniformly mixed target $I/d$, where $d=2^n$. Pick a
+question in advance, say $XZ$ on two qubits. Prepare the first reference
+qubit randomly with $X$ value $+1$ or $-1$, and the second independently
+with $Z$ value $+1$ or $-1$. Send just the product of these values.
+Multiply it into the product of the two comparison signs. Ideally the
+answer has exactly the distribution of measuring $XZ$ directly on the
+candidate. The setting $XZ$ is known from the schedule. The source
+sends one extra bit about its random choices.
+
+\begin{center}\small
+\begin{tabular}{@{}ccccl@{}}
+\toprule
+Reference $X$ & Reference $Z$ & Bit as sign & Comparison & Inferred $XZ$\\
+\midrule
+$+1$ & $-1$ & $-1$ & $+1$ & $-1$\\
+$-1$ & $-1$ & $+1$ & $+1$ & $+1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Repeat for every product $P$ of $I,X,Y,Z$ except the all-identity
+product. A factor $I$ means that we ignore that site. There are
+$L=4^n-1$ questions. In the ideal case the schedule gives each the
+same share of the runs. It uses exponentially many settings and gains
+no advantage over freely chosen direct measurements.
+
+Now suppose the hardware retains a fraction $|\lambda_P|$ of the mean
+for question $P$. For example, a sign reversed with probability .25
+retains half the mean. Since the uncertainty in an average of independent
+signs falls roughly as the inverse square root of the number of runs,
+that question needs four times as many runs as a perfect one. This
+suggests assigning a fraction
+\begin{equation}\label{eq:allocate}
+ w_P=\frac{1/|\lambda_P|^2}{\sum_{Q\ne I}1/|\lambda_Q|^2}
+\end{equation}
+to each question. If the hardware erases an answer altogether, we
+must change the experiment.
+
+There is a reason to take this rule seriously even if the source can
+choose more complicated preparations. Under the error model in
+Appendix~\ref{sec:optimal}, any binary record has a limited total
+sensitivity to the different changes. Spending more of it on one
+question leaves less for the others. Equation~\eqref{eq:allocate}
+achieves the largest possible separation for the hardest change, using
+the probability measure of separation defined there. This guarantee
+applies to that measure and model. Study~IV examines how well the same
+idea works when the actual gates mix the answers and we have to make
+a decision from a finite sample.

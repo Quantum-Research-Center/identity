@@ -1,0 +1,218 @@
+\begin{abstract}
+Two devices can give the same answers to one measurement and opposite
+answers to the next. How can we tell whether a device prepares the state
+we intended, when the gates and detectors used to test it also make errors?
+We examine what information survives three choices. Which measurement
+do we perform, which outcomes do we keep, and what do we know about
+the reference? A single similarity score can miss a change in any mixed
+target. For a mixture of four two-qubit states, counting the ways the
+copies disagree revealed a change hidden by the usual SWAP score.
+At 30,240 runs it detected the change in 99.15\% and 95.85\% of trials
+on two simulated IBM devices. A uniformly mixed reference can hide
+even these differences. We prove that if we control how the reference
+is prepared, one recorded bit can make identity with any known target
+decidable from ideal Bell measurement probabilities. We derive a rule
+for distributing runs under noise and test it on one to five qubits.
+Choosing the detector using calibration data mattered more than the
+extra bit on some layouts.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+Imagine that two laboratories share a source of pairs of qubits. Each
+laboratory reads its qubit as a zero or a one. The source is supposed to
+give matching bits, with $00$ and $11$ equally likely. After a repair, the
+laboratories repeat this check many times. The bits still match. Can the
+laboratories safely use the source in the next stage of their experiment?
+
+The answer depends on what the next stage does. Consider the two states
+\[
+ \ket{\Phi^+}=\frac{\ket{00}+\ket{11}}{\sqrt{2}},
+ \qquad
+ \ket{\Phi^-}=\frac{\ket{00}-\ket{11}}{\sqrt{2}} .
+\]
+The symbol $\ket{00}$ means that both qubits are in state zero. The
+plus and minus signs specify how two possible outcomes combine. Reading
+the bits directly hides the sign. Now let each laboratory apply a
+Hadamard gate, a rotation that allows the two possibilities to interfere,
+before reading its bit. The bits always agree for $\Phi^+$ and always
+disagree for $\Phi^-$. A source could have switched completely from one
+state to the other while passing every original check.
+
+This is why state identity matters. A team may replace a long preparation
+circuit with a shorter one, compare two quantum processors, or distribute
+pairs over a noisy link \cite{cross,local}. The team needs to know how
+much the replacement could change the outcome of a later experiment.
+The example also shows a limit of repetition. Even infinitely many direct
+readings would never have exposed the changed sign.
+
+\subsection{What would it mean to solve the problem?}\label{sec:decision}
+We use $\sigma$ for the state we want and $\rho$ for the state the source
+actually prepares. A quantum state specifies the probabilities of all
+possible measurements. Two preparations are identical as states if they
+give the same probabilities for every measurement, even when different
+circuits produced them. A repeatable source gives us a fresh copy on
+each run. An individual run, often called a \emph{shot}, gives just one
+random outcome.
+
+We need a way to express the largest error a future experiment could
+see. Imagine trying every possible yes-or-no measurement on a single
+copy. For each measurement, compare the probabilities of a yes answer.
+The largest possible difference is the \emph{trace distance}
+\begin{equation}\label{eq:trace}
+ D=\D(\rho,\sigma)
+  =\max_{0\le E\le I}\big|\Pr_\rho(E)-\Pr_\sigma(E)\big|
+  =\tfrac12\|\rho-\sigma\|_1 .
+\end{equation}
+Here $E$ specifies the yes outcome. The last expression is a way to
+compute the distance from the matrices describing the two states.
+Appendix~\ref{app:proofs} derives the equality. In our opening example
+$D=1$ because one choice of measurement distinguishes the states
+perfectly. If $D\leq .10$, the probability of any event in a subsequent
+experiment using one copy can change by at most ten percentage points.
+
+There is a related question that we can now answer. If we knew both
+states and received one of them, chosen by a fair coin, how often could
+we guess its source? Guess the first source on a yes answer and the
+second on a no answer. The success rate is half of one plus the
+difference in yes probabilities. Even the best measurement therefore
+succeeds only $(1+D)/2$ of the time. At $D=.15$ that is 57.5\%.
+Our task is harder in one respect and easier in another. We do not know
+the candidate state, but we can request more copies.
+
+The mathematical testing problem is to distinguish equality from a
+change of at least a chosen size $\delta$ \cite{cert,restricted}. We
+write the two possibilities as
+\[
+ H_0:\ \rho=\sigma,\qquad H_1:\ D\geq\delta .
+\]
+We want few false alarms when $H_0$ holds and a high probability of
+detecting a change under $H_1$. We make no promise about the detection
+rate for $0<D<\delta$. Such a distinction is necessary. As two states
+approach each other, the outcome probabilities of any fixed finite
+experiment can become arbitrarily close.
+
+There is also a practical question about acceptance. Suppose a change
+of up to .10 is tolerable. To accept the preparation we need evidence
+that $D$ is at most .10. If our data only narrow $D$ to the range
+$[0,.25]$, equality remains possible, but so does an unacceptable error.
+We should then say that the data are inconclusive. Our experiments use
+$\delta=.15$ for a specific change and .10 for the acceptance tolerance.
+
+\subsection{Why can a test give the wrong answer?}
+There are three different difficulties. To see why we need a different
+remedy for each one, suppose a detector reports a one in 52 out of 100
+runs. The target predicts a reading of one in 50\% of runs.
+
+\textbf{A measurement can miss the change.}
+Even if the true probability were exactly one half, the source could
+have changed. Either detector in our opening example reports a one
+in half the runs for both states. We needed to change the measurement and
+compare the two laboratories' records to see the difference.
+
+We can express this difficulty for any finite set of available experiments
+$\mathcal C$. Each experiment $c$ takes one copy and returns a record,
+such as a string of bits. Include any fixed reference, choice of physical
+qubits and detector errors in $c$. Let $P_c(A\mid\rho)$ be the probability
+that the record falls in a set $A$ when we supply $\rho$. The largest
+probability change visible to this equipment is
+\[
+ D_{\mathcal C}(\rho,\sigma)
+   =\max_{c\in\mathcal C}\max_A
+    |P_c(A\mid\rho)-P_c(A\mid\sigma)|\ \leq\ D .
+\]
+The inequality holds because checking membership in $A$ is itself a
+yes-or-no measurement. With direct readings alone, the two states in
+the introduction have $D_{\mathcal C}=0$ even though $D=1$.
+If every available experiment gives identical outcome probabilities,
+every sequence of independent repetitions does too. Any rule that
+raises a false alarm at most 5\% of the time will detect this change at
+most 5\% of the time. Adding the rotated measurement raises $D_{\mathcal C}$
+to one in the ideal example.
+
+\textbf{A visible change can be too small to resolve.}
+An ideal source that produces a one with probability $x$ gives an
+observed fraction with standard deviation $\sqrt{x(1-x)/m}$ in $m$
+independent runs. This describes how much that fraction typically
+varies when we repeat the experiment. At $x=.50$ and $m=100$ the
+standard deviation is .05. A result of .52 is entirely plausible by
+chance. At 10,000 runs the standard deviation falls to .005.
+Halving the standard deviation costs four times as many runs.
+
+\textbf{The apparatus can imitate a change.}
+Suppose the detector reports a one for 4\% of the zeros and reads
+every one correctly. The right source now gives a recorded one with
+probability $.50+.04(.50)=.52$. This is exactly what a perfect detector
+would report for a changed source with probability .52. Even unlimited
+data from this detector alone cannot tell the two explanations apart.
+We need an independent check of the detector or a comparison with a
+trusted source under the same conditions.
+
+\subsection{What information is available?}
+A description of the desired state and a machine that prepares a
+reference copy are different resources. In the opening example, knowing
+the formula for $\Phi^+$ tells us which two checks to perform. We can
+write down the target answers without using a second machine. If all
+we have is a working machine from before the repair, we must learn its
+answers too.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}p{.255\linewidth}XX@{}}
+\toprule
+What we have & What we can do & What we still need to check\\
+\midrule
+A mathematical description of the target &
+Predict the outcomes of selected measurements on the target. &
+Could another state give all the same answers?\\[5pt]
+A circuit for making reference copies &
+Compare the candidate and the reference on the same equipment. &
+How accurately does the circuit prepare the intended reference?\\[5pt]
+Two unfamiliar sources &
+Compare repeated draws from each source with draws from different
+sources. &
+Could the sources agree with each other while both differ from the
+state we wanted?\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Where the copies are available also matters. Two laboratories can
+coordinate their choice of measurement and exchange recorded bits by
+ordinary communication. A measurement that acts on both copies together
+requires a way to bring their quantum information together. Even on the
+same processor, a gate may be available only between neighboring qubits.
+
+The original experiment in this project asked a more specific question.
+If two sets of qubits occupy distant parts of a chip, should we move
+them together to measure their overlap, or measure them separately and
+compare the records afterward? That choice remains important. It also
+raises a prior question. Even if we measured the overlap perfectly,
+would it tell us whether the state was right?
+
+\subsection{Contributions}
+We first explain how existing methods approach these questions and what
+information each keeps. Our contribution is to connect that choice of
+information to a test that can still be interpreted when the measuring
+device is imperfect.
+
+\begin{enumerate}
+\setlength{\itemsep}{3pt}\setlength{\topsep}{3pt}
+\item We construct a change in a mixed state that leaves its overlap with
+the target exactly unchanged. We then use the same four measured bits
+to compare the usual SWAP score with four counts of agreement and
+disagreement. We derive a condition on the reference state that tells
+us when the four counts determine the mixture.
+\item We give a way to decide which measurements to repeat if one batch
+of data might be unreliable. We show how to calculate the largest
+change that could still have escaped detection, and how many runs
+suffice to detect a specified change.
+\item We show how one bit about the reference preparation can reveal
+a change that even the full measurement record hides. We prove when
+this provides enough information in principle. For a uniformly mixed
+target we also derive how to protect the hardest change to detect under
+a specified model of detector and recording errors.
+\item Four studies revisit the original overlap experiment, compare
+measurements, vary qubit placement and size, and test the additional
+bit against direct measurements. All new experiments use local
+simulations with archived device data.
+\end{enumerate}

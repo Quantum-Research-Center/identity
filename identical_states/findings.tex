@@ -1,0 +1,221 @@
+\section{Study II. What changes can the measurements reveal?}\label{sec:results}
+
+\subsection{Three ways to read the same four bits}\label{sec:rescore}
+Our first comparison holds every physical step fixed. On sites 0 through
+4 of each chip model we used the three assignments in
+Appendix~\ref{sec:destructive}. We prepared two independent target draws
+in one group of runs and a candidate and a target draw in the other.
+We saved the counts of all 16 possible four-bit results separately for
+each group and placement. We then analyzed those very same counts
+three times.
+
+\begin{enumerate}
+\setlength{\itemsep}{1pt}
+\item \textbf{SWAP sign.} Multiply the two signs from the ordinary
+destructive SWAP measurement in Fig.~\ref{fig:swap}.
+\item \textbf{Match alone.} Count how often the two Bell labels agree
+in both letter and sign.
+\item \textbf{Four counts.} Keep all four categories of Fig.~\ref{fig:counts}
+separate. Compare the two groups in each category.
+\end{enumerate}
+
+Each placement gives one batch. We set $F=3$ for each one-number test
+and $F=12$ for the four counts. This gives the latter a higher threshold
+because it looks for more possible differences. For each budget we
+generated 2,000 independent trials, using one set of simulated outcomes
+per trial for all three calculations. The only change was how we used
+the bits. None of the calculations used the hidden preparation labels.
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=\linewidth]{figures/same_records.pdf}
+\caption{Detection of the change in Table~\ref{tab:inputs} on two archived
+chip models. The dashed curve shows what remains of the four-count test
+if the strongest batch is lost. The two one-number curves overlap near
+zero on Sherbrooke. Each point uses 2,000 trials.}\label{fig:same}
+\end{figure}
+
+At 30,240 runs, or 5,040 per group at each placement, the four counts
+detected the change in 1,983 of 2,000 Sherbrooke trials and 1,917 of
+2,000 Torino trials. The SWAP sign detected it in zero trials on either
+model. Counting matches alone detected it in zero trials on Sherbrooke
+and three on Torino. After removing the strongest batch, the four-count
+detection rates fell to 84.4\% and 62.35\%, respectively.
+
+Why do the one-number curves rise on Torino at very large budgets?
+Imperfect gates and readout can give different weights to the four input
+labels. The two ideal SWAP averages are equal, but the largest difference
+between their simulated averages across the three placements was .00928
+on Torino and .00084 on Sherbrooke. With enough runs even a small
+hardware-dependent difference may be detected. This does not make one
+score sufficient for every possible change in the mixture.
+
+The measurements have another limitation. For the four-count test $K$
+increased from 5 on an ideal device to 6.80 on Sherbrooke and 9.83 on
+Torino. Even after detecting this particular change, we could have
+difficulty ruling out other changes. The supplementary script
+\texttt{same\_records.py} records the outcome probabilities, compiled
+circuits and trial results for all four noise models.
+
+\subsection{Could a different circuit do better?}\label{sec:coherence}
+Next we let the choice of measurement vary. We returned to the five
+Sherbrooke sites and compared nine designs with a repeated local
+measurement as a control. Each had to recognize equal target inputs and
+detect the change in Table~\ref{tab:inputs}. We call a change in the
+probabilities of the four labels a \emph{population change}.
+
+We also included a different challenge. A source may produce a
+superposition of Bell labels, in which the relative signs between the
+labels influence later measurements. We call this effect \emph{coherence}.
+In our second challenge we take 18 percentage points from each of
+$\Phi^+$ and $\Phi^-$ and use the resulting 36 points to prepare
+$\ket{00}$. Since $\ket{00}=(\ket{\Phi^+}+\ket{\Phi^-})/\sqrt2$, a
+Bell measurement distributes those 36 points evenly back across the
+same two labels. Their measured frequencies have not changed. Yet the
+probability of reading zero on either individual qubit rises from .50
+to .68. Written as a density matrix, the new state is
+\begin{equation}\label{eq:coherence}
+ \rho_c=\sigma+.18\big(\ket{\Phi^+}\bra{\Phi^-}
+                         +\ket{\Phi^-}\bra{\Phi^+}\big).
+\end{equation}
+The two nonzero eigenvalues of $\rho_c-\sigma$ are $\pm.18$, giving
+$D=.18$. The overlap with $\sigma$ remains .390. This state lies outside
+the family of Bell mixtures, so we report detection only. In the noisy
+simulation the $\ket{00}$ component also has a different preparation
+circuit. Only the ideal comparison isolates the effect of coherence.
+
+\subsection{What the nine designs measure}
+One family of methods reads the Bell label directly by undoing its
+preparation. We call that circuit the \emph{inverse decoder}. A second
+family measures the individual qubits along different axes and compares
+their readings. A third gives the source a second register to interact
+with. This can hold a known test state, called a \emph{probe}, or a fresh
+copy from one of two unknown sources. The test called Bell syndromes
+uses a fixed $\Phi^+$ probe and reports two disagreement bits and their
+product as signs. This differs from the mixed reference experiment in
+Section~\ref{sec:rescore}.
+
+Table~\ref{tab:plans} lists the measurements each design uses.
+Each comparison uses a fresh target sample. We doubled the number of
+runs from 3,780 to 1,935,360 over ten budgets. Appendix~\ref{app:methods}
+shows the circuits and individual results. The left panels report how
+often we detected the population change. The right panels show how often
+we could confirm that equal inputs were within .10, except for the
+two-source test, where they show detection of coherence.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Measurement plans. $G$ counts batches, $S$ counts settings and $F$
+counts the differences we check. A larger $K$ gives a weaker distance
+bound. The last column uses the Sherbrooke model. The two-source test
+uses a different bound (Appendix~\ref{sec:quadratic}).}
+\label{tab:plans}
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Design & Recorded information & $G$ & $S$ & $F$ & $K_{\rm ideal}$ & $K_{\rm snap}$\\
+\midrule
+Inverse decoder & Two bits and parity & 3 & 3 & 9 & .750 & .809\\
+Local and tilted axes & Seven spin products & 7 & 7 & 7 & 1.500 & 1.639\\
+Controlled SWAP & Helper bit for seven probes & 7 & 7 & 7 & 3.000 & 5.281\\
+Bell syndromes & Two parities and product & 3 & 3 & 9 & .750 & .964\\
+Balanced shadows & Matched Pauli outcomes & 3 & 27 & 9 & .750 & .817\\
+Matched axes & Four-qubit products & 3 & 9 & 9 & .750 & .906\\
+Full Pauli scan & Local signs and products & 3 & 27 & 81 & .750 & .817\\
+Hybrid & Two decoders, three axes & 5 & 5 & 9 & .750 & .815\\
+Two sources & Like and unlike pairs & 3 & 3 & 3 & -- & --\\
+\midrule
+Repeated local control & Three scans of $XX,YY,ZZ$ & 3 & 9 & 9 & .750 & .817\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The inverse decoder and the joint Bell measurement extract the same three
+ideal correlations. Their values of $K$ under noise differ because the latter
+requires a second register and routing. The hybrid uses a joint decoder
+in each of two blocks. The other three blocks each measure a single local
+parity. In the class consisting only of complete decoders and single-axis
+blocks, each axis must occur in three blocks to survive any two deletions.
+With at most two decoders, this requires at least five blocks. The hybrid
+attains this restricted minimum (Appendix~\ref{sec:hybrid}).
+
+\subsection{Detection and certification require different budgets}
+Figure~\ref{fig:comparison} shows the first tested budget at which at least
+1,800 of 2,000 trials detected the population change. At 3,780 executions
+the decoder detected the change in \powerat{inverse}{3780} of trials
+under the Sherbrooke model. Hiding the strongest batch reduced that rate to
+\masked{inverse}{3780}. At the same budget the decoder could never certify
+proximity within .10, even on identical inputs. Indeed, $m=630$ and $F=9$
+give $\tau=.1933$. Even if $T=0$, the upper bound is
+$K\tau\simeq.156$, above tolerance. This is a limitation of the interval
+at that budget.
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=\linewidth]{figures/comparison.pdf}
+\caption{First tested execution budget reaching 90\% empirical detection of
+the population change. Lower values indicate fewer executions. ECR denotes
+the gate-only model and IBM the snapshot. The dash marks a maximum observed
+masked rate of 89.75\% for two sources. These are discrete budget comparisons.}
+\label{fig:comparison}
+\end{figure}
+
+For equal inputs the decoder's certification rate rose to
+\closeat{inverse}{15120} at 15,120 executions and
+\closeat{inverse}{30240} at 30,240. Controlled SWAP reached
+\closeat{controlled}{1935360} at 1,935,360. Its larger $K$ and additional
+settings both increase the cost. Across the equal-input tests the largest
+false-alarm rate with one artificially increased score was \maxalarm{}. These empirical
+frequencies complement the per-test bound in Theorem~\ref{thm:test}.
+
+\subsection{The cost of looking beyond populations}
+At 15,120 executions the decoder detected the coherence change in
+\rate{inverse}{15120}{coherence}{reject} of trials under the Sherbrooke model. The full Pauli
+scan detected it in \rate{tomography}{15120}{coherence}{reject}. The change
+introduces two ideal single-qubit gaps of .36, which a Bell population
+measurement discards. Conversely, the full scan detected only
+\powerat{tomography}{15120} of the population changes at that budget.
+It distributes its shots across 27 settings and must account for 81
+possible differences. Its sensitivity to a wider set of states comes at a measurable
+cost for the particular population change.
+
+The two-source test needs no separately trusted Bell probe. Its ideal gap
+is .015 for the population alternative and .0324 for the coherence alternative.
+At 967,680 executions it detected \powerat{paired}{967680} of population
+changes under snapshot noise, falling to \masked{paired}{967680} with
+masking. Its calibrated gap for the population change ranges from .01168 to
+.01236 across routes (Appendix~\ref{sec:quadratic}).
+
+\subsection{How conservative is the shot guarantee?}\label{sec:guarantee}
+How many runs should we request before collecting data? To guarantee
+detection even if one batch is lost, we want at least three batches
+to show a large change. The third largest expected gap, $\Delta_{(3)}$,
+therefore matters. If the specific change is known, we can calculate it
+from the calibration. If all we know is that the distance is at least
+$\delta$, the gap could be as small as $\delta/K$. Table~\ref{tab:guarantee}
+compares the resulting budgets for 90\% detection with a 5\% false-alarm
+limit. Theorem~\ref{thm:test} and Corollary~\ref{cor:power} in
+Appendix~\ref{app:proofs} give the formulas.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Total executions for 90\% detection after one replacement on the
+Sherbrooke snapshot. Uniform covers all Bell mixture changes with $D\geq.15$.
+Fixed uses the specific alternative in Table~\ref{tab:inputs}. Observed is a
+first tested budget reaching 90\% in the trials. The two analytic columns
+use unrounded gaps.}\label{tab:guarantee}
+\input{figures/power_budgets}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Design & $\Delta_{(3)}$ & Uniform & Fixed & Observed\\
+\midrule
+\budgetrows
+\bottomrule
+\end{tabular}
+\end{table}
+
+The tilted-axis design illustrates why the distinction matters. Its uniform
+budget is 141,372 executions. For this particular change, three blocks
+retain gaps of at least .1834, which reduces the sufficient budget to
+35,168. The inverse decoder has a much smaller difference between the two
+budgets. Even the fixed bounds can exceed the observed budgets because
+they cover every measured difference simultaneously and use only the range of a
+sign to bound fluctuations. Neither bound claims to give the minimum
+necessary sample size.

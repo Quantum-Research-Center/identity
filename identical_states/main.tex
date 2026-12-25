@@ -1,0 +1,100 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,top=.91in,bottom=.92in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,newtxtext}
+\usepackage{microtype,graphicx,xcolor,booktabs,tabularx,fancyhdr,titlesec}
+\usepackage{caption,needspace,placeins,qcircuit}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{hyperref}
+\definecolor{navy}{HTML}{162E43}
+\definecolor{sea}{HTML}{006F6C}
+\definecolor{ice}{HTML}{E9F5F3}
+\hypersetup{colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,
+  pdftitle={Testing Quantum State Identity with Noisy Pauli Measurements},
+  pdfauthor={Mithilesh Kumar, Haneen Muhammed, Donita Lemek, Fathima Ak and Sankhana Suresh},
+  pdfsubject={Finite-sample tests, measurement noise and qubit placement}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape\color{navy}Testing Quantum State Identity under Noise}
+\fancyhead[R]{\small\color{navy}Kumar et al.}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\titleformat{\section}{\color{navy}\Large\bfseries}{\thesection}{.65em}{}
+\titleformat{\subsection}{\color{navy}\large\bfseries}{\thesubsection}{.65em}{}
+\titleformat{\subsubsection}{\color{sea}\normalsize\bfseries}{\thesubsubsection}{.6em}{}
+\titlespacing*{\section}{0pt}{15pt plus 3pt minus 2pt}{5pt}
+\titlespacing*{\subsection}{0pt}{11pt plus 2pt minus 2pt}{3pt}
+\titlespacing*{\subsubsection}{0pt}{7pt}{2pt}
+\captionsetup{font=small,labelfont={bf,color=navy},labelsep=period,skip=5pt,
+  justification=raggedright,singlelinecheck=false}
+\captionsetup[table]{position=top}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2pt plus .5pt}
+\renewcommand{\arraystretch}{1.12}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\textfloatsep}{13pt plus 2pt minus 3pt}
+\setlength{\intextsep}{11pt plus 2pt minus 2pt}
+\renewcommand{\topfraction}{.92}
+\renewcommand{\bottomfraction}{.85}
+\renewcommand{\textfraction}{.07}
+\renewcommand{\floatpagefraction}{.75}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\DeclareMathOperator{\Tr}{Tr}
+\newcommand{\D}{D_{\mathrm{tr}}}
+\newcommand{\Prob}{\mathbb P}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\blocklabel}[1]{\begingroup\setlength{\fboxsep}{5pt}\colorbox{ice}{\small\sffamily\color{sea}\strut #1}\endgroup}
+\newcommand{\flow}[3]{\par\smallskip\centerline{\blocklabel{#1}\enspace$\longrightarrow$\enspace\blocklabel{#2}\enspace$\longrightarrow$\enspace\blocklabel{#3}}\smallskip}
+\newcommand{\smallnote}[1]{\par{\small\color{navy}#1\par}}
+
+\newcommand{\id}{\mathbb I}
+\newcommand{\E}{\mathbb E}
+\newcommand{\pa}{\mathcal P}
+\newcommand{\bases}{\mathcal B}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\trn}{\operatorname{tr}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\fontsize{21}{25}\selectfont\bfseries\color{navy}Testing Quantum State Identity\\[3pt]with Noisy Pauli Measurements\par}
+\vspace{9pt}
+Mithilesh Kumar$^{1,*}$, Haneen Muhammed, Donita Lemek, Fathima Ak and Sankhana Suresh\par
+\smallskip
+{\small $^1$Krea University, Sri City, Andhra Pradesh 517646, India\\
+$^*$\href{mailto:mithilesh.kumar@krea.edu.in}{mithilesh.kumar@krea.edu.in}}
+\end{center}
+\input{problem}
+\input{measurement_choices}
+\input{pooling}
+\input{guarantees}
+\input{studies}
+\input{limits}
+\clearpage
+\phantomsection
+\pdfbookmark[1]{References}{references}
+\begingroup
+\small
+\setlength{\bibsep}{5pt}
+\bibliographystyle{unsrtnat}
+\bibliography{main}
+\endgroup
+\clearpage
+\appendix
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\counterwithin{figure}{section}
+\counterwithin{table}{section}
+\input{pooling_proofs}
+\captionsetup{hypcap=false}
+\input{connectivity}
+\input{earlier}
+\end{document}
