@@ -1,15 +1,16 @@
-\chapterstart{Chip layouts}{Where should we place a larger experiment?}{sec:paths}
-So far we have chosen a measurement for a pair that already has a
-physical address. Suppose instead that we can decide where to prepare
-a larger state. We need to know which groups of qubits can talk to one
-another and how often the operations on each group fail.
+\chapterstart{Chip layouts}{Chip layout and register size}{sec:paths}
+The same measurement circuit can give different outcome
+probabilities on different physical qubits. We study this dependence
+by fixing the logical circuit and choosing the physical sites before
+state preparation. Transferring an unknown state between sites
+would introduce additional gate errors.
 
-\subsection{Reading the chip map}
+\subsection{Physical qubits and connections}
 We used IBM's archived descriptions of Sherbrooke and Torino from
 26 February 2025 \cite{ibm}. Each contains a wiring diagram and estimates
 of errors at individual sites and links. The full maps appear on
-pages~\pageref{sec:shergraph} and~\pageref{sec:torgraph}. Here is a
-short path through the middle region selected on Torino.
+pages~\pageref{sec:shergraph} and~\pageref{sec:torgraph}. The diagram shows
+the selected path with the median score on Torino.
 
 \begin{center}
 \begin{tikzpicture}[font=\small\sffamily\bfseries]
@@ -40,18 +41,23 @@ the 90th percentile on each chip. These are called low, middle and
 high in the figures. The labels refer to the score over all ten
 sites, even when we use only the first few.
 
-\point{How to interpret the score}{Adding reported error rates gives
-a convenient way to select contrasting regions \cite{mapping}. It is
-neither the probability that a circuit fails nor a measurement of
-the distance between two states.}
+\subsection{Effect of unequal readout errors}
+For independent symmetric readout errors $e_1,e_2$, a two-qubit
+correlation is multiplied by $(1-2e_1)(1-2e_2)$. Two error
+rates of 10\% give a factor of $.8\times .8=.64$. Error rates
+of zero and 20\% give $1\times .6=.60$. The sums are equal,
+but the two correlations have different sensitivities.
+We use the sum only to select regions \cite{mapping}. The
+calculations use the individual site and link errors.
 
 \clearpage
-\subsection{What changes when we add qubits?}
-First give all sites and links ideal behavior. This isolates the
-effect of wiring. Compare three plans on a line. We may read each
-qubit separately, choose permanent partners and sometimes measure
-them jointly, or change partners between trials. Recall that a smaller
-$W$ means less accumulated uncertainty in the estimate of total change.
+\subsection{Register size at fixed connectivity}
+To isolate the effect of connectivity, take ideal sites on a
+line. We compare separate measurements, optional measurements
+of fixed neighboring pairs, and measurements that allow a qubit
+to change partners between trials. At the uniform target, the
+standard deviation of the statistic in Section~\ref{sec:bell}
+is proportional to $W$ for a fixed sample size.
 
 \begin{center}\small
 \captionof{table}{Ideal design cost $W$ on a path. Lower values mean
@@ -67,16 +73,17 @@ Sites & Separate & Fixed partners & Switching & Saving\\\midrule
 \end{tabular}
 \end{center}
 
-With two sites there is only one possible partner. With ten sites,
-choosing pairs accounts for most of the reduction. Changing partners
-saves another 9.1\% in $W$. That percentage concerns the mathematical
-cost. A finite experiment need not save exactly that fraction of shots.
+For two qubits, separate
+measurements give $\sqrt{28^2-1}$ and the balanced pair gives
+$\sqrt{15\times5^2}$. On ten sites the best fixed partners account
+for most of the improvement. Switching saves a further 9.1\% in
+$W$. This need not be the percentage saved in an actual trial count.
 
-\subsection{What changes when we move the same ten qubits?}
-Next give each physical site and link a gain estimated from its
-reported error. These approximate gains help us plan the experiment.
-The table now asks about $\Lambda$, the information retained about
-the least visible small change. Here a \emph{larger} number is better.
+\subsection{Ten-qubit paths with different noise levels}
+For each physical site and link we estimate a gain from its reported
+error. We then compute $\Lambda$, the maximum attainable value of
+the smallest mean squared gain $h_P$. Larger values give faster
+detection of small changes for large numbers of trials.
 
 \begin{center}\small
 \captionof{table}{Predicted $\Lambda$ multiplied by 100,000 for readability.
@@ -88,23 +95,20 @@ Torino & 16.93 & 7.19 & 4.98 & 32.00\\\bottomrule
 \end{tabular}
 \end{center}
 
-Compare the first and third numbers for Sherbrooke. A small change
-in the least visible direction leaves about $22.11/4.72=4.68$ times
-as much information per trial on the low-score path. The number of
-qubits has stayed the same. Their physical addresses have changed.
-
-These calculations use the graph and the assumed gains. We have
-yet to run a quantum circuit in this comparison. Appendix~\ref{app:sim}
-describes how the plans were computed and checked.
+On Sherbrooke the low and high paths differ by a factor of
+$22.11/4.72\simeq4.68$ in $\Lambda$. Both have the same connectivity
+and the same ideal value $1/5^5$. The difference results from
+the estimated site and link gains. The tables use calculations
+from the calibrated model. No circuits were sampled for either
+table (Appendix~\ref{app:sim}).
 
 \clearpage
-\subsection{How much do we give up by choosing one objective?}
-Imagine that we have already designed the list of circuits to keep
-the total uncertainty $W$ low. We can still ask how well the list
-protects its weakest direction. To compare across chip sizes, divide
-the information in that weakest direction by the best possible value
-$\Lambda$ for the same chip. A result of 100\% means that we lose
-nothing by optimizing $W$.
+\subsection{Comparison of the two measurement designs}
+For each path we first choose the allocation that minimizes $W$.
+For that allocation we compute the smallest $h_P$ and divide it
+by $\Lambda$ for the same path. A ratio of 100\% means the
+allocation also gives the fastest limiting rate of detection
+for small changes.
 
 \begin{center}\centering
 \includegraphics[width=.99\linewidth]{figures/graph_tradeoff.pdf}
@@ -114,75 +118,78 @@ rate for small changes is retained when we minimize $W$. The colored
 lines use the middle regions and approximate gains.}
 \end{center}
 
-On the ideal ten-site path the plan that minimizes $W$ keeps 58.7\%
-of the best small-change rate. We can also turn the question around.
-The plan our calculation chose for the best rate has a $W$ value
-10.1\% above the minimum. The percentages differ because they measure
-different quantities.
+On the ideal ten-site path, minimizing $W$ retains 58.7\% of
+the best rate for small changes. In the limit where the leading
+exponential term applies, the same reduction in the logarithm
+of the miss probability therefore takes about $1/.587=1.70$
+times as many preparations.
 
-\subsection{What needs a circuit simulation?}
-A single gain is an approximation. For example, a detector might
-mistake 1 for 0 more often than it mistakes 0 for 1. A gate inserted
-to measure $X$ can itself introduce an error. Neither effect is
-fully described by uniformly shrinking the mean of every reading.
+Conversely, the allocation chosen for the best rate gives a value
+of $W$ only 10.1\% above the minimum. The two ratios measure
+different effects. The rate depends on the smallest $h_P$,
+whereas $W$ includes the uncertainty in every product.
 
-A simulator lets us supply an input state we know exactly, follow
-each operation and compute the probability of each possible output.
-We can then test how the plans behave under more detailed assumptions
-about the detector.
+\subsection{Limits of the gain model}
+A single gain assumes that detector errors simply reduce the
+measured mean by a fixed factor. A detector that reports zero
+more often than one on a random bit also introduces an offset.
+Gates that rotate the measurement axes add further errors.
 
-\point{The next comparison}{We will give each plan the same number
-of copies of the same four-qubit state. The outcome of interest will
-be the fraction of simulated experiments that detect a fault.}
+In the circuit simulations we retain the allocations chosen from
+the approximate gains. We then calculate the full outcome
+probabilities using the gate and readout model for each physical
+site. This comparison tests how those allocations perform when
+the errors depend on the circuit and on the measured bit value.
 
-\chapterstart{Circuit simulations}{What happens in a circuit simulation?}{sec:aer}
-We used Qiskit Aer to model measurements on the first four sites of
-each path. Here the state arrives at the measurement circuit already
-prepared. This lets us study faults of known size without mixing them
-with preparation errors. We use the gates and readout errors in the
-archived chip descriptions.
+\chapterstart{Circuit simulations}{Four-qubit circuit simulations}{sec:aer}
+We supplied a known four-qubit state directly to each simulated
+measurement circuit in Qiskit Aer. The simulations include errors
+in gates and readout after this point. The Bell simulations in
+Section~\ref{sec:qpu} also included state preparation errors.
 
-\subsection{How to run one comparison}
-\textbf{Choose the input.} The target is $I/16$. All 16 ordinary
-bit strings have probability $1/16$, and every nontrivial Pauli
-product has mean zero. We chose 19 different changes, each at trace
-distance $.15$. One changes a single product. Another spreads its
-effect evenly across 81 products. The remaining changes use different
-rotations of the state. We give the testing strategy no advance
-knowledge of which fault is coming.
+\subsection{States at the same trace distance}
+The target $I/16$ has zero mean for each of the 255 nonidentity
+Pauli products. To construct the distributed change, start
+with a state whose only nonzero mean among these products is
+$\langle ZZZZ\rangle=.30$. Rotate the $Z$ axis of each qubit to
+$(X+Y+Z)/\sqrt3$. The state used in the simulation has $3^4=81$
+nonzero means, each equal to $.30/9$.
 
-\textbf{Learn how the detector responds.} We supply known inputs to
-every one-qubit and two-qubit circuit and compute all its outcome
-probabilities. We use the exact simulated probabilities for this
-step. On a real chip we would need to estimate them from additional
-trials. This is one reason a simulator can give an optimistic picture.
+The rotation preserves the distance, $.15$. It also preserves the
+sum of squares, $81(.30/9)^2=.09$. It need not preserve the
+probability of detection. Our measuring apparatus has preferred
+axes and preferred pairs. We tested 19 alternatives,
+one with a change on a single site, one with the change spread
+over 81 products and 17 obtained by other rotations. Each schedule is fixed without knowing the change.
 
-\textbf{Collect and score a record.} For each schedule we draw simulated
-outcomes with those probabilities. We use trials in distinct pairs to
-estimate the sum of the squared changes, correcting the measurement
-responses using the known inputs. For the 81-product example, each
-mean moves by $.30/\sqrt{81}=.0333\ldots$ and the sum of squared
-changes is $81\times(.30/9)^2=.09$. This is the idea from
-Section~\ref{sec:bell} applied to all 255 informative products.
+\subsection{Circuit response and choice of threshold}
+We calculated the response of each circuit to known input states,
+including the basis rotations and asymmetric readout errors.
+This gives the probability of every outcome in the model. Using
+these probabilities, we drew records and estimated the squared
+change by combining distinct trials. Appendix~\ref{app:estimator}
+gives the correction for noise. On a real chip learning the
+response would itself consume preparations.
 
-\textbf{Set a cutoff before testing.} We simulate 3,999 complete
-experiments with a correct source and use the 200th largest score as
-the cutoff. A new score must exceed it to trigger an alarm. If the
-model is stable and correct, the new result ranks among the largest
-200 out of 4,000 at most 5\% of the time, averaging over the choice
-of cutoff. Ties only make this rule more conservative.
+For each allocation we ran 3,999 simulated experiments on the
+target and used the 200th largest statistic as the threshold.
+A new experiment rejects the target only if its statistic exceeds
+that threshold.
 
-\point{How to read the results}{After choosing the cutoff we run
-fresh simulated experiments. Their rejection frequency estimates
-false alarms on a correct input and detection on a changed input.
-A finite set of simulated faults cannot certify performance on every
-state at the same distance.}
+Under the target, all 4,000 results including the new one have
+the same distribution and are independent. With random ordering
+of ties, the new result ranks among the largest 200 with
+probability $200/4000=.05$. Requiring strict exceedance can only
+reduce this probability.
+
+This bound averages over repeated calibrations. The false alarm
+probability for one fixed threshold can differ from 5\%. We
+estimated it separately with 2,000 new simulated experiments.
 
 \clearpage
-\subsection{What did joint measurements buy us?}
-Start with the change spread across 81 products. Each experiment
-uses 32,768 preparations. The plot shows how often each plan
-detected the change on six different regions.
+\subsection{Detection of a change distributed over 81 products}
+Each experiment in the figure uses 32,768 preparations. The
+six regions are the three paths selected on each processor.
 \begin{center}\centering
 \includegraphics[width=.98\linewidth]{figures/graph_aer.pdf}
 \captionof{figure}{Each point represents 2,000 simulated experiments on four
@@ -191,8 +198,8 @@ cutoff. They can be smaller than the markers.}
 \label{fig:power}
 \end{center}
 
-Focus on qubits 50, 49, 48 and 47, the middle path on Torino.
-The table also shows what happened when we doubled the budget.
+For the middle path on Torino, the sites are 50, 49, 48 and 47.
+The table compares two sample sizes.
 
 \begin{center}
 \begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
@@ -204,10 +211,17 @@ Copies per experiment & Separate & Fixed partners & Switching\\
 \bottomrule
 \end{tabular*}
 \end{center}
-With fixed partners, half as many copies gave higher observed detection
-than separate readings with the full 65,536. Changing partners added just 0.30 percentage
-points at the smaller budget. That difference is within sampling
-uncertainty. The two 100\% entries mean no misses in 2,000 trials each.
+With 32,768 copies, fixed pairs gave 88.60\% detection. Separate
+measurements gave 69.85\% even with twice as many copies.
+
+At 32,768 copies the two paired designs detected the change in
+1,772 and 1,778 of 2,000 independent experiments per design.
+The standard deviation of the difference between these counts
+is approximately 20 under independent sampling. The observed
+difference of six provides little evidence of an advantage from
+changing partners. At 65,536 copies both paired designs detected
+every change in the sample. The underlying detection probability
+can still be below one.
 
 For the three plans at the larger budget, the observed false alarm
 rates were 4.60\%, 5.25\% and 6.20\%. The cutoff procedure controls
@@ -215,46 +229,55 @@ the average over repeated calibrations. An individual calibrated
 cutoff can be too permissive.
 
 \clearpage
-\subsection{Why can a pair help with a single-site fault?}
-Suppose only the first qubit's $Z$ mean has changed. A Bell measurement
-on the first two sites cannot see that mean directly. It seems natural
-to predict that measuring pairs will hurt.
+\subsection{Detection of a change on one qubit}
+When only the first qubit's $Z$ mean changes, an ideal Bell
+measurement on sites 1 and 2 has no direct sensitivity to that
+change. The schedules that use pairs also include separate
+measurements of the first qubit.
 
-Yet on the same Torino path at 32,768 copies, the detection rates
-were 31.30\% with separate sites, 93.35\% with fixed partners and
-93.50\% with switching. The paired plans still include separate
-readings. Those readings see the fault. The joint readings help by
-reducing the random fluctuations from the many \emph{unchanged}
-correlations in the sum. If we knew the faulty site and axis ahead
-of time we could spend every trial measuring it directly.
+On the middle Torino path at 32,768 copies, detection was 31.30\%
+with separate measurements, 93.35\% with fixed partners and 93.50\%
+with changing partners. The expected increase in the statistic
+was $.09$ in all three cases. Under the target the predicted
+standard deviations were $.07197$, $.02810$ and $.02791$.
+The corresponding alarm thresholds in the simulation are $.12389$,
+$.04711$ and $.04724$. The expected
+increase is below the first threshold and above the other two.
+The detection probabilities depend on the full distributions.
 
-\subsection{What can we guarantee for a specified list of faults?}
+The separate measurements in each schedule record the changed
+mean. The joint measurements reduce the fluctuations contributed
+by the other 254 means. This reduction in the uncertainty of the
+combined statistic accounts for the improvement.
+
+\subsection{Bounds for a specified set of 510 states}
 There are 255 informative four-qubit products. Suppose exactly one
 of their means changes from zero to either $+.30$ or $-.30$. This
 gives $2\times255=510$ possible states, all at distance $.15$.
 We can check a strategy against each one using the calibrated
 probabilities of all 16 outcomes.
 
-On Torino's middle path the calculation gives two limits for any
-test we plan in advance from our 171 measurement settings.
+On Torino's middle path the calculation bounds the minimum number
+of copies for tests chosen in advance from 171 measurement settings.
 \begin{center}
 \begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}lr@{}}
 \toprule
 Guarantee for this list at 5\% false alarms and 90\% detection & Copies\\
 \midrule
-Fewer than this cannot suffice & 2,186\\
-A concrete schedule and rule suffice with this many & 25,466\\
+Lower bound on the minimum number of copies & 2,186\\
+Copies used by a test meeting both requirements & 25,466\\
 \bottomrule
 \end{tabular*}
 \end{center}
-The lower limit follows from the information needed to distinguish
-even one difficult fault. For the upper limit, compare how likely the
-records are under each proposed fault and under the target. We set a
-threshold that protects all 510 comparisons at once. The exact minimum
+The lower bound uses the information required to distinguish
+the target from each alternative individually. For the upper
+bound, we compare the probability of the record under each
+alternative with its probability under the target. A single
+threshold limits the total false alarm probability across all
+510 comparisons. The exact minimum
 between the limits remains unknown. Appendix~\ref{sec:finite} gives
 the derivation.
 
-\point{Why this is a separate result}{The spread change on the previous
-page affects 81 products and falls outside this list. A guarantee for
-510 named states therefore says nothing conclusive about that case.
-It also assumes we know the simulator's response exactly.}
+The change distributed over 81 products lies outside this set of
+510 states. These bounds therefore do not establish a guarantee
+for every state at distance $.15$.

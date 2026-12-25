@@ -1,69 +1,119 @@
-\chapterstart{Conclusions}{What can we conclude?}{sec:outlook}
-Return to the shorter circuit at the beginning. We saw the expected
-strings 00 and 11. Should we adopt it? Those observations alone would
-also come from the coin source. We would first ask for an $XX$ check
-on fresh pairs. Then we would measure how often a trusted preparation
-fails each check on the same physical qubits. Only then could we
-interpret a count of disagreements.
+\chapterstart{Conclusions}{Conclusions and experimental tests}{sec:outlook}
+Let $R_\sigma$ be the largest distance from the target at which
+a state can reproduce all the target probabilities within the
+calibration uncertainty. If $\delta\le R_\sigma$, some state at
+distance at least $\delta$ will be rejected no more often than
+the target. If $\delta>R_\sigma$, repeated measurements can
+reach any prescribed error probabilities under the assumptions
+of Section~\ref{sec:hidden}.
 
-\subsection{What the mathematics settles}
-The first question is whether a sufficiently different state can
-give exactly the observations we expect from the target. If so, even
-unlimited repetitions of the available measurements can fail. If
-the possible observations are separated under the assumptions in
-Appendix~\ref{sec:limits}, a long enough experiment can make both
-kinds of error small.
+\subsection{Effect of the measured quantity}
+A $Z$ measurement on each qubit of the Bell pair is insensitive to
+loss of coherence between $\ket{00}$ and $\ket{11}$. With ideal
+$XX$ measurements, four independent pairs suffice to detect complete
+loss of that coherence with probability $15/16$ and no false alarms.
+A different Bell state, $\Psi^+$, still passes this test with
+certainty.
 
-Once the states can be distinguished, an optimal strategy depends
-on what the laboratory needs. With a fixed chip and very small
-changes, protecting the least visible direction gives the fastest
-long-run improvement. When the register grows and the error limits
-stay fixed, the noise from many measurements accumulates. The
-difference is large enough that a link useful for the first goal
-can be left idle for the second.
+For a small phase error $\phi$, the $XX$ correlation changes by
+approximately $-\phi^2/2$, whereas the $XY$ correlation changes
+by approximately $\phi$. This difference in sensitivity accounts
+for the difference between $\delta^{-4}$ and $\delta^{-2}$ trials
+at fixed, nonzero detector noise. For arbitrary small changes in
+the Bell state, retaining both recorded bits and adding $XY,YZ,ZX$
+to $XX,ZZ$ achieves the second scaling under the stated readout
+model.
 
-\subsection{What the experiments leave open}
-For three Torino pairs we could prove exact minimum trial counts
-under a model of two preparation commands and uncertain readout.
-The public records leave uncertainty about detector stability and
-false alarms. The four-qubit simulations show a substantial gain from
-using pairs for several faults. They give little evidence of a further
-gain from changing partners on those short paths.
+\subsection{Proposed test of phase sensitivity}
+On one pair of neighboring qubits, interleave preparations with
+phases $+\phi$, $-\phi$ and zero. Record both bits in $XX$ and
+$XY$. Suppose the detector reports a mean $m_j$ equal to a
+constant offset plus a gain $g_j$ times the true correlation
+on setting $j$. The two predictions are
+\[
+\begin{aligned}
+ m_{XY}(\phi)-m_{XY}(-\phi)&=2g_{XY}\sin\phi,\\
+ \tfrac12[m_{XX}(\phi)+m_{XX}(-\phi)]-m_{XX}(0)
+              &=g_{XX}(\cos\phi-1).
+\end{aligned}
+\]
+Both differences cancel the offset. At small angles, halving
+$\phi$ should reduce the first difference by a factor of two
+and the second by a factor of four. Independent checks of preparation
+and detector response are needed to interpret a deviation from
+these predictions. The published Torino records lack these phase
+settings.
 
-A fresh hardware test should interleave trusted and candidate
-preparations, fix the decision rule before validation and repeat
-the check after recalibration. It should include faults outside the
-two-command model and compare simultaneous gates with isolated ones.
-That would test whether errors on neighboring links act independently.
+\clearpage
+\subsection{What the processor measurements establish}
+For a 15\% substitution of one preparation command for another,
+the minimum sample sizes on the three Torino pairs are 47, 50
+and 139 under the fitted probability intervals. The preparations
+were recorded on different dates. The measurements do not establish
+the trace distance of the physical states, and the remaining
+batches do not establish a 5\% upper limit on false alarms.
 
-\point{The open mathematical question}{For a given chip, fault size
-and acceptable risk, when should we switch from protecting the weakest
-direction to controlling uncertainty across many directions? The
-two limits in this report do not yet give a single optimal rule for
-all three quantities at once.}
+Even with the additional assumption that the detector responds
+only to the ideal parity, the fitted intervals admit states at
+distance $.15$ that give the same probabilities as the target.
+A test of arbitrary changes at that distance requires tighter
+calibration or additional measurements.
+
+\subsection{Dependence on connectivity and noise}
+For the target $I/2^n$ and one layer of two-qubit measurements,
+the number of copies needed at fixed error probabilities grows
+as the minimum $W$ divided by $\delta^2$, up to constant factors
+in the range proved in Appendix~\ref{sec:graph}. For ideal
+separate measurements $W$ grows as $(\sqrt{28})^n$. With every
+pair available and a choice of disjoint pairs on each trial,
+the minimum grows as $4^n$.
+
+In the four-qubit simulations, allowing joint measurements often
+improved detection even when the changed mean belonged to a
+single qubit. The improvement depended on the circuit and the
+state. A hardware check of the model would measure two disjoint
+pairs separately and then simultaneously on independent reference
+inputs. Their joint probabilities should factor into the separate
+probabilities if the two measurement circuits act independently.
+
+\subsection{An unresolved question at finite sample size}
+Consider the link with gain $.59$ on page~\pageref{sec:edgeexample}.
+For a fixed register, distance and false alarm limit, let
+$\beta_N^{\rm sep}$ be the smallest achievable worst-case miss
+probability using only separate measurements. Let
+$\beta_N^{\rm pair}$ be the corresponding value when joint
+measurements are also allowed. The first sample size at which
+access to the link improves the test is
+\[
+ N_*=\min\{N:\ \beta_N^{\rm pair}<\beta_N^{\rm sep}\},
+\]
+with $N_*=\infty$ if the set is empty. The rate for small changes
+on a fixed register and the bounds for growing registers describe
+two different limits. Neither determines $N_*$ for a calibrated
+processor.
 
 \clearpage
 \topic{Reader's reference}
 \phantomsection\pdfbookmark[1]{Terms and further reading}{terms}
 {\sffamily\bfseries\color{navy}\fontsize{21}{23}\selectfont Terms and further reading\par}
-\stephead{What we are trying to distinguish}
-\textbf{Target $\sigma$ and candidate $\rho$.} The state we asked for
-and the state the source supplies. Each trial starts with an independent
+\stephead{States and distance}
+\textbf{Target $\sigma$ and candidate $\rho$.} The specified state
+and the state supplied by the source. Each trial starts with an independent
 preparation of the candidate unless we explicitly use a reference.
 
 \textbf{Trace distance $D$ and tolerance $\delta$.} The largest possible
 difference in an event's probability under an ideal measurement, and
-the smallest distance we commit to detecting.
+the minimum distance the test must detect.
 
 \textbf{Hidden distance $R_\sigma$.} The largest distance that can leave
 every available observation unchanged, allowing for uncertainty about
 the detector.
 
-\stephead{What we measure}
+\stephead{Measurements}
 \textbf{Setting.} The choice of physical qubits, operations and readout
 for one trial. A schedule says how often we use each setting.
 
-\textbf{Pauli product.} A choice of measurement axis on some qubits.
+\textbf{Pauli product.} A choice of one measurement axis for each participating qubit.
 Multiply the measured signs. For $XIZ$, read the first along $X$
 and the third along $Z$, ignoring the second.
 
@@ -71,17 +121,17 @@ and the third along $Z$, ignoring the second.
 of measurement noise. A gain of one half shrinks a change in the
 mean by a factor of two.
 
-\stephead{How we judge the test}
+\stephead{Performance of the test}
 \textbf{False alarm and miss.} Rejecting a correct source and failing
 to reject a sufficiently different source. Power is one minus the
 probability of a miss.
 
-\textbf{Cost $W$ and rate coefficient $\Lambda$.} We minimize $W$ to
-control the combined uncertainty as the system grows. We maximize
-the weakest information to obtain $\Lambda$ on a fixed chip. Both
-quantities depend on the available measurements.
+\textbf{Cost $W$ and rate coefficient $\Lambda$.} For a fixed sample size,
+$W$ determines the standard deviation of the combined statistic
+at the uniform target in the gain model. The coefficient $\Lambda$
+is the largest attainable value of the smallest $h_P$ on the chip.
 
 \stephead{Where to find the arguments}
 \jump{app:notation}{From matrices to the best possible test}{Definitions, distinguishability, long-run rates and the cost of calibration.}
 \jump{sec:graph}{Graph calculations and proofs}{The noise model, the two design objectives, achievable costs and lower bounds.}
-\jump{sec:parity}{Methods and records}{Integer budgets, the calibration split, simulations, maps and original results.}
+\jump{sec:parity}{Methods and records}{Sample sizes, calibration, simulations, maps and original results.}

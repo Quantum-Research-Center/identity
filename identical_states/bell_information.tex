@@ -1,0 +1,245 @@
+\clearpage
+\subsection{Trace distance and the two Bell parities}\label{app:bellgeometry}
+The full-rank hypothesis in Appendix~\ref{sec:local} matters. At a pure
+state, moving an amplitude into an orthogonal state by a small amount
+changes its population only to second order. A detector sensitive only
+to the population can therefore have zero first derivative along a
+perfectly physical curve of states. Here we solve the resulting testing
+problem directly.
+
+Put $|0_B\rangle=\ket{\Phi^+}$ and complete it to an ordered Bell basis
+with $\ket{a}=\ket{\Phi^-}$, $\ket{b}=\ket{\Psi^+}$ and
+$\ket{c}=\ket{\Psi^-}$, where
+$\ket{\Psi^\pm}=(\ket{01}\pm\ket{10})/\sqrt2$. Let $p_i$ be the
+diagonal entries of $\rho$ in this basis. The ideal disagreement
+probabilities on $XX,ZZ$ and the population outside the target are
+\[
+ f_X=p_a+p_c,\qquad f_Z=p_b+p_c,\qquad
+ e=1-p_0=p_a+p_b+p_c .
+\]
+Writing $D=D(\rho,\Phi^+)$, we have
+\begin{equation}\label{eq:belltriangle}
+ e\le D\le\sqrt e,\qquad
+ D^2\le e\le f_X+f_Z.
+\end{equation}
+The first inequality tests the projector onto the target. For a pure
+state $\ket{\psi}$ the difference of the two projectors has trace zero
+and at most two nonzero eigenvalues. Their squares sum to
+$2(1-|\langle 0_B|\psi\rangle|^2)$, hence $D=\sqrt e$. Decompose a
+mixed state into pure states. Convexity of the trace norm followed by
+concavity of the square root gives the upper bound for mixtures.
+
+\begin{result}[Exact boundary for two parities]
+For $0<\delta\le1$ the coordinatewise minimal pairs of failures among
+states with $D\ge\delta$ are exactly the line segment
+\begin{equation}\label{eq:bellsegment}
+       (f_X,f_Z)=(x,\delta^2-x),\qquad 0\le x\le\delta^2 .
+\end{equation}
+\end{result}
+\begin{proof}
+Every feasible pair lies above some point on the segment by
+\eqref{eq:belltriangle}. Indeed choose $x=\min(f_X,\delta^2)$.
+For any $x,z\ge0$ with $x+z=\delta^2$, the vector
+\[
+ \ket{\psi_{x,z}}=\sqrt{1-x-z}\,|0_B\rangle
+                      +\sqrt x\,\ket a+\sqrt z\,\ket b
+\]
+attains $(x,z)$ and has distance $\delta$. Decreasing either coordinate
+with the other fixed would violate \eqref{eq:belltriangle}.
+\end{proof}
+
+The coherence of this vector is essential for saturating the distance
+bound. Erasing its off-diagonal entries preserves both failure
+probabilities but reduces the distance from $\delta$ to $\delta^2$.
+Thus even exact values of $f_X$ and $f_Z$ need not determine $D$.
+They do uniquely specify the target when both are zero.
+
+This is the point of contact with pure-state verification
+\cite{verify,noisy}. The population loss $e$ is a useful measure of
+infidelity. A test promised $D\ge\delta$ must also cover states with
+$e$ as small as $\delta^2$. The distinction changes the power of
+$\delta$ in the copy cost.
+
+\clearpage
+\subsection{An exact finite optimum for the two parity bits}\label{app:bellpower}
+Suppose each setting returns one bit. Given ideal agreement the
+detector reports disagreement with probability $a$, and given
+ideal disagreement it reports disagreement with probability $b$.
+Assume $0\le a<b\le1$, identical known rates on both settings,
+independent preparations and fresh detector noise. Write $g=b-a$.
+The source is fixed before any random choices. We take a fixed
+number $N$ of trials. The settings may be chosen at random and may
+depend on earlier results. This is a larger class than the
+predetermined lists used in the graph theorems.
+
+Let $B_N(u,v)$ denote the power of the best level-$\alpha$ test
+between $N$ independent Bernoulli readings of parameters $u<v$.
+It rejects for a sufficiently large count, randomizing at one count
+if necessary, as derived in Appendix~\ref{sec:parity}. For $u=0$ it
+rejects at the first one and with probability $\alpha$ on all zeroes.
+
+\begin{limitresult}[Two parities, arbitrary input state]
+The maximum worst-case detection probability against all two-qubit
+states with $D(\rho,\Phi^+)\ge\delta$ is
+\begin{equation}\label{eq:bellfinite}
+             B_N\big(a,a+g\delta^2/2\big).
+\end{equation}
+Choosing each axis with probability $1/2$ independently on each trial and
+testing the total count attains this value.
+\end{limitresult}
+\begin{proof}
+With fair choices the recorded bits alone are independent, each
+with parameter $a+g(f_X+f_Z)/2$. The upper-tail test is monotone,
+so \eqref{eq:belltriangle} proves the guarantee.
+For the converse take $\ket{\psi_{s/2,s/2}}$ with $s=\delta^2$.
+Under the target both settings give parameter $a$. Under this
+particular alternative both give $a+gs/2$. Given any sequence of
+private random numbers, all choices and decisions can be reconstructed
+from the previous bits. An observer with the $N$ independent bits and
+independent random numbers can therefore reproduce any adaptive test.
+Its power on this alternative cannot exceed \eqref{eq:bellfinite}.
+\end{proof}
+
+For the replacement family $\rho_t=(1-t)\Phi^++t\Psi^-$ both failure
+probabilities are $t$. Its corresponding optimum at $t\ge\delta$ is
+$B_N(a,a+g\delta)$. These two formulas use exactly the same detector. For
+$(a,b,\delta)=(.04,.94,.15)$ and $\alpha=.05$, the general
+test compares $.04$ with $.050125$. At $N=3{,}569$ the cutoff
+is 162 with rejection probability $.218921$ at equality. Power
+is $.900018$, up from the optimum $.899913$ one trial earlier.
+
+\textbf{How the sample cost changes.}
+At $a=0$ the worst miss probability is
+$(1-\alpha)(1-b\delta^2/2)^N$. At fixed $0<a<b$ the optimal
+exponent for arbitrary states equals
+\[
+ K(a,a+g\delta^2/2)
+  =\frac{g^2\delta^4}{8a(1-a)}+O_a(\delta^6),
+\]
+where $K$ is binary relative entropy. Expand the two logarithms in
+Appendix~\ref{sec:stein}. The coefficient is for $N\to\infty$ first.
+At fixed errors with $\alpha+\beta<1$, the same fourth power
+governs the order of the budget. Grouping the observations by the
+final decision gives $NK\ge K(\alpha,1-\beta)$, and a threshold
+halfway between the two means costs $O((g\delta^2)^{-2})$ by
+Hoeffding's inequality. These statements keep $a$ fixed. The
+expansion is not uniform as $a$ approaches zero.
+
+\clearpage
+\subsection{Two unequal detectors and an uncertain calibration}\label{app:bellradius}
+Assume the response to \emph{every} state on setting $j=X,Z$ is
+$a_j+(b_j-a_j)f_j$. This requires a classical error acting on
+the ideal parity. Two measured preparations alone cannot establish
+this assumption. Use independent interval constraints as in
+\eqref{eq:parity}, with $0<a_j^-\le a_j^+<b_j^-\le b_j^+<1$.
+There are no further probes. Define
+\[
+ u_j=a_j^+,\quad g_j=b_j^--a_j^-,\quad
+ c_j=(u_j-a_j^-)/g_j,\qquad
+ k_j(f)=K\big(u_j,\max\{u_j,a_j^-+g_j f\}\big).
+\]
+Here $K(u,v)=u\log(u/v)+(1-u)\log((1-u)/(1-v))$.
+The closest pair of permitted probabilities coincide for $f\le c_j$.
+Above $c_j$, the largest null and smallest alternative are closest.
+This follows from the signs of the two derivatives of $K$ for $u<v$.
+
+\begin{limitresult}[Radius and optimal exponent]
+The largest hidden distance is
+\begin{equation}\label{eq:bellradius}
+           R_{\Phi^+}=\sqrt{\min\{1,c_X+c_Z\}} .
+\end{equation}
+Above it, put $s=\delta^2$ and solve
+$k_X(x_*)=k_Z(s-x_*)$ for $c_X<x_*<s-c_Z$.
+The common value is the optimal worst-case miss exponent, even
+allowing adaptive axis choices. A fixed list attains it with $X$
+fraction
+\[
+       w_*=\frac{k_Z'(s-x_*)}{k_X'(x_*)+k_Z'(s-x_*)}.
+\]
+\end{limitresult}
+\begin{proof}
+A common record law is possible exactly when both $f_j\le c_j$.
+Use \eqref{eq:bellsegment} to obtain \eqref{eq:bellradius}, including
+attainment when the sum exceeds one. For any fixed fraction $w$,
+Appendix~\ref{sec:stein} gives the exponent
+\[
+   \min_{0\le x\le s}\{w k_X(x)+(1-w)k_Z(s-x)\}.
+\]
+Indeed each term is nondecreasing, and independent intervals let us
+choose the closest probabilities on both axes simultaneously.
+Above the flat portion each $k_j$ is strictly convex and increasing,
+with derivative $g_j(v-u_j)/[v(1-v)]$ at $v=a_j^-+g_j f$.
+The two curves cross once. Every design is bounded above by its
+value there, and the stated weight makes the derivative of the
+weighted sum zero there, attaining the bound.
+
+For the adaptive converse use that crossing state and the two
+closest calibrations. Under the null each successive log likelihood
+increment, conditional on the past and the requested setting, has
+the same mean $k_X(x_*)$. The centered increments are bounded and
+uncorrelated, so the variance of their average is $O(1/N)$.
+The change of measure in Appendix~\ref{sec:stein} now bounds the
+exponent of every such strategy by the common value.
+\end{proof}
+At $\delta=.30$ the three fits of Section~\ref{sec:qpu} give the pairs $(w_*,\mathcal E_\delta)$ $(.49975,.006442)$,
+$(.50698,.005821)$ and $(.43537,.0001994)$ in table order.
+The program \texttt{bell\_resolution.py} solves for the crossing
+and checks the weighted minimum by a separate numerical minimization.
+
+\clearpage
+\subsection{Additional local settings for linear sensitivity}\label{app:bellrepair}
+Allow both output bits of each product basis. Each site measures
+one fixed qubit axis in a setting, without conditioning on the other
+outcome. Different settings can be chosen adaptively from the menu.
+Assume independent noise with known, fixed, invertible classical
+readout matrices on the four outcomes of each basis, all entries
+strictly positive. This includes independent symmetric bit flips
+of fixed probability between zero and one half. Constants below
+can depend on the readout matrices. Fix $\alpha,\beta>0$ with
+$\alpha+\beta<1$ and take $\delta\downarrow0$.
+
+\begin{limitresult}[Completing the two original bases]
+Keeping $XX$ and $ZZ$, three additional product bases suffice to
+achieve copy cost $\Theta(\delta^{-2})$ for arbitrary changes of
+$\Phi^+$. With two or fewer additional fixed product bases the
+cost is $\Theta(\delta^{-4})$ under these assumptions.
+\end{limitresult}
+\begin{proof}
+Measure $XY,YZ,ZX$ in addition. In the Bell basis write
+$\rho=\left(\begin{smallmatrix}1-e&v^\dagger\\v&B\end{smallmatrix}\right)$,
+where $B\succeq0$ and $\Tr B=e$. The triangle inequality on the
+diagonal and off-diagonal blocks gives $D\le e+\|v\|_2$.
+Let $M$ be the largest absolute change in the ideal means of
+$XX,ZZ,ZI,XY,XI,YZ,ZX,YI$, using the individual sign where appropriate.
+Since $2\max(f_X,f_Z)\ge e$, we have $M\ge e$. Direct action gives
+\[
+\begin{array}{c|rrrrrr}
+ P&ZI&XY&XI&YZ&ZX&YI\\ \hline
+ P|0_B\rangle&\ket a&-i\ket a&\ket b&i\ket b&\ket c&-i\ket c .
+\end{array}
+\]
+Each mean therefore equals twice one real or imaginary component of
+$v$, up to sign and an additive term of magnitude at most $e$ from
+$B$. Thus $2|\mathrm{component}|\le M+e\le2M$ and
+$D\le(1+\sqrt6)M$. Inverting each readout matrix gives bounded
+unbiased scores for the ideal signs. A threshold at
+$\delta/[2(1+\sqrt6)]$ on the largest absolute estimated change
+and Hoeffding's inequality give $O(\delta^{-2})$ copies.
+Even ideal measurements need $\Omega(\delta^{-2})$ because a pure
+alternative at distance $\delta$ has $N$-copy distance
+$\sqrt{1-(1-\delta^2)^N}$, which must reach $1-\alpha-\beta$.
+
+For necessity consider $(I\otimes U)|0_B\rangle$ with
+$U=\sqrt{1-\delta^2}\,I+i\delta(n_xX+n_yY+n_zZ)$ for real unit $n$.
+This state has distance $\delta$ and both local states remain $I/2$.
+Each product basis therefore contributes only one changing mean,
+its correlation. Its first derivative at zero is a real linear
+functional of $n$. The original two are zero since the correlations
+are maximal. Choose $n$ orthogonal to the at most two further
+functionals. All probabilities change by $O(\delta^2)$, so positivity
+makes the relative entropy per trial $O(\delta^4)$. Conditional
+log likelihoods add even with adaptive selection. The binary decision
+bound on page~\pageref{app:bellpower} proves necessity. Conversely
+estimating the two original correlations to order $\delta^2$ suffices
+by \eqref{eq:belltriangle}.
+\end{proof}

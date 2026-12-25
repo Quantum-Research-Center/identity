@@ -7,8 +7,8 @@
 Quantum State Identification\\under Noise\par}
 \vspace{5pt}
 {\sffamily\color{sea}\fontsize{16}{19}\selectfont
-How can we tell whether a quantum device prepared\\
-the state we asked for?\par}
+Limits of detection and choice of measurements\\
+on a noisy quantum processor\par}
 \vspace{15pt}
 Mithilesh Kumar$^{1,*}$, Haneen Muhammed, Donita Lemek,\\
 Fathima Ak and Sankhana Suresh
@@ -28,48 +28,48 @@ $^*$\href{mailto:mithilesh.kumar@krea.edu.in}{mithilesh.kumar@krea.edu.in}\par}
 \end{tikzpicture}
 \end{center}
 \stephead{Abstract}
-Two devices can produce the same measurement statistics
-even when they prepare very different quantum states. A change of measurement
-can sometimes reveal the difference. Noise can also erase it completely.
-How can we tell these situations apart, and how many times should we run
-an experiment when the difference survives?
+We study whether measurements on a noisy processor can distinguish
+an unknown quantum state from a known target. We derive the largest
+trace distance from the target that can leave all measured
+probabilities unchanged. Above this limit we study how to choose
+measurements to minimize the number of independent preparations.
 
-We begin with two qubits and count how often their readings disagree.
-We then study how to distribute a limited number of preparations among
-measurements on a larger chip. A link can help us detect a small change more quickly on a fixed
-chip. Yet when we ask how to reach a given accuracy as we add more
-qubits, the best plan can leave that same link unused. We explain
-why the two answers differ.
+For a Bell pair we measure both qubits along $X$ or both along
+$Z$ and record whether the bits agree. In an illustrative noise
+model, detecting a specified replacement on 15\% of trials requires
+41 pairs. Detecting every change at trace distance $.15$ or greater
+requires 3,569 pairs. Both tests allow 5\% false alarms and require
+90\% detection. We derive these minima and show how three additional
+choices of measurement axes improve sensitivity to small changes.
 
-We apply the theory to published IBM Torino records and to simulations.
-For one fault affecting 15\% of preparations, a model fitted to three
-physical pairs predicts minimum budgets of 47, 50 and 139 trials
-to detect the fault at least 90\% of the time while keeping false
-alarms at or below 5\%. The published data let us check parts of that prediction.
-Verifying both error limits requires a fresh processor experiment.
+For the maximally mixed state of $n$ qubits, we derive the dependence of
+sample size on chip connectivity and measurement errors. We analyze
+published IBM Torino measurements and simulate circuits on two IBM
+chip layouts. The Torino data distinguish preparation commands.
+They leave the distance between the physical states unknown.
 
 \clearpage
-\phantomsection\pdfbookmark[1]{How to read this report}{guide}
-{\sffamily\bfseries\color{navy}\fontsize{22}{24}\selectfont How to read this report\par}
-The starting point is a simple question about two recorded bits. If you
-are comfortable with percentages, you can follow the first example.
-We introduce the quantum notation as it becomes useful. The proofs and
-the details needed to repeat the calculations follow the main report.
+\phantomsection\pdfbookmark[1]{Contents and main results}{guide}
+{\sffamily\bfseries\color{navy}\fontsize{22}{24}\selectfont Contents and main results\par}
+Sections 1--4 treat a known target state and an unknown preparation.
+Section 5 specializes to a state that gives every bit string equal
+probability in any basis. Sections 6--8 separate processor data,
+calculations from chip calibrations and circuit simulations.
 
-\stephead{The question}
-\jump{sec:pair}{1 \quad What does a quantum device tell us?}{Compare two preparations that look identical on the screen.}
-\jump{sec:scope}{2 \quad How much evidence is enough?}{Choose an error tolerance and work through a test with 50 trials.}
-\jump{sec:hidden}{3 \quad What can noise hide?}{Decide whether to repeat the test, change it or check the detector.}
-\stephead{Choosing measurements}
-\jump{sec:design}{4 \quad What makes a strategy optimal?}{Work out how to divide 120 trials among three measurements.}
-\jump{sec:bell}{5 \quad How does the wiring change the answer?}{Read a circuit diagram and weigh the value of a link between qubits.}
-\stephead{Evidence and conclusions}
-\jump{sec:qpu}{6 \quad What did the Torino processor record?}{Follow one pair of qubits from measured counts to a proposed test.}
-\jump{sec:paths}{7 \quad Where should we place a larger experiment?}{Compare paths on the Sherbrooke and Torino chips.}
-\jump{sec:aer}{8 \quad What happens in a circuit simulation?}{Test whether measuring pairs helps for different kinds of faults.}
-\jump{sec:outlook}{9 \quad What can we conclude?}{Separate the mathematical guarantees from the experimental evidence.}
-\stephead{For a closer look}
-\jump{app:notation}{Mathematical appendices}{State matrices, limits of detection, strategies and proofs.}
+\stephead{State identification}
+\jump{sec:pair}{1 \quad The physical problem}{Two states with identical bit frequencies give different interference patterns.}
+\jump{sec:scope}{2 \quad Distance and probability of detection}{How the same detector leads to minima of 41 and 3,569 trials.}
+\jump{sec:hidden}{3 \quad Limits of noisy measurements}{Loss of phase information, uncertain calibration and the choice of measurement axes.}
+\stephead{Measurement design}
+\jump{sec:design}{4 \quad Allocation of trials}{The optimal fraction of trials on each axis depends on its measured response.}
+\jump{sec:bell}{5 \quad Qubit connectivity and measurement cost}{A joint measurement reveals several correlations but loses individual qubit readings.}
+\stephead{Experiments and conclusions}
+\jump{sec:qpu}{6 \quad IBM Torino measurements}{A test of two preparation commands on three pairs of physical qubits.}
+\jump{sec:paths}{7 \quad Chip layout and register size}{Predictions for paths of two to ten qubits on Sherbrooke and Torino.}
+\jump{sec:aer}{8 \quad Four-qubit circuit simulations}{Detection probabilities for separate and joint measurements.}
+\jump{sec:outlook}{9 \quad Conclusions and experimental tests}{An experiment with opposite phases and a remaining question about sample size.}
+\stephead{Derivations and data}
+\jump{app:notation}{Mathematical appendices}{State matrices, limits of detection, measurement design and proofs.}
 \jump{sec:parity}{Methods and supporting data}{Calibration, decision rules, circuit simulations and statistical checks.}
 {\sffamily\small\hyperref[app:graphs]{Chip maps, p.~\pageref*{app:graphs}}\hfill
 \hyperref[app:earlier]{Original experiment, p.~\pageref*{app:earlier}}\hfill

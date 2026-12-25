@@ -2,9 +2,8 @@
 \section{The original overlap experiment}\label{app:earlier}
 
 \subsection{An ideal two-qubit baseline}\label{sec:phase1}
-We begin with the question that motivated the original experiment.
-When both registers are easy to prepare, which comparison gives a more
-accurate estimate of their overlap for the same number of runs? The original experiment used the Qiskit Aer statevector
+The original experiment compared two estimates of the overlap
+between a pair of registers at equal sample sizes. It used the Qiskit Aer statevector
 simulator with full connectivity and no noise. Each register held two
 qubits. Each qubit began in $\ket{0}$ and was rotated about the $y$ axis by $\pi/3$ in register $A$ or
 $5\pi/6$ in register $B$. The rotation difference $\Delta=\pi/2$

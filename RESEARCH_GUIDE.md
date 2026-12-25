@@ -2,22 +2,30 @@
 
 [Read the report](identical_states/identical_states.pdf) · [LaTeX manuscript](identical_states/main.tex) · [Standalone sources](output/pdf/identity-paper-source.zip) · [Experiments and data](output/identity-experiments.zip)
 
-Two sources can give the same 00 and 11 readings while only one produces the entangled state we asked for. What measurement reveals the difference? What if the detector itself makes mistakes?
+The report studies how accurately a noisy processor can distinguish a prepared state from a known target. The answer depends on which measurements the chip can perform, how accurately it records their outcomes and how many independent preparations are available.
 
 ## Start here
 
-The first 30 pages build from that example to the problem of testing a known state on a noisy chip. The proofs, experimental methods and original results follow in appendices.
+The first 39 pages cover the physical problem, measurement design, IBM Torino records and circuit simulations. The appendices contain the proofs, experimental methods and original results.
 
 | Pages | Reading guide |
 | --- | --- |
-| 3–8 | [Two qubits, a decision in 50 trials and what noise can hide](identical_states/report_states.tex) |
-| 9–17 | [How to allocate trials and choose pairs of qubits](identical_states/report_strategy.tex) |
-| 18–22 | [How 705 disagreements on Torino enter a testing rule](identical_states/report_processor.tex) |
-| 23–28 | [Chip layouts, register sizes and simulations](identical_states/report_chips.tex) |
-| 29–30 | [Conclusions, limitations and glossary](identical_states/report_conclusion.tex) |
-| 31 onward | [Mathematical notation](identical_states/report_definitions.tex) and [experimental methods](identical_states/report_methods.tex) |
+| 3–13 | [State identification, detection probabilities and measurement noise](identical_states/report_states.tex) |
+| 14–24 | [How to allocate trials and choose pairs of qubits](identical_states/report_strategy.tex) |
+| 25–30 | [IBM Torino measurements and calibration](identical_states/report_processor.tex) |
+| 31–36 | [Chip layouts, register sizes and simulations](identical_states/report_chips.tex) |
+| 37–39 | [Conclusions, limitations and glossary](identical_states/report_conclusion.tex) |
+| 40 onward | [Mathematical notation](identical_states/report_definitions.tex) and [experimental methods](identical_states/report_methods.tex) |
 
 The [50-trial illustration](identical_states/figures/graph_counting.png) uses assumed disagreement probabilities. The [calculation](identical_states/experiments/plot_counting.py) needs no processor access. The Torino measurements and the simulations are described separately.
+
+## Two faults at the same distance
+
+Pages 7–8 compare two tests of a Bell source. Under the illustrative response probabilities 0.04 and 0.94, the minimum numbers of trials are 41 for a specified 15% replacement and 3,569 to detect every departure at trace distance at least 0.15 using only XX and ZZ parity. Both figures allow 5% false alarms and require at least 90% detection. The exact general guarantee allows independent random choices of axis and a randomized decision at the threshold. These are mathematical counts for a common known parity channel.
+
+[Derivations](identical_states/bell_information.tex) · [Qiskit and numerical checks](identical_states/experiments/bell_resolution.py) · [Exact counts](identical_states/data/bell_resolution.csv) · [Conditional radii](identical_states/data/bell_radius.csv) · [Figure](identical_states/figures/graph_resolution.png)
+
+The three-setting extension in Appendix B.8 keeps both bits of each local reading and assumes known, invertible classical noise with all transition probabilities positive. The calculation on page 28 makes a separate assumption that the Torino response intervals apply to every input through ideal parity alone. Two preparation commands cannot verify that assumption. No new processor jobs were submitted.
 
 ## What is optimal?
 
@@ -84,6 +92,7 @@ The validator reads the included records without regenerating them. To regenerat
 ```bash
 .venv/bin/python identical_states/experiments/plot_counting.py
 .venv/bin/python identical_states/experiments/noisy_identity.py
+.venv/bin/python identical_states/experiments/bell_resolution.py
 .venv/bin/python identical_states/experiments/reference_budget.py
 .venv/bin/python identical_states/experiments/noisy_design.py
 .venv/bin/python identical_states/experiments/plot_noise.py
@@ -170,6 +179,10 @@ latexmk -pdf -halt-on-error -jobname=identical_states main.tex
 ```
 
 The report includes the rendered plots. If you change the simulation settings, review the numerical examples and tables in the text before rebuilding.
+
+## Archived version 8
+
+The [earlier teaching report](identical_states/archive/paper-v8.pdf), [sources](identical_states/archive/paper-v8-source.zip) and [experiment package](identical_states/archive/paper-v8-experiments.zip) preserve the version before the extended analysis of coherent faults, two parity checks and additional product bases.
 
 ## Archived version 7
 

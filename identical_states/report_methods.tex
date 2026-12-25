@@ -1,10 +1,9 @@
 \clearpage
 \section{A finite test with uncertain calibration}\label{sec:parity}
-\subsection{A family we can check with processor records}
-A general minimax theorem leaves an experimental question. Can we
-prove that a particular integer budget suffices and that even one
-fewer copy fails? We address this for a family of preparations and
-measurements for which repeated IBM records are available.
+\subsection{Tests of two preparation commands}
+We derive the minimum number of trials for a test of the two
+preparation commands in Section~\ref{sec:qpu}. The lower bound
+allows the choice of measurement to depend on earlier outcomes.
 
 Let $\Phi^+$ and $\Psi^-$ denote projectors onto
 $(\ket{00}+\ket{11})/\sqrt2$ and $(\ket{01}-\ket{10})/\sqrt2$.
@@ -34,7 +33,7 @@ If only the commands that generated the endpoints are known, $t$
 is their mixing fraction. Interpreting it as the distance of a
 physical input requires the stated state model at the input boundary.
 
-\subsection{How much error can the calibration conceal?}
+\subsection{Undetectable replacement fractions}
 The largest null probability is $u_j=a_j^+$. The smallest
 alternative probability is $l_j=(1-\delta)a_j^-+\delta b_j^-$.
 Consequently the exact indistinguishable range is
@@ -59,7 +58,7 @@ choosing $k$ and $0\le r\le1$ such that
   B_N(u,l)&=\Pr_l(K>k)+r\Pr_l(K=k),
   \qquad K\sim\operatorname{Bin}(N,\cdot).
 \end{align*}
-Reject above $k$ and use a coin of probability $r$ at equality.
+Reject above $k$ and reject with probability $r$ at equality.
 The binomial likelihood ratio increases with $K$, so moving any
 rejection probability from a lower ratio to a higher one until
 the size is exhausted gives this most powerful rule. Monotonicity
@@ -72,7 +71,7 @@ take $(l_j,l_j)$ instead. All are feasible simultaneously under
 the null and under the alternative $t=\delta$, respectively.
 Call the resulting pairs $(p_j,q_j)$.
 
-\begin{result}[A finite budget certificate]
+\begin{result}[A criterion for the minimum sample size]
 Suppose $0<u<l<1$ and for each $j$ there are $c_j,d_j\in[0,1]$
 satisfying
 \begin{equation}\label{eq:garble}
@@ -148,8 +147,8 @@ probability .191 at exactly 24. Treating the estimated endpoint
 probabilities as exact would instead suggest 88 copies for $XX$.
 The 139-copy figure pays for the stated uncertainty.
 
-We froze the axis, threshold and coin using the first three repeats
-only. The remaining two give 4,096 shots per endpoint and axis.
+The first three repeats determined the axis, threshold and
+rejection probability at equality. The remaining two give 4,096 shots per endpoint and axis.
 To evaluate a test of size $N$ without treating resampled trials as
 fresh measurements, draw $J\sim\operatorname{Bin}(N,t)$ and select
 $J$ distinct records from the second endpoint and $N-J$ from the
@@ -167,7 +166,7 @@ an internal check and is not a prospectively blinded replication.
 
 For the interval calculation we inserted both lower, then both
 upper endpoint bounds into \eqref{eq:parity} and evaluated the
-monotone rejection probability with fixed threshold and coin.
+rejection probability with the same decision rule.
 All three point estimates meet both design targets. Every upper
 false alarm bound exceeds 5\%, so these records alone cannot
 verify that requirement. The dates differ by twenty days.
@@ -177,11 +176,10 @@ the physical input states in these counts.
 
 \clearpage
 \subsection{A fresh reference and a check for instability}
-The budgets in Table~\ref{tab:budgets} count candidate copies once the calibration
-is available. What if a trusted reference is measured alongside
-the candidate? Appendix~\ref{sec:matched} motivates a balanced
-design. Here we analyze its finite behavior directly, since the
-pure Bell endpoint lies outside that local theorem.
+Table~\ref{tab:budgets} excludes calibration trials. When a trusted
+reference is measured alongside the candidate, we divide the trials
+equally between them. The pure Bell target lies outside the scope
+of Appendix~\ref{sec:matched}, so we analyze this allocation directly.
 
 Use $m$ reference and $m$ candidate shots on the selected axis.
 Under equality, assume independent trials with a common, unknown
@@ -249,7 +247,7 @@ set the test as above. The other two are reserved for diagnostics.
 
 The second stage uses 512 independent trials for each pair at
 each of $t=0,.15$, totaling 336,896 new shots. Each trial has a
-fresh draw of labels and an independent threshold coin. No shot
+new labels and independent randomization at the threshold. No shot
 from the first stage enters the decisions. Table~\ref{tab:bell-aer} gives intervals
 from exact binomial inversion with error probability $.05/6$ per
 rate, covering the six validation rates simultaneously.
@@ -395,7 +393,7 @@ calibrating the detector. We used exact simulator probabilities for
 the probe states.
 
 \clearpage
-\subsection{What changes with placement and with the direction of failure?}
+\subsection{Dependence on qubit placement and the input state}
 The target is $I/16$. The 19 alternatives have the form
 $\rho_Q=(I+.30Q)/16$ with $Q$ Hermitian and eight eigenvalues of
 each sign $\pm1$. Thus every alternative has distance .15 from
