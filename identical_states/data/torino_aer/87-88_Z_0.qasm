@@ -1,0 +1,16 @@
+OPENQASM 3.0;
+include "stdgates.inc";
+bit[2] c;
+rz(pi/2) $87;
+sx $87;
+rz(pi/2) $87;
+rz(pi/2) $88;
+sx $88;
+rz(pi/2) $88;
+cz $87, $88;
+rz(pi/2) $88;
+sx $88;
+rz(pi/2) $88;
+barrier $87, $88;
+c[0] = measure $87;
+c[1] = measure $88;

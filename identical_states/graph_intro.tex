@@ -1,0 +1,179 @@
+\begin{abstract}
+A test of a quantum source can fail because two states induce the same
+noisy observations, or because the difference is too small to resolve
+with the available copies. We study both limits for a known target
+$\sigma$ and alternatives at trace distance at least $\delta$.
+We characterize the best exponential decay of the worst miss probability
+for a fixed list of calibrated circuits. For a maximally mixed target
+and one layer of noisy pair measurements, the small-gap limit reduces
+to a linear program on the chip graph. On a bipartite graph with
+uniform noise a maximum matching suffices. A different optimization
+gives matching orders of the copy cost at fixed error probabilities
+as the register grows. These criteria can disagree even on whether
+to use a noisy link. For two Bell preparations with uncertain parity
+responses we give finite-sample optimality certificates. Applied to
+published IBM Torino measurements, the fitted uncertainty sets yield
+minimum budgets of 47, 50 and 139 copies on three physical pairs
+at $\delta=.15$, 5\% false alarms and 90\% detection. These budgets
+concern a specified mixture model.
+We separately study unrestricted state changes in theory and test
+selected alternatives in simulations of IBM devices.
+\end{abstract}
+
+\section{Introduction}
+Suppose a source is intended to produce a quantum state $\sigma$.
+An observed frequency disagrees with its predicted value. Did the source
+change, did the detector change, or did a finite sample happen to
+look unusual? These explanations require different responses. Repeating
+the experiment reduces sampling error. It cannot recover information
+destroyed before the measurement or separate two explanations that
+give the same distribution of records.
+
+Consider the two orthogonal states
+\[
+  \ket{\Phi^\pm}=(\ket{00}\pm\ket{11})/\sqrt2 .
+\]
+An ideal joint measurement can distinguish them perfectly in one
+trial. Ordinary bit readout produces $00$ and $11$ with equal
+probability for either state. Measuring both qubits along $X$ instead
+reveals the sign through agreement or disagreement. But if an
+unobserved phase flip occurs on the first qubit with probability $q$,
+the two output states have trace distance $|1-2q|$. Indeed the flip
+interchanges them. At $q=1/2$ even a perfect instrument after the
+noise cannot tell them apart. At $q=.49$ a single optimal reading
+distinguishes equally likely inputs with probability only .51.
+
+The problem becomes harder when only the intended state is known.
+A test designed to reveal this particular phase error can miss a
+different error completely. A useful guarantee must specify the
+allowed alternatives, the noise that precedes observation, the
+measurements we can perform and the number of independent preparations
+we can afford. We ask which test gives the strongest such guarantee.
+
+On a processor the noise depends on the physical qubits. A joint
+reading can reveal several correlations at once, but its gate may
+introduce errors. If the two qubits are not neighbors, carrying
+one state to the other introduces still more gates. The practical
+question is when a circuit can extract enough extra information
+to justify that cost.
+\clearpage
+
+\subsection{State identification as a decision problem}\label{sec:scope}
+Let $d=2^n$. Each preparation supplies an independent copy of the
+same positive matrix $\rho$ of trace one. We have a classical
+description of the target $\sigma$. The distance
+\begin{equation}\label{eq:distance}
+ D(\rho,\sigma)=\tfrac12\|\rho-\sigma\|_1
+              =\max_{0\le E\le I}|\Tr E(\rho-\sigma)|
+\end{equation}
+is the largest probability difference in an ideal yes-or-no
+measurement. To see this, diagonalize $\rho-\sigma$ and take the
+projector onto its positive eigenvalues. Their sum equals half the
+sum of absolute eigenvalues since the difference has trace zero.
+
+We use \emph{identification} to mean deciding
+\[
+ H_0:\ \rho=\sigma \qquad\text{against}\qquad
+ H_1:\ \rho\in\mathcal A_\delta=\{\rho:D(\rho,\sigma)\ge\delta\}.
+\]
+We assume a nonempty alternative. States strictly inside the gap
+may receive either decision. Without a positive gap a sequence of
+alternatives can approach the null arbitrarily closely, and every
+finite experiment has continuous outcome probabilities. Passing
+the test therefore does not establish exact equality.
+
+For a legal experiment $M$ on $N$ copies and a possibly randomized
+rule $T$ with $T=1$ meaning rejection, define
+\begin{equation}\label{eq:minimax}
+ \beta_N^*(\delta,\alpha)=
+ \inf_{M,T:\ \Pr_{\sigma,M}(T=1)\le\alpha}
+ \ \sup_{\rho\in\mathcal A_\delta}\Pr_{\rho,M}(T=0).
+\end{equation}
+The inner supremum allows a different hard state for each design.
+The same state persists throughout a run. Unless stated otherwise
+the list of circuits and their counts is fixed before any data
+arrive. We allow arbitrary processing of the full classical record.
+No gate joins two copies.
+
+\subsection{Two senses in which a strategy can be optimal}
+A laboratory with a specified tolerance asks for the least $N$ with
+$\beta_N^*(\delta,.05)\le .10$. How does this budget grow with $n$?
+A laboratory running one device repeatedly may instead ask how
+quickly the worst miss probability decreases as $N$ grows, with
+$n$ fixed. Its criterion is the limiting value of
+$-N^{-1}\log\beta_N^*$. We use natural logarithms. A larger value
+means that each extra copy does more to reduce the chance of missing
+the hardest change.
+
+These questions involve different limits. At small fixed dimension a
+single poorly observed change can govern the decay rate. With many
+qubits, thousands of individually small discrepancies can combine
+to make the hardest alternative. We will exhibit an interval of
+gate noise where the optimal measurement choices for the two
+criteria differ.
+
+\clearpage
+\subsection{What previous approaches teach us}
+When the two possible states are specified, the projector in
+\eqref{eq:distance} determines the ideal decision with equal priors.
+With a known noise channel $\mathcal N$ one applies the same argument
+to $\mathcal N(\rho)$ and $\mathcal N(\sigma)$. If only $\sigma$
+is specified, the positive eigenspace can depend on the unknown
+alternative. Choosing a different projector after being told each
+alternative would overstate the power of any one test.
+
+\textbf{Verification.} A pure target may be the only state satisfying
+a short list of conditions. Perfect agreement along both $Z$ and $X$
+identifies $\Phi^+$, since the two positive eigenspaces intersect in
+just that line. Verification theory chooses tests to reject states
+outside such a target efficiently \cite{verify,noisy}. With a noisy
+detector even the target can fail a check. For a full-rank target
+any invisible traceless perturbation, scaled small enough, remains
+a physical state. Testing such a target presents a different problem
+\cite{membership}.
+
+\textbf{Overlap and reconstruction.} The original experiment in
+Appendix~\ref{app:earlier} compared two estimates of $\Tr(\rho\sigma)$.
+For a pure target this overlap is its acceptance probability under
+projection. For $\sigma=I/d$ it is $1/d$ for every state. Even perfect
+overlap estimation would be useless here. Measuring purity by bringing
+two candidate copies together is another option \cite{cert}. When a
+copy must be measured before the next arrives, tomography can recover
+the state from many settings \cite{tomo,yu}. Testing can save copies
+by estimating the total discrepancy without accurately reconstructing
+every entry.
+
+\textbf{Which measurements are allowed?} For a maximally mixed target
+and constant distance, Liu and Acharya \cite{fixed} give the fixed
+single-copy benchmark of order $d^2$ copies with unrestricted
+measurements within one register. With fixed separate Pauli axes,
+Acharya and colleagues \cite[Theorem~1.5]{adly} give exponential
+bases $\sqrt{27}$ and $\sqrt{30}$ as lower and upper bounds.
+Their distance convention is twice \eqref{eq:distance}.
+Randomizing after the state has been fixed can improve the rates.
+Here a published circuit list must remain valid even for a source
+chosen with knowledge of it.
+
+\subsection{Contributions}
+\textbf{A limit on what data can establish.}
+Section~\ref{sec:limits} gives an exact criterion for when a noisy
+experiment can distinguish a target from all alternatives. For a
+finite calibrated menu we derive the optimal decay of misses, then
+identify the least visible perturbation of a full-rank target.
+When the detector has unknown offsets and a trusted reference
+is available, a balanced split is locally optimal under the
+assumptions of Section~\ref{sec:matched}.
+
+\textbf{Two optimality criteria on a graph.}
+For $I/d$ and one noisy layer, Sections~\ref{sec:graph}--\ref{sec:consequences}
+give the order of the copy budget at fixed errors and an exact
+linear program for the small-gap decay rate. For uniform gains on
+a bipartite chip the latter depends only on the maximum number of
+disjoint pairs. Reassigning partners can still improve the former.
+
+\textbf{Finite experiments.}
+Section~\ref{sec:parity} gives a certificate that sometimes determines
+the minimum integer budget even against adaptive changes of axis.
+We apply it to published IBM counts and compare with an independent
+simulation. We also construct schedules for 510 four-qubit changes
+under calibrated gate and readout noise.

@@ -51,6 +51,33 @@ measurements on many copies can reduce copy costs further \cite{cert}.
 Appendix~\ref{app:earlier} preserves the original overlap experiment
 and explains what it can establish.
 
+\begin{figure}[htbp]\centering
+\begin{minipage}{.48\linewidth}\centering
+\textbf{Reverse a known preparation}
+\[
+\Qcircuit @C=1em @R=1em {
+ \lstick{1}&\ctrl{1}&\gate{H}&\meter&\cw\\
+ \lstick{2}&\targ&\qw&\meter&\cw
+}
+\]
+\small Accept the pair for outcome $00$.
+\end{minipage}\hfill
+\begin{minipage}{.50\linewidth}\centering
+\textbf{Compare two sources}
+\[
+\Qcircuit @C=1em @R=1em {
+ \lstick{A_i}&\ctrl{1}&\gate{H}&\meter&\cw\\
+ \lstick{B_i}&\targ&\qw&\meter&\cw
+}
+\]
+\small Assign a minus sign only to $11$.
+\end{minipage}
+\caption{Identical gates answer different questions. On the left,
+the two wires belong to one proposed Bell pair. On the right, they
+are corresponding qubits from two preparations. Multiplying the signs
+over all pairs estimates the overlap.}
+\end{figure}
+
 \clearpage
 \subsection{Which part of a measurement record should we retain?}
 If the laboratories cannot bring copies together, they can coordinate
@@ -107,6 +134,12 @@ they multiply the two estimates from that basis, then average across
 compatible bases. This avoids the spurious positive contribution that
 would arise from squaring a noisy estimate.
 
+Combining compatible records already appears in Pauli tomography
+\cite{yu}. Estimating a square with distinct observations is also
+standard in classical shadows \cite{shadows}. The question here is
+whether using the two ideas together gives the best possible copy
+scaling for a fixed measurement list.
+
 We reverse two operations. First combine all answers to the same
 question across bases in each group. Then multiply. This includes
 pairs of runs from \emph{different} bases that measure the same product.
@@ -116,6 +149,7 @@ of using every distinct pair of runs.
 \textbf{Scope of the comparison.} For fixed local Pauli bases and a
 uniformly mixed target, Theorem 1.5 of \cite{adly} gives a lower bound
 with base $\sqrt{27}$ and an upper bound with base $\sqrt{30}$.
+Their distance parameter is the full trace norm, twice our $D$.
 Their randomized protocol has a different scaling and is outside our
 fixed-schedule question. Our analysis below locates the fixed-schedule
 rate at $\sqrt{28}$ under the stated error and distance conventions.

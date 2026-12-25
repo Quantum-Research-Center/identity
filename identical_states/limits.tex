@@ -1,0 +1,68 @@
+\clearpage
+\section{What if calibration is uncertain?}\label{sec:robust}
+For a nonuniform target, an error in calibration can imitate a change
+in the source. Consider a single qubit polarized along $Z$, with
+target mean .6. The pair of values (source mean .6, gain .8) gives
+the same measured mean .48 as (source mean .8, gain .6). The $X$
+and $Y$ answers are fair in both cases. If the gain could be either
+.6 or .8, no number of measurements of this form can rule out a
+state at distance .1. An independent calibration or a trusted
+reference can break this ambiguity.
+
+A uniformly mixed target behaves differently. Every symmetric
+detector gives a fair coin under equality. Suppose we know only
+lower bounds $0<\underline\eta_{ia}\le\eta_{ia}$ and that the errors
+remain independent and symmetric throughout data collection.
+We can design the entire experiment for the lowest gains.
+
+\begin{corollary}[Testing with lower bounds on detector quality]
+For $I/d$, use the lower gains in \eqref{eq:U}, \eqref{eq:V} and
+\eqref{eq:w}. Theorem~\ref{thm:upper} still holds uniformly for all
+larger gains. If all lower endpoints are jointly possible, the lower
+bounds of Appendix~\ref{app:lower} also apply with these gains under
+their respective conditions.
+\end{corollary}
+\begin{proof}
+Write $\underline g_P$ for the product of the lower gains.
+The null law is unchanged.
+Under the alternative the statistic now has mean
+\[ x'=\sum_P(g_P/\underline g_P)^2r_P^2\ge x. \]
+In the proof of \eqref{eq:cov} the denominators now use
+$\underline g_P$ and the numerator still has $g_R\le1$.
+Consequently $\|C\|_F\le V(1+\sqrt x)\le V(1+\sqrt{x'})$.
+The variance and tail bounds follow with $x'$ in place of $x$.
+For necessity, a uniform guarantee must work when every detector
+is at its lower endpoint.
+\end{proof}
+This reasoning requires genuine symmetry. An unknown offset can
+produce a biased sign even for a fair source. In Study II we used
+the known simulated offsets to remove that effect. A real system
+would require a check of the residual bias and its stability.
+
+\section{Conclusion}
+A measurement can distinguish two states in principle yet leave
+too little evidence in any single correlation. The order in which
+we combine the answers matters. Pooling observations of a common
+quantity before estimating its square uses information that a
+separate calculation in each basis discards. The lower bound
+explains why the resulting copy cost persists even for a different
+decision rule on a fixed list of bases.
+
+This is an exponential cost in qubit count. A laboratory free to
+randomize its settings should also consider the randomized protocols
+of \cite{adly}. Further questions are how to choose a test when only
+a few kinds of failures are plausible, how to learn unknown detector
+offsets within a fixed copy budget, and how to include correlated
+errors measured on a running processor. The sharp rate for arbitrary
+nonuniform targets remains open in this analysis.
+
+\subsection*{Reproducing the numerical results}
+The accompanying code uses seed 241219 and separate random streams
+for the rotated states, trials and repeated calibrations. Run
+\texttt{pooling.py} for the four studies and
+\texttt{recalibrate\_pooling.py} for the 20 fresh calibrations.
+The program \texttt{validate\_pooling.py} checks the spectra,
+theoretical identities, raw score calculations and joint Aer
+probabilities. The program \texttt{plot\_pooling.py} redraws the
+numerical figures from saved data. The code package contains the
+physical response tables and the scripts that generated them.

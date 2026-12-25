@@ -1,0 +1,2053 @@
+chip,placement,profile,setting,weight,shots
+sherbrooke,low,ideal,0:0 1:0 2:0 3:0,0.0,0
+sherbrooke,low,ideal,0:0 1:0 2:0 3:1,-0.0,0
+sherbrooke,low,ideal,0:0 1:0 2:0 3:2,0.0,0
+sherbrooke,low,ideal,0:0 1:0 2:1 3:0,-0.0,0
+sherbrooke,low,ideal,0:0 1:0 2:1 3:1,0.0,0
+sherbrooke,low,ideal,0:0 1:0 2:1 3:2,-0.0,0
+sherbrooke,low,ideal,0:0 1:0 2:2 3:0,-0.0,0
+sherbrooke,low,ideal,0:0 1:0 2:2 3:1,0.0,1
+sherbrooke,low,ideal,0:0 1:0 2:2 3:2,-0.0,0
+sherbrooke,low,ideal,0:0 1:1 2:0 3:0,-0.0,0
+sherbrooke,low,ideal,0:0 1:1 2:0 3:1,-0.0,0
+sherbrooke,low,ideal,0:0 1:1 2:0 3:2,0.0,0
+sherbrooke,low,ideal,0:0 1:1 2:1 3:0,0.039999999999999966,495
+sherbrooke,low,ideal,0:0 1:1 2:1 3:1,-0.0,0
+sherbrooke,low,ideal,0:0 1:1 2:1 3:2,0.0,0
+sherbrooke,low,ideal,0:0 1:1 2:2 3:0,-0.0,1
+sherbrooke,low,ideal,0:0 1:1 2:2 3:1,0.039999999999999966,495
+sherbrooke,low,ideal,0:0 1:1 2:2 3:2,-0.0,0
+sherbrooke,low,ideal,0:0 1:2 2:0 3:0,0.0,1
+sherbrooke,low,ideal,0:0 1:2 2:0 3:1,-0.0,1
+sherbrooke,low,ideal,0:0 1:2 2:0 3:2,0.040000000000000015,495
+sherbrooke,low,ideal,0:0 1:2 2:1 3:0,0.0,0
+sherbrooke,low,ideal,0:0 1:2 2:1 3:1,-0.0,0
+sherbrooke,low,ideal,0:0 1:2 2:1 3:2,-0.0,1
+sherbrooke,low,ideal,0:0 1:2 2:2 3:0,-0.0,1
+sherbrooke,low,ideal,0:0 1:2 2:2 3:1,-0.0,0
+sherbrooke,low,ideal,0:0 1:2 2:2 3:2,0.0,0
+sherbrooke,low,ideal,0:1 1:0 2:0 3:0,0.0,0
+sherbrooke,low,ideal,0:1 1:0 2:0 3:1,0.0,0
+sherbrooke,low,ideal,0:1 1:0 2:0 3:2,0.039999999999999994,495
+sherbrooke,low,ideal,0:1 1:0 2:1 3:0,-0.0,1
+sherbrooke,low,ideal,0:1 1:0 2:1 3:1,-0.0,0
+sherbrooke,low,ideal,0:1 1:0 2:1 3:2,-0.0,0
+sherbrooke,low,ideal,0:1 1:0 2:2 3:0,-0.0,0
+sherbrooke,low,ideal,0:1 1:0 2:2 3:1,-0.0,0
+sherbrooke,low,ideal,0:1 1:0 2:2 3:2,-0.0,1
+sherbrooke,low,ideal,0:1 1:1 2:0 3:0,-0.0,1
+sherbrooke,low,ideal,0:1 1:1 2:0 3:1,0.0,0
+sherbrooke,low,ideal,0:1 1:1 2:0 3:2,0.0,0
+sherbrooke,low,ideal,0:1 1:1 2:1 3:0,-0.0,0
+sherbrooke,low,ideal,0:1 1:1 2:1 3:1,-0.0,1
+sherbrooke,low,ideal,0:1 1:1 2:1 3:2,0.0,0
+sherbrooke,low,ideal,0:1 1:1 2:2 3:0,-0.0,0
+sherbrooke,low,ideal,0:1 1:1 2:2 3:1,0.0,0
+sherbrooke,low,ideal,0:1 1:1 2:2 3:2,0.0,0
+sherbrooke,low,ideal,0:1 1:2 2:0 3:0,-0.0,0
+sherbrooke,low,ideal,0:1 1:2 2:0 3:1,-0.0,0
+sherbrooke,low,ideal,0:1 1:2 2:0 3:2,-0.0,0
+sherbrooke,low,ideal,0:1 1:2 2:1 3:0,0.040000000000000015,495
+sherbrooke,low,ideal,0:1 1:2 2:1 3:1,0.0,0
+sherbrooke,low,ideal,0:1 1:2 2:1 3:2,-0.0,0
+sherbrooke,low,ideal,0:1 1:2 2:2 3:0,0.0,0
+sherbrooke,low,ideal,0:1 1:2 2:2 3:1,0.040000000000000015,495
+sherbrooke,low,ideal,0:1 1:2 2:2 3:2,0.0,0
+sherbrooke,low,ideal,0:2 1:0 2:0 3:0,0.0,0
+sherbrooke,low,ideal,0:2 1:0 2:0 3:1,0.0,0
+sherbrooke,low,ideal,0:2 1:0 2:0 3:2,0.0,0
+sherbrooke,low,ideal,0:2 1:0 2:1 3:0,0.040000000000000015,495
+sherbrooke,low,ideal,0:2 1:0 2:1 3:1,-0.0,1
+sherbrooke,low,ideal,0:2 1:0 2:1 3:2,-0.0,0
+sherbrooke,low,ideal,0:2 1:0 2:2 3:0,0.0,0
+sherbrooke,low,ideal,0:2 1:0 2:2 3:1,0.039999999999999966,495
+sherbrooke,low,ideal,0:2 1:0 2:2 3:2,0.0,1
+sherbrooke,low,ideal,0:2 1:1 2:0 3:0,-0.0,1
+sherbrooke,low,ideal,0:2 1:1 2:0 3:1,-0.0,0
+sherbrooke,low,ideal,0:2 1:1 2:0 3:2,0.040000000000000015,495
+sherbrooke,low,ideal,0:2 1:1 2:1 3:0,0.0,1
+sherbrooke,low,ideal,0:2 1:1 2:1 3:1,0.0,0
+sherbrooke,low,ideal,0:2 1:1 2:1 3:2,0.0,0
+sherbrooke,low,ideal,0:2 1:1 2:2 3:0,0.0,0
+sherbrooke,low,ideal,0:2 1:1 2:2 3:1,0.0,0
+sherbrooke,low,ideal,0:2 1:1 2:2 3:2,-0.0,1
+sherbrooke,low,ideal,0:2 1:2 2:0 3:0,0.0,1
+sherbrooke,low,ideal,0:2 1:2 2:0 3:1,0.0,0
+sherbrooke,low,ideal,0:2 1:2 2:0 3:2,-0.0,0
+sherbrooke,low,ideal,0:2 1:2 2:1 3:0,0.0,0
+sherbrooke,low,ideal,0:2 1:2 2:1 3:1,0.0,0
+sherbrooke,low,ideal,0:2 1:2 2:1 3:2,-0.0,0
+sherbrooke,low,ideal,0:2 1:2 2:2 3:0,-0.0,0
+sherbrooke,low,ideal,0:2 1:2 2:2 3:1,-0.0,0
+sherbrooke,low,ideal,0:2 1:2 2:2 3:2,-0.0,0
+sherbrooke,low,ideal,0-1:0 2:0 3:0,0.040000000000000015,495
+sherbrooke,low,ideal,0-1:0 2:0 3:1,0.0,0
+sherbrooke,low,ideal,0-1:0 2:0 3:2,-0.0,0
+sherbrooke,low,ideal,0-1:0 2:1 3:0,0.0,0
+sherbrooke,low,ideal,0-1:0 2:1 3:1,0.03999999999999999,495
+sherbrooke,low,ideal,0-1:0 2:1 3:2,-0.0,0
+sherbrooke,low,ideal,0-1:0 2:2 3:0,-0.0,0
+sherbrooke,low,ideal,0-1:0 2:2 3:1,-0.0,0
+sherbrooke,low,ideal,0-1:0 2:2 3:2,0.03999999999999996,495
+sherbrooke,low,ideal,0-1:1 2:0 3:0,-0.0,1
+sherbrooke,low,ideal,0-1:1 2:0 3:1,-0.0,0
+sherbrooke,low,ideal,0-1:1 2:0 3:2,0.0,0
+sherbrooke,low,ideal,0-1:1 2:1 3:0,0.04000000000000003,495
+sherbrooke,low,ideal,0-1:1 2:1 3:1,-0.0,1
+sherbrooke,low,ideal,0-1:1 2:1 3:2,-0.0,0
+sherbrooke,low,ideal,0-1:1 2:2 3:0,-0.0,0
+sherbrooke,low,ideal,0-1:1 2:2 3:1,0.039999999999999966,495
+sherbrooke,low,ideal,0-1:1 2:2 3:2,0.0,0
+sherbrooke,low,ideal,0-1:2 2:0 3:0,-0.0,0
+sherbrooke,low,ideal,0-1:2 2:0 3:1,-0.0,0
+sherbrooke,low,ideal,0-1:2 2:0 3:2,0.039999999999999966,495
+sherbrooke,low,ideal,0-1:2 2:1 3:0,0.0,0
+sherbrooke,low,ideal,0-1:2 2:1 3:1,-0.0,0
+sherbrooke,low,ideal,0-1:2 2:1 3:2,-0.0,1
+sherbrooke,low,ideal,0-1:2 2:2 3:0,0.0,1
+sherbrooke,low,ideal,0-1:2 2:2 3:1,-0.0,0
+sherbrooke,low,ideal,0-1:2 2:2 3:2,-0.0,1
+sherbrooke,low,ideal,0-1:0 2-3:0,-0.0,0
+sherbrooke,low,ideal,0-1:0 2-3:1,0.040000000000000015,495
+sherbrooke,low,ideal,0-1:0 2-3:2,0.04,495
+sherbrooke,low,ideal,0-1:1 2-3:0,-0.0,0
+sherbrooke,low,ideal,0-1:1 2-3:1,-0.0,1
+sherbrooke,low,ideal,0-1:1 2-3:2,-0.0,0
+sherbrooke,low,ideal,0-1:2 2-3:0,0.040000000000000015,495
+sherbrooke,low,ideal,0-1:2 2-3:1,-0.0,0
+sherbrooke,low,ideal,0-1:2 2-3:2,0.040000000000000015,495
+sherbrooke,low,ideal,0:0 1-2:0 3:0,-0.0,1
+sherbrooke,low,ideal,0:0 1-2:0 3:1,-0.0,1
+sherbrooke,low,ideal,0:0 1-2:0 3:2,0.0,0
+sherbrooke,low,ideal,0:0 1-2:1 3:0,0.0,0
+sherbrooke,low,ideal,0:0 1-2:1 3:1,-0.0,0
+sherbrooke,low,ideal,0:0 1-2:1 3:2,0.0,0
+sherbrooke,low,ideal,0:0 1-2:2 3:0,0.0,0
+sherbrooke,low,ideal,0:0 1-2:2 3:1,0.0,0
+sherbrooke,low,ideal,0:0 1-2:2 3:2,-0.0,0
+sherbrooke,low,ideal,0:1 1-2:0 3:0,0.0,0
+sherbrooke,low,ideal,0:1 1-2:0 3:1,0.0,0
+sherbrooke,low,ideal,0:1 1-2:0 3:2,-0.0,0
+sherbrooke,low,ideal,0:1 1-2:1 3:0,0.0,0
+sherbrooke,low,ideal,0:1 1-2:1 3:1,0.0,0
+sherbrooke,low,ideal,0:1 1-2:1 3:2,0.0,0
+sherbrooke,low,ideal,0:1 1-2:2 3:0,-0.0,0
+sherbrooke,low,ideal,0:1 1-2:2 3:1,0.0,0
+sherbrooke,low,ideal,0:1 1-2:2 3:2,-0.0,0
+sherbrooke,low,ideal,0:2 1-2:0 3:0,-0.0,1
+sherbrooke,low,ideal,0:2 1-2:0 3:1,-0.0,1
+sherbrooke,low,ideal,0:2 1-2:0 3:2,0.0,0
+sherbrooke,low,ideal,0:2 1-2:1 3:0,0.0,0
+sherbrooke,low,ideal,0:2 1-2:1 3:1,-0.0,0
+sherbrooke,low,ideal,0:2 1-2:1 3:2,0.0,0
+sherbrooke,low,ideal,0:2 1-2:2 3:0,0.0,0
+sherbrooke,low,ideal,0:2 1-2:2 3:1,0.0,0
+sherbrooke,low,ideal,0:2 1-2:2 3:2,-0.0,0
+sherbrooke,low,ideal,0:0 1:0 2-3:0,0.0,0
+sherbrooke,low,ideal,0:0 1:0 2-3:1,-0.0,0
+sherbrooke,low,ideal,0:0 1:0 2-3:2,0.0,1
+sherbrooke,low,ideal,0:0 1:1 2-3:0,0.0,0
+sherbrooke,low,ideal,0:0 1:1 2-3:1,-0.0,1
+sherbrooke,low,ideal,0:0 1:1 2-3:2,0.0,0
+sherbrooke,low,ideal,0:0 1:2 2-3:0,0.03999999999999997,495
+sherbrooke,low,ideal,0:0 1:2 2-3:1,-0.0,1
+sherbrooke,low,ideal,0:0 1:2 2-3:2,0.04000000000000003,495
+sherbrooke,low,ideal,0:1 1:0 2-3:0,0.04,495
+sherbrooke,low,ideal,0:1 1:0 2-3:1,-0.0,0
+sherbrooke,low,ideal,0:1 1:0 2-3:2,0.04,495
+sherbrooke,low,ideal,0:1 1:1 2-3:0,-0.0,0
+sherbrooke,low,ideal,0:1 1:1 2-3:1,0.0,0
+sherbrooke,low,ideal,0:1 1:1 2-3:2,0.0,1
+sherbrooke,low,ideal,0:1 1:2 2-3:0,-0.0,0
+sherbrooke,low,ideal,0:1 1:2 2-3:1,-0.0,0
+sherbrooke,low,ideal,0:1 1:2 2-3:2,0.0,0
+sherbrooke,low,ideal,0:2 1:0 2-3:0,-0.0,0
+sherbrooke,low,ideal,0:2 1:0 2-3:1,0.0,1
+sherbrooke,low,ideal,0:2 1:0 2-3:2,-0.0,0
+sherbrooke,low,ideal,0:2 1:1 2-3:0,0.03999999999999997,495
+sherbrooke,low,ideal,0:2 1:1 2-3:1,-0.0,0
+sherbrooke,low,ideal,0:2 1:1 2-3:2,0.040000000000000036,495
+sherbrooke,low,ideal,0:2 1:2 2-3:0,-0.0,0
+sherbrooke,low,ideal,0:2 1:2 2-3:1,-0.0,0
+sherbrooke,low,ideal,0:2 1:2 2-3:2,-0.0,0
+sherbrooke,low,snapshot,0:0 1:0 2:0 3:0,0.0,0
+sherbrooke,low,snapshot,0:0 1:0 2:0 3:1,0.012421423081611267,177
+sherbrooke,low,snapshot,0:0 1:0 2:0 3:2,0.0,0
+sherbrooke,low,snapshot,0:0 1:0 2:1 3:0,0.0,0
+sherbrooke,low,snapshot,0:0 1:0 2:1 3:1,0.0,0
+sherbrooke,low,snapshot,0:0 1:0 2:1 3:2,0.012711594981014608,181
+sherbrooke,low,snapshot,0:0 1:0 2:2 3:0,0.012728602270989887,190
+sherbrooke,low,snapshot,0:0 1:0 2:2 3:1,0.0005339018011263589,8
+sherbrooke,low,snapshot,0:0 1:0 2:2 3:2,0.004086136210304509,49
+sherbrooke,low,snapshot,0:0 1:1 2:0 3:0,0.0028425736655178606,42
+sherbrooke,low,snapshot,0:0 1:1 2:0 3:1,0.016726049146114343,238
+sherbrooke,low,snapshot,0:0 1:1 2:0 3:2,0.0,0
+sherbrooke,low,snapshot,0:0 1:1 2:1 3:0,0.0018276811965968803,26
+sherbrooke,low,snapshot,0:0 1:1 2:1 3:1,0.006651746058038071,95
+sherbrooke,low,snapshot,0:0 1:1 2:1 3:2,0.01801576937737754,256
+sherbrooke,low,snapshot,0:0 1:1 2:2 3:0,0.017734049467474783,243
+sherbrooke,low,snapshot,0:0 1:1 2:2 3:1,0.0,0
+sherbrooke,low,snapshot,0:0 1:1 2:2 3:2,0.001431050358046866,31
+sherbrooke,low,snapshot,0:0 1:2 2:0 3:0,0.0022319679586739307,32
+sherbrooke,low,snapshot,0:0 1:2 2:0 3:1,0.0011580119963616156,17
+sherbrooke,low,snapshot,0:0 1:2 2:0 3:2,0.0011645163604145309,17
+sherbrooke,low,snapshot,0:0 1:2 2:1 3:0,0.0,0
+sherbrooke,low,snapshot,0:0 1:2 2:1 3:1,0.0,0
+sherbrooke,low,snapshot,0:0 1:2 2:1 3:2,0.0,0
+sherbrooke,low,snapshot,0:0 1:2 2:2 3:0,0.0,0
+sherbrooke,low,snapshot,0:0 1:2 2:2 3:1,0.0,0
+sherbrooke,low,snapshot,0:0 1:2 2:2 3:2,0.0,0
+sherbrooke,low,snapshot,0:1 1:0 2:0 3:0,0.002292326239622923,33
+sherbrooke,low,snapshot,0:1 1:0 2:0 3:1,0.0010444354566090449,15
+sherbrooke,low,snapshot,0:1 1:0 2:0 3:2,0.0021124930072748517,30
+sherbrooke,low,snapshot,0:1 1:0 2:1 3:0,0.0011927861390003836,0
+sherbrooke,low,snapshot,0:1 1:0 2:1 3:1,0.0,0
+sherbrooke,low,snapshot,0:1 1:0 2:1 3:2,0.00011783893722279856,2
+sherbrooke,low,snapshot,0:1 1:0 2:2 3:0,0.0,18
+sherbrooke,low,snapshot,0:1 1:0 2:2 3:1,0.001309966156716449,19
+sherbrooke,low,snapshot,0:1 1:0 2:2 3:2,0.00026792260245647487,4
+sherbrooke,low,snapshot,0:1 1:1 2:0 3:0,0.0036590061984054026,68
+sherbrooke,low,snapshot,0:1 1:1 2:0 3:1,0.0,0
+sherbrooke,low,snapshot,0:1 1:1 2:0 3:2,0.00919565670866583,131
+sherbrooke,low,snapshot,0:1 1:1 2:1 3:0,0.010094152743182632,144
+sherbrooke,low,snapshot,0:1 1:1 2:1 3:1,0.003734505522178494,53
+sherbrooke,low,snapshot,0:1 1:1 2:1 3:2,0.0010519036961888996,16
+sherbrooke,low,snapshot,0:1 1:1 2:2 3:0,0.0005137538989226979,0
+sherbrooke,low,snapshot,0:1 1:1 2:2 3:1,0.010725686137056099,153
+sherbrooke,low,snapshot,0:1 1:1 2:2 3:2,0.007948607315032372,104
+sherbrooke,low,snapshot,0:1 1:2 2:0 3:0,0.005809627117512814,67
+sherbrooke,low,snapshot,0:1 1:2 2:0 3:1,0.00684600331052554,96
+sherbrooke,low,snapshot,0:1 1:2 2:0 3:2,0.0067339903293748594,97
+sherbrooke,low,snapshot,0:1 1:2 2:1 3:0,0.009179660993957587,149
+sherbrooke,low,snapshot,0:1 1:2 2:1 3:1,0.009730118939825902,139
+sherbrooke,low,snapshot,0:1 1:2 2:1 3:2,0.008920836797941003,125
+sherbrooke,low,snapshot,0:1 1:2 2:2 3:0,0.008287774448877738,107
+sherbrooke,low,snapshot,0:1 1:2 2:2 3:1,0.007575738740575655,109
+sherbrooke,low,snapshot,0:1 1:2 2:2 3:2,0.004594394187151847,76
+sherbrooke,low,snapshot,0:2 1:0 2:0 3:0,0.008936330684202208,128
+sherbrooke,low,snapshot,0:2 1:0 2:0 3:1,0.0023918277188944704,34
+sherbrooke,low,snapshot,0:2 1:0 2:0 3:2,0.00886583123185111,127
+sherbrooke,low,snapshot,0:2 1:0 2:1 3:0,0.011328660459989823,161
+sherbrooke,low,snapshot,0:2 1:0 2:1 3:1,0.012666288370128223,180
+sherbrooke,low,snapshot,0:2 1:0 2:1 3:2,0.004449267242689069,63
+sherbrooke,low,snapshot,0:2 1:0 2:2 3:0,0.0025075175569693247,27
+sherbrooke,low,snapshot,0:2 1:0 2:2 3:1,0.008618380762792255,123
+sherbrooke,low,snapshot,0:2 1:0 2:2 3:2,0.006329977243923015,100
+sherbrooke,low,snapshot,0:2 1:1 2:0 3:0,0.0023150062381176316,33
+sherbrooke,low,snapshot,0:2 1:1 2:0 3:1,0.0,0
+sherbrooke,low,snapshot,0:2 1:1 2:0 3:2,0.0,0
+sherbrooke,low,snapshot,0:2 1:1 2:1 3:0,0.0,0
+sherbrooke,low,snapshot,0:2 1:1 2:1 3:1,0.0011165379203277722,16
+sherbrooke,low,snapshot,0:2 1:1 2:1 3:2,0.0,0
+sherbrooke,low,snapshot,0:2 1:1 2:2 3:0,0.0,1
+sherbrooke,low,snapshot,0:2 1:1 2:2 3:1,3.169862450310566e-05,1
+sherbrooke,low,snapshot,0:2 1:1 2:2 3:2,0.0012980740541090074,18
+sherbrooke,low,snapshot,0:2 1:2 2:0 3:0,0.003076628780939261,43
+sherbrooke,low,snapshot,0:2 1:2 2:0 3:1,0.009127551525326273,131
+sherbrooke,low,snapshot,0:2 1:2 2:0 3:2,0.0018145434441262341,26
+sherbrooke,low,snapshot,0:2 1:2 2:1 3:0,0.0008396155815819976,12
+sherbrooke,low,snapshot,0:2 1:2 2:1 3:1,0.0018783285675585866,27
+sherbrooke,low,snapshot,0:2 1:2 2:1 3:2,0.008427928580173511,121
+sherbrooke,low,snapshot,0:2 1:2 2:2 3:0,0.009505189852501057,145
+sherbrooke,low,snapshot,0:2 1:2 2:2 3:1,0.0026147116538708204,37
+sherbrooke,low,snapshot,0:2 1:2 2:2 3:2,0.00722915799782276,93
+sherbrooke,low,snapshot,0-1:0 2:0 3:0,0.00638773927135161,92
+sherbrooke,low,snapshot,0-1:0 2:0 3:1,0.017362971957464016,246
+sherbrooke,low,snapshot,0-1:0 2:0 3:2,0.0016735877828339938,24
+sherbrooke,low,snapshot,0-1:0 2:1 3:0,0.002470083206420158,36
+sherbrooke,low,snapshot,0-1:0 2:1 3:1,0.007958195580509028,114
+sherbrooke,low,snapshot,0-1:0 2:1 3:2,0.017625792175575562,250
+sherbrooke,low,snapshot,0-1:0 2:2 3:0,0.017279091937309813,236
+sherbrooke,low,snapshot,0-1:0 2:2 3:1,0.000616389078275926,10
+sherbrooke,low,snapshot,0-1:0 2:2 3:2,0.0027374408136256433,49
+sherbrooke,low,snapshot,0-1:1 2:0 3:0,0.009012897254971316,129
+sherbrooke,low,snapshot,0-1:1 2:0 3:1,0.015052241957931355,214
+sherbrooke,low,snapshot,0-1:1 2:0 3:2,0.008952623722153353,128
+sherbrooke,low,snapshot,0-1:1 2:1 3:0,0.011536486765598583,164
+sherbrooke,low,snapshot,0-1:1 2:1 3:1,0.012904793037299321,184
+sherbrooke,low,snapshot,0-1:1 2:1 3:2,0.017520307398623026,249
+sherbrooke,low,snapshot,0-1:1 2:2 3:0,0.016708438628632444,237
+sherbrooke,low,snapshot,0-1:1 2:2 3:1,0.010467061384238523,149
+sherbrooke,low,snapshot,0-1:1 2:2 3:2,0.011755555504728087,168
+sherbrooke,low,snapshot,0-1:2 2:0 3:0,0.005264482531815733,74
+sherbrooke,low,snapshot,0-1:2 2:0 3:1,0.010382051629367976,149
+sherbrooke,low,snapshot,0-1:2 2:0 3:2,0.0028732830479245917,41
+sherbrooke,low,snapshot,0-1:2 2:1 3:0,0.0019489092809870038,28
+sherbrooke,low,snapshot,0-1:2 2:1 3:1,0.003008203599242845,42
+sherbrooke,low,snapshot,0-1:2 2:1 3:2,0.009748753707533036,140
+sherbrooke,low,snapshot,0-1:2 2:2 3:0,0.009595624291581874,147
+sherbrooke,low,snapshot,0-1:2 2:2 3:1,0.002515156986632213,36
+sherbrooke,low,snapshot,0-1:2 2:2 3:2,0.00726726068944016,93
+sherbrooke,low,snapshot,0-1:0 2-3:0,0.021833827218218617,309
+sherbrooke,low,snapshot,0-1:0 2-3:1,0.026813835194362482,380
+sherbrooke,low,snapshot,0-1:0 2-3:2,0.00984915721519603,141
+sherbrooke,low,snapshot,0-1:1 2-3:0,0.027329397541162953,388
+sherbrooke,low,snapshot,0-1:1 2-3:1,0.029860847458887275,424
+sherbrooke,low,snapshot,0-1:1 2-3:2,0.023742966814483447,338
+sherbrooke,low,snapshot,0-1:2 2-3:0,0.010857247277325881,155
+sherbrooke,low,snapshot,0-1:2 2-3:1,0.011410737169088045,163
+sherbrooke,low,snapshot,0-1:2 2-3:2,0.004952299865884587,69
+sherbrooke,low,snapshot,0:0 1-2:0 3:0,0.0,0
+sherbrooke,low,snapshot,0:0 1-2:0 3:1,0.0,0
+sherbrooke,low,snapshot,0:0 1-2:0 3:2,0.0,0
+sherbrooke,low,snapshot,0:0 1-2:1 3:0,0.0,0
+sherbrooke,low,snapshot,0:0 1-2:1 3:1,0.0,0
+sherbrooke,low,snapshot,0:0 1-2:1 3:2,0.0,0
+sherbrooke,low,snapshot,0:0 1-2:2 3:0,0.0,0
+sherbrooke,low,snapshot,0:0 1-2:2 3:1,0.0,0
+sherbrooke,low,snapshot,0:0 1-2:2 3:2,0.0,0
+sherbrooke,low,snapshot,0:1 1-2:0 3:0,0.0,0
+sherbrooke,low,snapshot,0:1 1-2:0 3:1,0.001311526302407835,19
+sherbrooke,low,snapshot,0:1 1-2:0 3:2,0.0,0
+sherbrooke,low,snapshot,0:1 1-2:1 3:0,0.0012643166106821027,2
+sherbrooke,low,snapshot,0:1 1-2:1 3:1,0.0,0
+sherbrooke,low,snapshot,0:1 1-2:1 3:2,0.0,0
+sherbrooke,low,snapshot,0:1 1-2:2 3:0,8.537481329096268e-05,18
+sherbrooke,low,snapshot,0:1 1-2:2 3:1,0.0001640239005451809,3
+sherbrooke,low,snapshot,0:1 1-2:2 3:2,0.0011456479380800382,17
+sherbrooke,low,snapshot,0:2 1-2:0 3:0,0.0,0
+sherbrooke,low,snapshot,0:2 1-2:0 3:1,0.0,0
+sherbrooke,low,snapshot,0:2 1-2:0 3:2,0.0,0
+sherbrooke,low,snapshot,0:2 1-2:1 3:0,0.001151213174797443,17
+sherbrooke,low,snapshot,0:2 1-2:1 3:1,0.0011514583530716216,17
+sherbrooke,low,snapshot,0:2 1-2:1 3:2,0.0011481640846963258,17
+sherbrooke,low,snapshot,0:2 1-2:2 3:0,0.0,0
+sherbrooke,low,snapshot,0:2 1-2:2 3:1,0.0,0
+sherbrooke,low,snapshot,0:2 1-2:2 3:2,0.0,0
+sherbrooke,low,snapshot,0:0 1:0 2-3:0,0.010889840321044836,155
+sherbrooke,low,snapshot,0:0 1:0 2-3:1,0.011466378666192012,163
+sherbrooke,low,snapshot,0:0 1:0 2-3:2,0.0,0
+sherbrooke,low,snapshot,0:0 1:1 2-3:0,0.020464468052237308,290
+sherbrooke,low,snapshot,0:0 1:1 2-3:1,0.02592428524416285,368
+sherbrooke,low,snapshot,0:0 1:1 2-3:2,0.007952410787343697,114
+sherbrooke,low,snapshot,0:0 1:2 2-3:0,0.0011673928818271152,17
+sherbrooke,low,snapshot,0:0 1:2 2-3:1,4.674099757460106e-05,1
+sherbrooke,low,snapshot,0:0 1:2 2-3:2,0.0,0
+sherbrooke,low,snapshot,0:1 1:0 2-3:0,0.0022368779329575697,32
+sherbrooke,low,snapshot,0:1 1:0 2-3:1,0.0,0
+sherbrooke,low,snapshot,0:1 1:0 2-3:2,0.0,0
+sherbrooke,low,snapshot,0:1 1:1 2-3:0,0.007508982540270057,108
+sherbrooke,low,snapshot,0:1 1:1 2-3:1,0.0029291953294601604,42
+sherbrooke,low,snapshot,0:1 1:1 2-3:2,0.01359722841780618,193
+sherbrooke,low,snapshot,0:1 1:2 2-3:0,0.018199340222591297,258
+sherbrooke,low,snapshot,0:1 1:2 2-3:1,0.01792610988590148,254
+sherbrooke,low,snapshot,0:1 1:2 2-3:2,0.018069786579000383,258
+sherbrooke,low,snapshot,0:2 1:0 2-3:0,0.01479895044514583,210
+sherbrooke,low,snapshot,0:2 1:0 2-3:1,0.016688028985320725,237
+sherbrooke,low,snapshot,0:2 1:0 2-3:2,0.022191187121082742,316
+sherbrooke,low,snapshot,0:2 1:1 2-3:0,0.0,0
+sherbrooke,low,snapshot,0:2 1:1 2-3:1,0.0,0
+sherbrooke,low,snapshot,0:2 1:1 2-3:2,0.0,0
+sherbrooke,low,snapshot,0:2 1:2 2-3:0,0.008524160416639922,122
+sherbrooke,low,snapshot,0:2 1:2 2-3:1,0.010194313353329912,146
+sherbrooke,low,snapshot,0:2 1:2 2-3:2,0.003953544019524336,55
+sherbrooke,middle,ideal,0:0 1:0 2:0 3:0,0.0,0
+sherbrooke,middle,ideal,0:0 1:0 2:0 3:1,0.0,1
+sherbrooke,middle,ideal,0:0 1:0 2:0 3:2,0.0,0
+sherbrooke,middle,ideal,0:0 1:0 2:1 3:0,-0.0,0
+sherbrooke,middle,ideal,0:0 1:0 2:1 3:1,0.0,0
+sherbrooke,middle,ideal,0:0 1:0 2:1 3:2,-0.0,1
+sherbrooke,middle,ideal,0:0 1:0 2:2 3:0,-0.0,1
+sherbrooke,middle,ideal,0:0 1:0 2:2 3:1,-0.0,0
+sherbrooke,middle,ideal,0:0 1:0 2:2 3:2,-0.0,0
+sherbrooke,middle,ideal,0:0 1:1 2:0 3:0,-0.0,1
+sherbrooke,middle,ideal,0:0 1:1 2:0 3:1,0.0,0
+sherbrooke,middle,ideal,0:0 1:1 2:0 3:2,0.0,0
+sherbrooke,middle,ideal,0:0 1:1 2:1 3:0,0.04000000000000003,495
+sherbrooke,middle,ideal,0:0 1:1 2:1 3:1,-0.0,1
+sherbrooke,middle,ideal,0:0 1:1 2:1 3:2,-0.0,0
+sherbrooke,middle,ideal,0:0 1:1 2:2 3:0,-0.0,1
+sherbrooke,middle,ideal,0:0 1:1 2:2 3:1,0.039999999999999994,495
+sherbrooke,middle,ideal,0:0 1:1 2:2 3:2,-0.0,0
+sherbrooke,middle,ideal,0:0 1:2 2:0 3:0,0.0,0
+sherbrooke,middle,ideal,0:0 1:2 2:0 3:1,-0.0,0
+sherbrooke,middle,ideal,0:0 1:2 2:0 3:2,0.04000000000000001,495
+sherbrooke,middle,ideal,0:0 1:2 2:1 3:0,0.0,0
+sherbrooke,middle,ideal,0:0 1:2 2:1 3:1,0.0,1
+sherbrooke,middle,ideal,0:0 1:2 2:1 3:2,-0.0,0
+sherbrooke,middle,ideal,0:0 1:2 2:2 3:0,-0.0,0
+sherbrooke,middle,ideal,0:0 1:2 2:2 3:1,0.0,1
+sherbrooke,middle,ideal,0:0 1:2 2:2 3:2,-0.0,1
+sherbrooke,middle,ideal,0:1 1:0 2:0 3:0,-0.0,0
+sherbrooke,middle,ideal,0:1 1:0 2:0 3:1,0.0,0
+sherbrooke,middle,ideal,0:1 1:0 2:0 3:2,0.04,495
+sherbrooke,middle,ideal,0:1 1:0 2:1 3:0,0.0,0
+sherbrooke,middle,ideal,0:1 1:0 2:1 3:1,0.0,0
+sherbrooke,middle,ideal,0:1 1:0 2:1 3:2,-0.0,0
+sherbrooke,middle,ideal,0:1 1:0 2:2 3:0,-0.0,0
+sherbrooke,middle,ideal,0:1 1:0 2:2 3:1,-0.0,0
+sherbrooke,middle,ideal,0:1 1:0 2:2 3:2,0.0,1
+sherbrooke,middle,ideal,0:1 1:1 2:0 3:0,0.0,0
+sherbrooke,middle,ideal,0:1 1:1 2:0 3:1,-0.0,1
+sherbrooke,middle,ideal,0:1 1:1 2:0 3:2,-0.0,0
+sherbrooke,middle,ideal,0:1 1:1 2:1 3:0,0.0,0
+sherbrooke,middle,ideal,0:1 1:1 2:1 3:1,-0.0,1
+sherbrooke,middle,ideal,0:1 1:1 2:1 3:2,-0.0,0
+sherbrooke,middle,ideal,0:1 1:1 2:2 3:0,-0.0,0
+sherbrooke,middle,ideal,0:1 1:1 2:2 3:1,0.0,0
+sherbrooke,middle,ideal,0:1 1:1 2:2 3:2,0.0,0
+sherbrooke,middle,ideal,0:1 1:2 2:0 3:0,0.0,0
+sherbrooke,middle,ideal,0:1 1:2 2:0 3:1,-0.0,1
+sherbrooke,middle,ideal,0:1 1:2 2:0 3:2,0.0,0
+sherbrooke,middle,ideal,0:1 1:2 2:1 3:0,0.040000000000000015,495
+sherbrooke,middle,ideal,0:1 1:2 2:1 3:1,0.0,0
+sherbrooke,middle,ideal,0:1 1:2 2:1 3:2,-0.0,0
+sherbrooke,middle,ideal,0:1 1:2 2:2 3:0,0.0,1
+sherbrooke,middle,ideal,0:1 1:2 2:2 3:1,0.040000000000000015,495
+sherbrooke,middle,ideal,0:1 1:2 2:2 3:2,-0.0,0
+sherbrooke,middle,ideal,0:2 1:0 2:0 3:0,-0.0,1
+sherbrooke,middle,ideal,0:2 1:0 2:0 3:1,0.0,1
+sherbrooke,middle,ideal,0:2 1:0 2:0 3:2,0.0,0
+sherbrooke,middle,ideal,0:2 1:0 2:1 3:0,0.04,495
+sherbrooke,middle,ideal,0:2 1:0 2:1 3:1,-0.0,1
+sherbrooke,middle,ideal,0:2 1:0 2:1 3:2,0.0,0
+sherbrooke,middle,ideal,0:2 1:0 2:2 3:0,-0.0,0
+sherbrooke,middle,ideal,0:2 1:0 2:2 3:1,0.04,495
+sherbrooke,middle,ideal,0:2 1:0 2:2 3:2,0.0,1
+sherbrooke,middle,ideal,0:2 1:1 2:0 3:0,0.0,1
+sherbrooke,middle,ideal,0:2 1:1 2:0 3:1,0.0,0
+sherbrooke,middle,ideal,0:2 1:1 2:0 3:2,0.04,495
+sherbrooke,middle,ideal,0:2 1:1 2:1 3:0,0.0,0
+sherbrooke,middle,ideal,0:2 1:1 2:1 3:1,0.0,0
+sherbrooke,middle,ideal,0:2 1:1 2:1 3:2,-0.0,0
+sherbrooke,middle,ideal,0:2 1:1 2:2 3:0,0.0,0
+sherbrooke,middle,ideal,0:2 1:1 2:2 3:1,-0.0,0
+sherbrooke,middle,ideal,0:2 1:1 2:2 3:2,-0.0,1
+sherbrooke,middle,ideal,0:2 1:2 2:0 3:0,-0.0,1
+sherbrooke,middle,ideal,0:2 1:2 2:0 3:1,-0.0,0
+sherbrooke,middle,ideal,0:2 1:2 2:0 3:2,-0.0,0
+sherbrooke,middle,ideal,0:2 1:2 2:1 3:0,0.0,0
+sherbrooke,middle,ideal,0:2 1:2 2:1 3:1,-0.0,1
+sherbrooke,middle,ideal,0:2 1:2 2:1 3:2,0.0,0
+sherbrooke,middle,ideal,0:2 1:2 2:2 3:0,-0.0,0
+sherbrooke,middle,ideal,0:2 1:2 2:2 3:1,-0.0,0
+sherbrooke,middle,ideal,0:2 1:2 2:2 3:2,-0.0,0
+sherbrooke,middle,ideal,0-1:0 2:0 3:0,0.04000000000000003,495
+sherbrooke,middle,ideal,0-1:0 2:0 3:1,-0.0,0
+sherbrooke,middle,ideal,0-1:0 2:0 3:2,0.0,0
+sherbrooke,middle,ideal,0-1:0 2:1 3:0,0.0,0
+sherbrooke,middle,ideal,0-1:0 2:1 3:1,0.04000000000000003,495
+sherbrooke,middle,ideal,0-1:0 2:1 3:2,0.0,0
+sherbrooke,middle,ideal,0-1:0 2:2 3:0,0.0,0
+sherbrooke,middle,ideal,0-1:0 2:2 3:1,-0.0,0
+sherbrooke,middle,ideal,0-1:0 2:2 3:2,0.040000000000000015,495
+sherbrooke,middle,ideal,0-1:1 2:0 3:0,-0.0,1
+sherbrooke,middle,ideal,0-1:1 2:0 3:1,-0.0,0
+sherbrooke,middle,ideal,0-1:1 2:0 3:2,0.0,0
+sherbrooke,middle,ideal,0-1:1 2:1 3:0,0.04000000000000001,495
+sherbrooke,middle,ideal,0-1:1 2:1 3:1,-0.0,1
+sherbrooke,middle,ideal,0-1:1 2:1 3:2,0.0,0
+sherbrooke,middle,ideal,0-1:1 2:2 3:0,-0.0,0
+sherbrooke,middle,ideal,0-1:1 2:2 3:1,0.039999999999999994,495
+sherbrooke,middle,ideal,0-1:1 2:2 3:2,-0.0,1
+sherbrooke,middle,ideal,0-1:2 2:0 3:0,-0.0,0
+sherbrooke,middle,ideal,0-1:2 2:0 3:1,-0.0,0
+sherbrooke,middle,ideal,0-1:2 2:0 3:2,0.04,495
+sherbrooke,middle,ideal,0-1:2 2:1 3:0,0.0,0
+sherbrooke,middle,ideal,0-1:2 2:1 3:1,-0.0,1
+sherbrooke,middle,ideal,0-1:2 2:1 3:2,-0.0,0
+sherbrooke,middle,ideal,0-1:2 2:2 3:0,0.0,0
+sherbrooke,middle,ideal,0-1:2 2:2 3:1,-0.0,1
+sherbrooke,middle,ideal,0-1:2 2:2 3:2,-0.0,1
+sherbrooke,middle,ideal,0-1:0 2-3:0,-0.0,0
+sherbrooke,middle,ideal,0-1:0 2-3:1,0.04,495
+sherbrooke,middle,ideal,0-1:0 2-3:2,0.04,495
+sherbrooke,middle,ideal,0-1:1 2-3:0,-0.0,0
+sherbrooke,middle,ideal,0-1:1 2-3:1,0.0,0
+sherbrooke,middle,ideal,0-1:1 2-3:2,0.0,0
+sherbrooke,middle,ideal,0-1:2 2-3:0,0.040000000000000015,495
+sherbrooke,middle,ideal,0-1:2 2-3:1,-0.0,1
+sherbrooke,middle,ideal,0-1:2 2-3:2,0.04,495
+sherbrooke,middle,ideal,0:0 1-2:0 3:0,-0.0,0
+sherbrooke,middle,ideal,0:0 1-2:0 3:1,-0.0,0
+sherbrooke,middle,ideal,0:0 1-2:0 3:2,0.0,0
+sherbrooke,middle,ideal,0:0 1-2:1 3:0,-0.0,0
+sherbrooke,middle,ideal,0:0 1-2:1 3:1,-0.0,0
+sherbrooke,middle,ideal,0:0 1-2:1 3:2,0.0,0
+sherbrooke,middle,ideal,0:0 1-2:2 3:0,0.0,0
+sherbrooke,middle,ideal,0:0 1-2:2 3:1,0.0,0
+sherbrooke,middle,ideal,0:0 1-2:2 3:2,0.0,0
+sherbrooke,middle,ideal,0:1 1-2:0 3:0,-0.0,0
+sherbrooke,middle,ideal,0:1 1-2:0 3:1,0.0,0
+sherbrooke,middle,ideal,0:1 1-2:0 3:2,-0.0,1
+sherbrooke,middle,ideal,0:1 1-2:1 3:0,0.0,0
+sherbrooke,middle,ideal,0:1 1-2:1 3:1,0.0,0
+sherbrooke,middle,ideal,0:1 1-2:1 3:2,-0.0,0
+sherbrooke,middle,ideal,0:1 1-2:2 3:0,-0.0,1
+sherbrooke,middle,ideal,0:1 1-2:2 3:1,0.0,0
+sherbrooke,middle,ideal,0:1 1-2:2 3:2,0.0,0
+sherbrooke,middle,ideal,0:2 1-2:0 3:0,0.0,0
+sherbrooke,middle,ideal,0:2 1-2:0 3:1,0.0,0
+sherbrooke,middle,ideal,0:2 1-2:0 3:2,0.0,0
+sherbrooke,middle,ideal,0:2 1-2:1 3:0,0.0,0
+sherbrooke,middle,ideal,0:2 1-2:1 3:1,0.0,0
+sherbrooke,middle,ideal,0:2 1-2:1 3:2,0.0,0
+sherbrooke,middle,ideal,0:2 1-2:2 3:0,-0.0,0
+sherbrooke,middle,ideal,0:2 1-2:2 3:1,-0.0,0
+sherbrooke,middle,ideal,0:2 1-2:2 3:2,-0.0,1
+sherbrooke,middle,ideal,0:0 1:0 2-3:0,0.0,0
+sherbrooke,middle,ideal,0:0 1:0 2-3:1,-0.0,0
+sherbrooke,middle,ideal,0:0 1:0 2-3:2,-0.0,0
+sherbrooke,middle,ideal,0:0 1:1 2-3:0,0.0,1
+sherbrooke,middle,ideal,0:0 1:1 2-3:1,-0.0,0
+sherbrooke,middle,ideal,0:0 1:1 2-3:2,-0.0,1
+sherbrooke,middle,ideal,0:0 1:2 2-3:0,0.04,495
+sherbrooke,middle,ideal,0:0 1:2 2-3:1,-0.0,1
+sherbrooke,middle,ideal,0:0 1:2 2-3:2,0.039999999999999994,495
+sherbrooke,middle,ideal,0:1 1:0 2-3:0,0.040000000000000015,495
+sherbrooke,middle,ideal,0:1 1:0 2-3:1,-0.0,1
+sherbrooke,middle,ideal,0:1 1:0 2-3:2,0.04,495
+sherbrooke,middle,ideal,0:1 1:1 2-3:0,-0.0,0
+sherbrooke,middle,ideal,0:1 1:1 2-3:1,-0.0,0
+sherbrooke,middle,ideal,0:1 1:1 2-3:2,-0.0,0
+sherbrooke,middle,ideal,0:1 1:2 2-3:0,-0.0,1
+sherbrooke,middle,ideal,0:1 1:2 2-3:1,-0.0,0
+sherbrooke,middle,ideal,0:1 1:2 2-3:2,0.0,0
+sherbrooke,middle,ideal,0:2 1:0 2-3:0,-0.0,1
+sherbrooke,middle,ideal,0:2 1:0 2-3:1,-0.0,0
+sherbrooke,middle,ideal,0:2 1:0 2-3:2,-0.0,0
+sherbrooke,middle,ideal,0:2 1:1 2-3:0,0.04,495
+sherbrooke,middle,ideal,0:2 1:1 2-3:1,-0.0,1
+sherbrooke,middle,ideal,0:2 1:1 2-3:2,0.04,495
+sherbrooke,middle,ideal,0:2 1:2 2-3:0,-0.0,0
+sherbrooke,middle,ideal,0:2 1:2 2-3:1,0.0,0
+sherbrooke,middle,ideal,0:2 1:2 2-3:2,0.0,0
+sherbrooke,middle,snapshot,0:0 1:0 2:0 3:0,0.0024199753480242535,40
+sherbrooke,middle,snapshot,0:0 1:0 2:0 3:1,0.013954001773646564,238
+sherbrooke,middle,snapshot,0:0 1:0 2:0 3:2,0.0008089081642474197,17
+sherbrooke,middle,snapshot,0:0 1:0 2:1 3:0,0.003204080449286089,53
+sherbrooke,middle,snapshot,0:0 1:0 2:1 3:1,0.0033201120238359597,55
+sherbrooke,middle,snapshot,0:0 1:0 2:1 3:2,0.006189032345230392,105
+sherbrooke,middle,snapshot,0:0 1:0 2:2 3:0,0.013807515534640389,236
+sherbrooke,middle,snapshot,0:0 1:0 2:2 3:1,0.0021520480604835935,36
+sherbrooke,middle,snapshot,0:0 1:0 2:2 3:2,0.0,0
+sherbrooke,middle,snapshot,0:0 1:1 2:0 3:0,0.00447056251786971,79
+sherbrooke,middle,snapshot,0:0 1:1 2:0 3:1,0.00074520138727599,13
+sherbrooke,middle,snapshot,0:0 1:1 2:0 3:2,0.009485763215069483,159
+sherbrooke,middle,snapshot,0:0 1:1 2:1 3:0,0.008084357207568308,140
+sherbrooke,middle,snapshot,0:0 1:1 2:1 3:1,0.004702956462682858,83
+sherbrooke,middle,snapshot,0:0 1:1 2:1 3:2,0.009293953888777882,159
+sherbrooke,middle,snapshot,0:0 1:1 2:2 3:0,0.0006981086060935221,12
+sherbrooke,middle,snapshot,0:0 1:1 2:2 3:1,0.007970141033231482,138
+sherbrooke,middle,snapshot,0:0 1:1 2:2 3:2,0.0071451858529390355,123
+sherbrooke,middle,snapshot,0:0 1:2 2:0 3:0,0.0,0
+sherbrooke,middle,snapshot,0:0 1:2 2:0 3:1,0.0,0
+sherbrooke,middle,snapshot,0:0 1:2 2:0 3:2,0.0,0
+sherbrooke,middle,snapshot,0:0 1:2 2:1 3:0,0.0,0
+sherbrooke,middle,snapshot,0:0 1:2 2:1 3:1,0.0,0
+sherbrooke,middle,snapshot,0:0 1:2 2:1 3:2,0.0,0
+sherbrooke,middle,snapshot,0:0 1:2 2:2 3:0,3.16742875005906e-05,1
+sherbrooke,middle,snapshot,0:0 1:2 2:2 3:1,0.0,0
+sherbrooke,middle,snapshot,0:0 1:2 2:2 3:2,0.0,0
+sherbrooke,middle,snapshot,0:1 1:0 2:0 3:0,0.002453367194045819,42
+sherbrooke,middle,snapshot,0:1 1:0 2:0 3:1,0.0007510946526198559,13
+sherbrooke,middle,snapshot,0:1 1:0 2:0 3:2,0.0013806684328812823,24
+sherbrooke,middle,snapshot,0:1 1:0 2:1 3:0,0.0008557268721687027,15
+sherbrooke,middle,snapshot,0:1 1:0 2:1 3:1,0.002399052875678167,41
+sherbrooke,middle,snapshot,0:1 1:0 2:1 3:2,0.0,0
+sherbrooke,middle,snapshot,0:1 1:0 2:2 3:0,0.0008406270624395127,15
+sherbrooke,middle,snapshot,0:1 1:0 2:2 3:1,0.0009021414926373652,15
+sherbrooke,middle,snapshot,0:1 1:0 2:2 3:2,0.0019980193853773244,34
+sherbrooke,middle,snapshot,0:1 1:1 2:0 3:0,0.00507102746374704,85
+sherbrooke,middle,snapshot,0:1 1:1 2:0 3:1,0.01396859889201417,239
+sherbrooke,middle,snapshot,0:1 1:1 2:0 3:2,0.0019537450202606423,36
+sherbrooke,middle,snapshot,0:1 1:1 2:1 3:0,0.004339956714746628,73
+sherbrooke,middle,snapshot,0:1 1:1 2:1 3:1,0.005810274280337863,97
+sherbrooke,middle,snapshot,0:1 1:1 2:1 3:2,0.0071657265015850615,122
+sherbrooke,middle,snapshot,0:1 1:1 2:2 3:0,0.01378088463105374,236
+sherbrooke,middle,snapshot,0:1 1:1 2:2 3:1,0.0033502673392251108,56
+sherbrooke,middle,snapshot,0:1 1:1 2:2 3:2,0.002179647937313899,37
+sherbrooke,middle,snapshot,0:1 1:2 2:0 3:0,0.0066966123320106406,117
+sherbrooke,middle,snapshot,0:1 1:2 2:0 3:1,0.00101316475923693,17
+sherbrooke,middle,snapshot,0:1 1:2 2:0 3:2,0.009692548500035718,163
+sherbrooke,middle,snapshot,0:1 1:2 2:1 3:0,0.008709436617824931,150
+sherbrooke,middle,snapshot,0:1 1:2 2:1 3:1,0.006828438196222069,119
+sherbrooke,middle,snapshot,0:1 1:2 2:1 3:2,0.00930559847886046,159
+sherbrooke,middle,snapshot,0:1 1:2 2:2 3:0,0.0009538636312974802,17
+sherbrooke,middle,snapshot,0:1 1:2 2:2 3:1,0.00861595236632378,149
+sherbrooke,middle,snapshot,0:1 1:2 2:2 3:2,0.00986816076479569,169
+sherbrooke,middle,snapshot,0:2 1:0 2:0 3:0,0.006503534969970344,113
+sherbrooke,middle,snapshot,0:2 1:0 2:0 3:1,0.0,0
+sherbrooke,middle,snapshot,0:2 1:0 2:0 3:2,0.010743139597428482,181
+sherbrooke,middle,snapshot,0:2 1:0 2:1 3:0,0.008579038789894031,148
+sherbrooke,middle,snapshot,0:2 1:0 2:1 3:1,0.006638658459286872,116
+sherbrooke,middle,snapshot,0:2 1:0 2:1 3:2,0.008600571237054459,147
+sherbrooke,middle,snapshot,0:2 1:0 2:2 3:0,0.0,0
+sherbrooke,middle,snapshot,0:2 1:0 2:2 3:1,0.008546756878116445,148
+sherbrooke,middle,snapshot,0:2 1:0 2:2 3:2,0.008912827540554539,153
+sherbrooke,middle,snapshot,0:2 1:1 2:0 3:0,0.0019801476006710028,34
+sherbrooke,middle,snapshot,0:2 1:1 2:0 3:1,0.0,0
+sherbrooke,middle,snapshot,0:2 1:1 2:0 3:2,0.0,0
+sherbrooke,middle,snapshot,0:2 1:1 2:1 3:0,0.00023882296068822426,5
+sherbrooke,middle,snapshot,0:2 1:1 2:1 3:1,0.0018671297138338672,32
+sherbrooke,middle,snapshot,0:2 1:1 2:1 3:2,0.00017307400212435896,4
+sherbrooke,middle,snapshot,0:2 1:1 2:2 3:0,0.0,0
+sherbrooke,middle,snapshot,0:2 1:1 2:2 3:1,0.0002492985911559572,5
+sherbrooke,middle,snapshot,0:2 1:1 2:2 3:2,0.001236071286178516,21
+sherbrooke,middle,snapshot,0:2 1:2 2:0 3:0,0.004488169298937361,75
+sherbrooke,middle,snapshot,0:2 1:2 2:0 3:1,0.01412274760481871,241
+sherbrooke,middle,snapshot,0:2 1:2 2:0 3:2,0.0009366356964857224,19
+sherbrooke,middle,snapshot,0:2 1:2 2:1 3:0,0.003796395883638271,63
+sherbrooke,middle,snapshot,0:2 1:2 2:1 3:1,0.005335952419460513,89
+sherbrooke,middle,snapshot,0:2 1:2 2:1 3:2,0.006157478047201039,105
+sherbrooke,middle,snapshot,0:2 1:2 2:2 3:0,0.013958475473697123,239
+sherbrooke,middle,snapshot,0:2 1:2 2:2 3:1,0.002718372183017439,45
+sherbrooke,middle,snapshot,0:2 1:2 2:2 3:2,0.002643530299929699,45
+sherbrooke,middle,snapshot,0-1:0 2:0 3:0,0.007792331560493411,135
+sherbrooke,middle,snapshot,0-1:0 2:0 3:1,0.000315160361589078,5
+sherbrooke,middle,snapshot,0-1:0 2:0 3:2,0.010962652542760161,184
+sherbrooke,middle,snapshot,0-1:0 2:1 3:0,0.00976554199681134,168
+sherbrooke,middle,snapshot,0-1:0 2:1 3:1,0.008107079817208023,140
+sherbrooke,middle,snapshot,0-1:0 2:1 3:2,0.00887130893092729,152
+sherbrooke,middle,snapshot,0-1:0 2:2 3:0,0.0002628137074818152,5
+sherbrooke,middle,snapshot,0-1:0 2:2 3:1,0.009462707592155947,163
+sherbrooke,middle,snapshot,0-1:0 2:2 3:2,0.010137030644350885,173
+sherbrooke,middle,snapshot,0-1:1 2:0 3:0,0.01039089892932031,178
+sherbrooke,middle,snapshot,0-1:1 2:0 3:1,0.013859196444872386,236
+sherbrooke,middle,snapshot,0-1:1 2:0 3:2,0.012250275351491003,209
+sherbrooke,middle,snapshot,0-1:1 2:1 3:0,0.01330732268440531,227
+sherbrooke,middle,snapshot,0-1:1 2:1 3:1,0.011591000239063462,198
+sherbrooke,middle,snapshot,0-1:1 2:1 3:2,0.015312068173133218,261
+sherbrooke,middle,snapshot,0-1:1 2:2 3:0,0.013629738482229616,233
+sherbrooke,middle,snapshot,0-1:1 2:2 3:1,0.011977575406949381,205
+sherbrooke,middle,snapshot,0-1:1 2:2 3:2,0.010522550368346558,180
+sherbrooke,middle,snapshot,0-1:2 2:0 3:0,0.005927997201256773,99
+sherbrooke,middle,snapshot,0-1:2 2:0 3:1,0.013844692271074642,236
+sherbrooke,middle,snapshot,0-1:2 2:0 3:2,0.002582005663074725,47
+sherbrooke,middle,snapshot,0-1:2 2:1 3:0,0.0051919564981875565,87
+sherbrooke,middle,snapshot,0-1:2 2:1 3:1,0.00693611936912738,116
+sherbrooke,middle,snapshot,0-1:2 2:1 3:2,0.006166725786858245,105
+sherbrooke,middle,snapshot,0-1:2 2:2 3:0,0.013686905637659457,233
+sherbrooke,middle,snapshot,0-1:2 2:2 3:1,0.003925944350443216,66
+sherbrooke,middle,snapshot,0-1:2 2:2 3:2,0.0032036201658899336,55
+sherbrooke,middle,snapshot,0-1:0 2-3:0,0.006970873412778258,118
+sherbrooke,middle,snapshot,0-1:0 2-3:1,0.005635510634721186,95
+sherbrooke,middle,snapshot,0-1:0 2-3:2,0.01647362440078158,279
+sherbrooke,middle,snapshot,0-1:1 2-3:0,0.025824913894535385,440
+sherbrooke,middle,snapshot,0-1:1 2-3:1,0.02567209237369811,437
+sherbrooke,middle,snapshot,0-1:1 2-3:2,0.024126943625298897,411
+sherbrooke,middle,snapshot,0-1:2 2-3:0,0.025033045422594342,427
+sherbrooke,middle,snapshot,0-1:2 2-3:1,0.024851396463209177,424
+sherbrooke,middle,snapshot,0-1:2 2-3:2,0.01339940766080864,230
+sherbrooke,middle,snapshot,0:0 1-2:0 3:0,0.0,0
+sherbrooke,middle,snapshot,0:0 1-2:0 3:1,0.0,0
+sherbrooke,middle,snapshot,0:0 1-2:0 3:2,0.0,0
+sherbrooke,middle,snapshot,0:0 1-2:1 3:0,0.0,0
+sherbrooke,middle,snapshot,0:0 1-2:1 3:1,0.0,0
+sherbrooke,middle,snapshot,0:0 1-2:1 3:2,0.0,0
+sherbrooke,middle,snapshot,0:0 1-2:2 3:0,0.0,0
+sherbrooke,middle,snapshot,0:0 1-2:2 3:1,0.0,0
+sherbrooke,middle,snapshot,0:0 1-2:2 3:2,0.0,0
+sherbrooke,middle,snapshot,0:1 1-2:0 3:0,0.004227578090209466,72
+sherbrooke,middle,snapshot,0:1 1-2:0 3:1,0.004236010820732723,72
+sherbrooke,middle,snapshot,0:1 1-2:0 3:2,0.003611691167018788,61
+sherbrooke,middle,snapshot,0:1 1-2:1 3:0,0.004172540133103999,71
+sherbrooke,middle,snapshot,0:1 1-2:1 3:1,0.004178003309664301,71
+sherbrooke,middle,snapshot,0:1 1-2:1 3:2,0.004340183831976116,74
+sherbrooke,middle,snapshot,0:1 1-2:2 3:0,0.004221567501250798,72
+sherbrooke,middle,snapshot,0:1 1-2:2 3:1,0.004207658499346814,71
+sherbrooke,middle,snapshot,0:1 1-2:2 3:2,0.004585992702347574,78
+sherbrooke,middle,snapshot,0:2 1-2:0 3:0,0.002843069819715146,48
+sherbrooke,middle,snapshot,0:2 1-2:0 3:1,0.0028413985704876716,48
+sherbrooke,middle,snapshot,0:2 1-2:0 3:2,0.002163552151054389,37
+sherbrooke,middle,snapshot,0:2 1-2:1 3:0,0.0027964275673548027,48
+sherbrooke,middle,snapshot,0:2 1-2:1 3:1,0.0027917133581568917,48
+sherbrooke,middle,snapshot,0:2 1-2:1 3:2,0.0030113545943653494,51
+sherbrooke,middle,snapshot,0:2 1-2:2 3:0,0.0028223051921528954,48
+sherbrooke,middle,snapshot,0:2 1-2:2 3:1,0.002828712032826215,48
+sherbrooke,middle,snapshot,0:2 1-2:2 3:2,0.003208302348894248,55
+sherbrooke,middle,snapshot,0:0 1:0 2-3:0,0.02090061210022384,357
+sherbrooke,middle,snapshot,0:0 1:0 2-3:1,0.02056449405188019,351
+sherbrooke,middle,snapshot,0:0 1:0 2-3:2,0.007276532318126246,127
+sherbrooke,middle,snapshot,0:0 1:1 2-3:0,0.0033072864207039647,56
+sherbrooke,middle,snapshot,0:0 1:1 2-3:1,0.0018474823175874328,32
+sherbrooke,middle,snapshot,0:0 1:1 2-3:2,0.010828820210162836,183
+sherbrooke,middle,snapshot,0:0 1:2 2-3:0,0.001546832398681094,27
+sherbrooke,middle,snapshot,0:0 1:2 2-3:1,0.0,0
+sherbrooke,middle,snapshot,0:0 1:2 2-3:2,0.0,0
+sherbrooke,middle,snapshot,0:1 1:0 2-3:0,0.0,0
+sherbrooke,middle,snapshot,0:1 1:0 2-3:1,0.0,0
+sherbrooke,middle,snapshot,0:1 1:0 2-3:2,0.0,0
+sherbrooke,middle,snapshot,0:1 1:1 2-3:0,0.01857379522784416,318
+sherbrooke,middle,snapshot,0:1 1:1 2-3:1,0.01973328272323308,337
+sherbrooke,middle,snapshot,0:1 1:1 2-3:2,0.007726338779788395,134
+sherbrooke,middle,snapshot,0:1 1:2 2-3:0,0.0,0
+sherbrooke,middle,snapshot,0:1 1:2 2-3:1,0.0,0
+sherbrooke,middle,snapshot,0:1 1:2 2-3:2,0.009366444990121297,159
+sherbrooke,middle,snapshot,0:2 1:0 2-3:0,0.0008049571793416701,14
+sherbrooke,middle,snapshot,0:2 1:0 2-3:1,0.0008459181510527608,15
+sherbrooke,middle,snapshot,0:2 1:0 2-3:2,0.011161710375026525,189
+sherbrooke,middle,snapshot,0:2 1:1 2-3:0,0.00010703773752460383,2
+sherbrooke,middle,snapshot,0:2 1:1 2-3:1,0.00012437639616224544,3
+sherbrooke,middle,snapshot,0:2 1:1 2-3:2,0.0003048407074756016,6
+sherbrooke,middle,snapshot,0:2 1:2 2-3:0,0.018869613275065734,323
+sherbrooke,middle,snapshot,0:2 1:2 2-3:1,0.0200678870865611,343
+sherbrooke,middle,snapshot,0:2 1:2 2-3:2,0.007187638709905949,125
+sherbrooke,high,ideal,0:0 1:0 2:0 3:0,0.0,0
+sherbrooke,high,ideal,0:0 1:0 2:0 3:1,0.0,1
+sherbrooke,high,ideal,0:0 1:0 2:0 3:2,0.0,0
+sherbrooke,high,ideal,0:0 1:0 2:1 3:0,-0.0,0
+sherbrooke,high,ideal,0:0 1:0 2:1 3:1,0.0,0
+sherbrooke,high,ideal,0:0 1:0 2:1 3:2,-0.0,1
+sherbrooke,high,ideal,0:0 1:0 2:2 3:0,-0.0,1
+sherbrooke,high,ideal,0:0 1:0 2:2 3:1,-0.0,0
+sherbrooke,high,ideal,0:0 1:0 2:2 3:2,-0.0,0
+sherbrooke,high,ideal,0:0 1:1 2:0 3:0,-0.0,1
+sherbrooke,high,ideal,0:0 1:1 2:0 3:1,0.0,0
+sherbrooke,high,ideal,0:0 1:1 2:0 3:2,0.0,0
+sherbrooke,high,ideal,0:0 1:1 2:1 3:0,0.04000000000000003,495
+sherbrooke,high,ideal,0:0 1:1 2:1 3:1,-0.0,1
+sherbrooke,high,ideal,0:0 1:1 2:1 3:2,-0.0,0
+sherbrooke,high,ideal,0:0 1:1 2:2 3:0,-0.0,1
+sherbrooke,high,ideal,0:0 1:1 2:2 3:1,0.039999999999999994,495
+sherbrooke,high,ideal,0:0 1:1 2:2 3:2,-0.0,0
+sherbrooke,high,ideal,0:0 1:2 2:0 3:0,0.0,0
+sherbrooke,high,ideal,0:0 1:2 2:0 3:1,-0.0,0
+sherbrooke,high,ideal,0:0 1:2 2:0 3:2,0.04000000000000001,495
+sherbrooke,high,ideal,0:0 1:2 2:1 3:0,0.0,0
+sherbrooke,high,ideal,0:0 1:2 2:1 3:1,0.0,1
+sherbrooke,high,ideal,0:0 1:2 2:1 3:2,-0.0,0
+sherbrooke,high,ideal,0:0 1:2 2:2 3:0,-0.0,0
+sherbrooke,high,ideal,0:0 1:2 2:2 3:1,0.0,1
+sherbrooke,high,ideal,0:0 1:2 2:2 3:2,-0.0,1
+sherbrooke,high,ideal,0:1 1:0 2:0 3:0,-0.0,0
+sherbrooke,high,ideal,0:1 1:0 2:0 3:1,0.0,0
+sherbrooke,high,ideal,0:1 1:0 2:0 3:2,0.04,495
+sherbrooke,high,ideal,0:1 1:0 2:1 3:0,0.0,0
+sherbrooke,high,ideal,0:1 1:0 2:1 3:1,0.0,0
+sherbrooke,high,ideal,0:1 1:0 2:1 3:2,-0.0,0
+sherbrooke,high,ideal,0:1 1:0 2:2 3:0,-0.0,0
+sherbrooke,high,ideal,0:1 1:0 2:2 3:1,-0.0,0
+sherbrooke,high,ideal,0:1 1:0 2:2 3:2,0.0,1
+sherbrooke,high,ideal,0:1 1:1 2:0 3:0,0.0,0
+sherbrooke,high,ideal,0:1 1:1 2:0 3:1,-0.0,1
+sherbrooke,high,ideal,0:1 1:1 2:0 3:2,-0.0,0
+sherbrooke,high,ideal,0:1 1:1 2:1 3:0,0.0,0
+sherbrooke,high,ideal,0:1 1:1 2:1 3:1,-0.0,1
+sherbrooke,high,ideal,0:1 1:1 2:1 3:2,-0.0,0
+sherbrooke,high,ideal,0:1 1:1 2:2 3:0,-0.0,0
+sherbrooke,high,ideal,0:1 1:1 2:2 3:1,0.0,0
+sherbrooke,high,ideal,0:1 1:1 2:2 3:2,0.0,0
+sherbrooke,high,ideal,0:1 1:2 2:0 3:0,0.0,0
+sherbrooke,high,ideal,0:1 1:2 2:0 3:1,-0.0,1
+sherbrooke,high,ideal,0:1 1:2 2:0 3:2,0.0,0
+sherbrooke,high,ideal,0:1 1:2 2:1 3:0,0.040000000000000015,495
+sherbrooke,high,ideal,0:1 1:2 2:1 3:1,0.0,0
+sherbrooke,high,ideal,0:1 1:2 2:1 3:2,-0.0,0
+sherbrooke,high,ideal,0:1 1:2 2:2 3:0,0.0,1
+sherbrooke,high,ideal,0:1 1:2 2:2 3:1,0.040000000000000015,495
+sherbrooke,high,ideal,0:1 1:2 2:2 3:2,-0.0,0
+sherbrooke,high,ideal,0:2 1:0 2:0 3:0,-0.0,1
+sherbrooke,high,ideal,0:2 1:0 2:0 3:1,0.0,1
+sherbrooke,high,ideal,0:2 1:0 2:0 3:2,0.0,0
+sherbrooke,high,ideal,0:2 1:0 2:1 3:0,0.04,495
+sherbrooke,high,ideal,0:2 1:0 2:1 3:1,-0.0,1
+sherbrooke,high,ideal,0:2 1:0 2:1 3:2,0.0,0
+sherbrooke,high,ideal,0:2 1:0 2:2 3:0,-0.0,0
+sherbrooke,high,ideal,0:2 1:0 2:2 3:1,0.04,495
+sherbrooke,high,ideal,0:2 1:0 2:2 3:2,0.0,1
+sherbrooke,high,ideal,0:2 1:1 2:0 3:0,0.0,1
+sherbrooke,high,ideal,0:2 1:1 2:0 3:1,0.0,0
+sherbrooke,high,ideal,0:2 1:1 2:0 3:2,0.04,495
+sherbrooke,high,ideal,0:2 1:1 2:1 3:0,0.0,0
+sherbrooke,high,ideal,0:2 1:1 2:1 3:1,0.0,0
+sherbrooke,high,ideal,0:2 1:1 2:1 3:2,-0.0,0
+sherbrooke,high,ideal,0:2 1:1 2:2 3:0,0.0,0
+sherbrooke,high,ideal,0:2 1:1 2:2 3:1,-0.0,0
+sherbrooke,high,ideal,0:2 1:1 2:2 3:2,-0.0,1
+sherbrooke,high,ideal,0:2 1:2 2:0 3:0,-0.0,1
+sherbrooke,high,ideal,0:2 1:2 2:0 3:1,-0.0,0
+sherbrooke,high,ideal,0:2 1:2 2:0 3:2,-0.0,0
+sherbrooke,high,ideal,0:2 1:2 2:1 3:0,0.0,0
+sherbrooke,high,ideal,0:2 1:2 2:1 3:1,-0.0,1
+sherbrooke,high,ideal,0:2 1:2 2:1 3:2,0.0,0
+sherbrooke,high,ideal,0:2 1:2 2:2 3:0,-0.0,0
+sherbrooke,high,ideal,0:2 1:2 2:2 3:1,-0.0,0
+sherbrooke,high,ideal,0:2 1:2 2:2 3:2,-0.0,0
+sherbrooke,high,ideal,0-1:0 2:0 3:0,0.04000000000000003,495
+sherbrooke,high,ideal,0-1:0 2:0 3:1,-0.0,0
+sherbrooke,high,ideal,0-1:0 2:0 3:2,0.0,0
+sherbrooke,high,ideal,0-1:0 2:1 3:0,0.0,0
+sherbrooke,high,ideal,0-1:0 2:1 3:1,0.04000000000000003,495
+sherbrooke,high,ideal,0-1:0 2:1 3:2,0.0,0
+sherbrooke,high,ideal,0-1:0 2:2 3:0,0.0,0
+sherbrooke,high,ideal,0-1:0 2:2 3:1,-0.0,0
+sherbrooke,high,ideal,0-1:0 2:2 3:2,0.040000000000000015,495
+sherbrooke,high,ideal,0-1:1 2:0 3:0,-0.0,1
+sherbrooke,high,ideal,0-1:1 2:0 3:1,-0.0,0
+sherbrooke,high,ideal,0-1:1 2:0 3:2,0.0,0
+sherbrooke,high,ideal,0-1:1 2:1 3:0,0.04000000000000001,495
+sherbrooke,high,ideal,0-1:1 2:1 3:1,-0.0,1
+sherbrooke,high,ideal,0-1:1 2:1 3:2,0.0,0
+sherbrooke,high,ideal,0-1:1 2:2 3:0,-0.0,0
+sherbrooke,high,ideal,0-1:1 2:2 3:1,0.039999999999999994,495
+sherbrooke,high,ideal,0-1:1 2:2 3:2,-0.0,1
+sherbrooke,high,ideal,0-1:2 2:0 3:0,-0.0,0
+sherbrooke,high,ideal,0-1:2 2:0 3:1,-0.0,0
+sherbrooke,high,ideal,0-1:2 2:0 3:2,0.04,495
+sherbrooke,high,ideal,0-1:2 2:1 3:0,0.0,0
+sherbrooke,high,ideal,0-1:2 2:1 3:1,-0.0,1
+sherbrooke,high,ideal,0-1:2 2:1 3:2,-0.0,0
+sherbrooke,high,ideal,0-1:2 2:2 3:0,0.0,0
+sherbrooke,high,ideal,0-1:2 2:2 3:1,-0.0,1
+sherbrooke,high,ideal,0-1:2 2:2 3:2,-0.0,1
+sherbrooke,high,ideal,0-1:0 2-3:0,-0.0,0
+sherbrooke,high,ideal,0-1:0 2-3:1,0.04,495
+sherbrooke,high,ideal,0-1:0 2-3:2,0.04,495
+sherbrooke,high,ideal,0-1:1 2-3:0,-0.0,0
+sherbrooke,high,ideal,0-1:1 2-3:1,0.0,0
+sherbrooke,high,ideal,0-1:1 2-3:2,0.0,0
+sherbrooke,high,ideal,0-1:2 2-3:0,0.040000000000000015,495
+sherbrooke,high,ideal,0-1:2 2-3:1,-0.0,1
+sherbrooke,high,ideal,0-1:2 2-3:2,0.04,495
+sherbrooke,high,ideal,0:0 1-2:0 3:0,-0.0,0
+sherbrooke,high,ideal,0:0 1-2:0 3:1,-0.0,0
+sherbrooke,high,ideal,0:0 1-2:0 3:2,0.0,0
+sherbrooke,high,ideal,0:0 1-2:1 3:0,-0.0,0
+sherbrooke,high,ideal,0:0 1-2:1 3:1,-0.0,0
+sherbrooke,high,ideal,0:0 1-2:1 3:2,0.0,0
+sherbrooke,high,ideal,0:0 1-2:2 3:0,0.0,0
+sherbrooke,high,ideal,0:0 1-2:2 3:1,0.0,0
+sherbrooke,high,ideal,0:0 1-2:2 3:2,0.0,0
+sherbrooke,high,ideal,0:1 1-2:0 3:0,-0.0,0
+sherbrooke,high,ideal,0:1 1-2:0 3:1,0.0,0
+sherbrooke,high,ideal,0:1 1-2:0 3:2,-0.0,1
+sherbrooke,high,ideal,0:1 1-2:1 3:0,0.0,0
+sherbrooke,high,ideal,0:1 1-2:1 3:1,0.0,0
+sherbrooke,high,ideal,0:1 1-2:1 3:2,-0.0,0
+sherbrooke,high,ideal,0:1 1-2:2 3:0,-0.0,1
+sherbrooke,high,ideal,0:1 1-2:2 3:1,0.0,0
+sherbrooke,high,ideal,0:1 1-2:2 3:2,0.0,0
+sherbrooke,high,ideal,0:2 1-2:0 3:0,0.0,0
+sherbrooke,high,ideal,0:2 1-2:0 3:1,0.0,0
+sherbrooke,high,ideal,0:2 1-2:0 3:2,0.0,0
+sherbrooke,high,ideal,0:2 1-2:1 3:0,0.0,0
+sherbrooke,high,ideal,0:2 1-2:1 3:1,0.0,0
+sherbrooke,high,ideal,0:2 1-2:1 3:2,0.0,0
+sherbrooke,high,ideal,0:2 1-2:2 3:0,-0.0,0
+sherbrooke,high,ideal,0:2 1-2:2 3:1,-0.0,0
+sherbrooke,high,ideal,0:2 1-2:2 3:2,-0.0,1
+sherbrooke,high,ideal,0:0 1:0 2-3:0,0.0,0
+sherbrooke,high,ideal,0:0 1:0 2-3:1,-0.0,0
+sherbrooke,high,ideal,0:0 1:0 2-3:2,-0.0,0
+sherbrooke,high,ideal,0:0 1:1 2-3:0,0.0,1
+sherbrooke,high,ideal,0:0 1:1 2-3:1,-0.0,0
+sherbrooke,high,ideal,0:0 1:1 2-3:2,-0.0,1
+sherbrooke,high,ideal,0:0 1:2 2-3:0,0.04,495
+sherbrooke,high,ideal,0:0 1:2 2-3:1,-0.0,1
+sherbrooke,high,ideal,0:0 1:2 2-3:2,0.039999999999999994,495
+sherbrooke,high,ideal,0:1 1:0 2-3:0,0.040000000000000015,495
+sherbrooke,high,ideal,0:1 1:0 2-3:1,-0.0,1
+sherbrooke,high,ideal,0:1 1:0 2-3:2,0.04,495
+sherbrooke,high,ideal,0:1 1:1 2-3:0,-0.0,0
+sherbrooke,high,ideal,0:1 1:1 2-3:1,-0.0,0
+sherbrooke,high,ideal,0:1 1:1 2-3:2,-0.0,0
+sherbrooke,high,ideal,0:1 1:2 2-3:0,-0.0,1
+sherbrooke,high,ideal,0:1 1:2 2-3:1,-0.0,0
+sherbrooke,high,ideal,0:1 1:2 2-3:2,0.0,0
+sherbrooke,high,ideal,0:2 1:0 2-3:0,-0.0,1
+sherbrooke,high,ideal,0:2 1:0 2-3:1,-0.0,0
+sherbrooke,high,ideal,0:2 1:0 2-3:2,-0.0,0
+sherbrooke,high,ideal,0:2 1:1 2-3:0,0.04,495
+sherbrooke,high,ideal,0:2 1:1 2-3:1,-0.0,1
+sherbrooke,high,ideal,0:2 1:1 2-3:2,0.04,495
+sherbrooke,high,ideal,0:2 1:2 2-3:0,-0.0,0
+sherbrooke,high,ideal,0:2 1:2 2-3:1,0.0,0
+sherbrooke,high,ideal,0:2 1:2 2-3:2,0.0,0
+sherbrooke,high,snapshot,0:0 1:0 2:0 3:0,0.003002761805852983,52
+sherbrooke,high,snapshot,0:0 1:0 2:0 3:1,0.013951061139645482,242
+sherbrooke,high,snapshot,0:0 1:0 2:0 3:2,0.003608967832857301,62
+sherbrooke,high,snapshot,0:0 1:0 2:1 3:0,0.004776999942678937,82
+sherbrooke,high,snapshot,0:0 1:0 2:1 3:1,0.004205501975197623,73
+sherbrooke,high,snapshot,0:0 1:0 2:1 3:2,0.014182847442915557,248
+sherbrooke,high,snapshot,0:0 1:0 2:2 3:0,0.011768177612686299,202
+sherbrooke,high,snapshot,0:0 1:0 2:2 3:1,0.0,0
+sherbrooke,high,snapshot,0:0 1:0 2:2 3:2,0.005170156308604668,95
+sherbrooke,high,snapshot,0:0 1:1 2:0 3:0,0.004758624395190915,86
+sherbrooke,high,snapshot,0:0 1:1 2:0 3:1,0.000957686149963543,19
+sherbrooke,high,snapshot,0:0 1:1 2:0 3:2,0.005762443598664884,102
+sherbrooke,high,snapshot,0:0 1:1 2:1 3:0,0.005883333103869269,104
+sherbrooke,high,snapshot,0:0 1:1 2:1 3:1,0.004920918696313725,89
+sherbrooke,high,snapshot,0:0 1:1 2:1 3:2,0.0017000364096165473,30
+sherbrooke,high,snapshot,0:0 1:1 2:2 3:0,0.002854826114400502,54
+sherbrooke,high,snapshot,0:0 1:1 2:2 3:1,0.00908229942377098,159
+sherbrooke,high,snapshot,0:0 1:1 2:2 3:2,0.002524070168393582,42
+sherbrooke,high,snapshot,0:0 1:2 2:0 3:0,0.0,0
+sherbrooke,high,snapshot,0:0 1:2 2:0 3:1,0.0,0
+sherbrooke,high,snapshot,0:0 1:2 2:0 3:2,0.0,0
+sherbrooke,high,snapshot,0:0 1:2 2:1 3:0,0.0,0
+sherbrooke,high,snapshot,0:0 1:2 2:1 3:1,0.0,0
+sherbrooke,high,snapshot,0:0 1:2 2:1 3:2,0.0,0
+sherbrooke,high,snapshot,0:0 1:2 2:2 3:0,0.0,0
+sherbrooke,high,snapshot,0:0 1:2 2:2 3:1,0.0,0
+sherbrooke,high,snapshot,0:0 1:2 2:2 3:2,0.0006253203099488712,12
+sherbrooke,high,snapshot,0:1 1:0 2:0 3:0,0.0015766229199732696,28
+sherbrooke,high,snapshot,0:1 1:0 2:0 3:1,0.001126562386852165,20
+sherbrooke,high,snapshot,0:1 1:0 2:0 3:2,0.0025573018480457544,45
+sherbrooke,high,snapshot,0:1 1:0 2:1 3:0,0.0011130421302687104,20
+sherbrooke,high,snapshot,0:1 1:0 2:1 3:1,0.0014710168093352513,25
+sherbrooke,high,snapshot,0:1 1:0 2:1 3:2,0.0,0
+sherbrooke,high,snapshot,0:1 1:0 2:2 3:0,0.0009589456171931696,17
+sherbrooke,high,snapshot,0:1 1:0 2:2 3:1,0.0009316263623330195,17
+sherbrooke,high,snapshot,0:1 1:0 2:2 3:2,0.0016263888588520373,29
+sherbrooke,high,snapshot,0:1 1:1 2:0 3:0,0.004786644167147036,83
+sherbrooke,high,snapshot,0:1 1:1 2:0 3:1,0.014067586948624176,244
+sherbrooke,high,snapshot,0:1 1:1 2:0 3:2,0.00467062796223359,81
+sherbrooke,high,snapshot,0:1 1:1 2:1 3:0,0.005998694340729955,104
+sherbrooke,high,snapshot,0:1 1:1 2:1 3:1,0.0059470800866069035,103
+sherbrooke,high,snapshot,0:1 1:1 2:1 3:2,0.01562799592666033,273
+sherbrooke,high,snapshot,0:1 1:1 2:2 3:0,0.011981513923246779,206
+sherbrooke,high,snapshot,0:1 1:1 2:2 3:1,0.0014149832916826358,25
+sherbrooke,high,snapshot,0:1 1:1 2:2 3:2,0.005371502523607825,98
+sherbrooke,high,snapshot,0:1 1:2 2:0 3:0,0.005972783300916164,107
+sherbrooke,high,snapshot,0:1 1:2 2:0 3:1,0.0013013196498681129,25
+sherbrooke,high,snapshot,0:1 1:2 2:0 3:2,0.005395623813046341,96
+sherbrooke,high,snapshot,0:1 1:2 2:1 3:0,0.006632757163666892,117
+sherbrooke,high,snapshot,0:1 1:2 2:1 3:1,0.006042539597094657,108
+sherbrooke,high,snapshot,0:1 1:2 2:1 3:2,0.0017567706199980574,31
+sherbrooke,high,snapshot,0:1 1:2 2:2 3:0,0.003291874615833685,62
+sherbrooke,high,snapshot,0:1 1:2 2:2 3:1,0.009970912997870203,175
+sherbrooke,high,snapshot,0:1 1:2 2:2 3:2,0.005004251651870928,84
+sherbrooke,high,snapshot,0:2 1:0 2:0 3:0,0.005470200138306862,98
+sherbrooke,high,snapshot,0:2 1:0 2:0 3:1,0.0004088590897332098,10
+sherbrooke,high,snapshot,0:2 1:0 2:0 3:2,0.0077122439141234424,136
+sherbrooke,high,snapshot,0:2 1:0 2:1 3:0,0.006200356781941124,110
+sherbrooke,high,snapshot,0:2 1:0 2:1 3:1,0.005527416632345001,99
+sherbrooke,high,snapshot,0:2 1:0 2:1 3:2,0.0,0
+sherbrooke,high,snapshot,0:2 1:0 2:2 3:0,0.002401022272246641,47
+sherbrooke,high,snapshot,0:2 1:0 2:2 3:1,0.009646084820393634,169
+sherbrooke,high,snapshot,0:2 1:0 2:2 3:2,0.002374664555119609,38
+sherbrooke,high,snapshot,0:2 1:1 2:0 3:0,0.0007477360171027948,13
+sherbrooke,high,snapshot,0:2 1:1 2:0 3:1,0.0001261779947714262,3
+sherbrooke,high,snapshot,0:2 1:1 2:0 3:2,0.0,0
+sherbrooke,high,snapshot,0:2 1:1 2:1 3:0,0.00025675912184769487,5
+sherbrooke,high,snapshot,0:2 1:1 2:1 3:1,0.0007513985186182653,13
+sherbrooke,high,snapshot,0:2 1:1 2:1 3:2,0.001575896244850799,28
+sherbrooke,high,snapshot,0:2 1:1 2:2 3:0,0.0,0
+sherbrooke,high,snapshot,0:2 1:1 2:2 3:1,0.0,0
+sherbrooke,high,snapshot,0:2 1:1 2:2 3:2,0.0,0
+sherbrooke,high,snapshot,0:2 1:2 2:0 3:0,0.0037749343415595204,65
+sherbrooke,high,snapshot,0:2 1:2 2:0 3:1,0.014355419758485118,249
+sherbrooke,high,snapshot,0:2 1:2 2:0 3:2,0.002813936720001742,49
+sherbrooke,high,snapshot,0:2 1:2 2:1 3:0,0.0052833162837320246,91
+sherbrooke,high,snapshot,0:2 1:2 2:1 3:1,0.004946784204610418,85
+sherbrooke,high,snapshot,0:2 1:2 2:1 3:2,0.014274579270170312,250
+sherbrooke,high,snapshot,0:2 1:2 2:2 3:0,0.012207658852131681,209
+sherbrooke,high,snapshot,0:2 1:2 2:2 3:1,0.0005463484274809499,10
+sherbrooke,high,snapshot,0:2 1:2 2:2 3:2,0.007257381205083275,131
+sherbrooke,high,snapshot,0-1:0 2:0 3:0,0.008010079227655353,142
+sherbrooke,high,snapshot,0-1:0 2:0 3:1,0.00044148253612882,10
+sherbrooke,high,snapshot,0-1:0 2:0 3:2,0.008181842841788552,144
+sherbrooke,high,snapshot,0-1:0 2:1 3:0,0.00848258105021253,150
+sherbrooke,high,snapshot,0-1:0 2:1 3:1,0.008306987269744758,147
+sherbrooke,high,snapshot,0-1:0 2:1 3:2,0.001521510155671943,27
+sherbrooke,high,snapshot,0-1:0 2:2 3:0,0.002269015212233171,44
+sherbrooke,high,snapshot,0-1:0 2:2 3:1,0.01145660541801404,200
+sherbrooke,high,snapshot,0-1:0 2:2 3:2,0.00588327364213892,100
+sherbrooke,high,snapshot,0-1:1 2:0 3:0,0.011349288081178398,199
+sherbrooke,high,snapshot,0-1:1 2:0 3:1,0.014617495981426393,255
+sherbrooke,high,snapshot,0-1:1 2:0 3:2,0.012200536052134376,213
+sherbrooke,high,snapshot,0-1:1 2:1 3:0,0.01369141117300127,239
+sherbrooke,high,snapshot,0-1:1 2:1 3:1,0.012872735317551608,226
+sherbrooke,high,snapshot,0-1:1 2:1 3:2,0.01597793026953066,279
+sherbrooke,high,snapshot,0-1:1 2:2 3:0,0.014357545743543679,251
+sherbrooke,high,snapshot,0-1:1 2:2 3:1,0.012036901697674863,210
+sherbrooke,high,snapshot,0-1:1 2:2 3:2,0.010601054949766753,186
+sherbrooke,high,snapshot,0-1:2 2:0 3:0,0.006421877751355544,111
+sherbrooke,high,snapshot,0-1:2 2:0 3:1,0.014487175437650985,251
+sherbrooke,high,snapshot,0-1:2 2:0 3:2,0.006225289807672344,108
+sherbrooke,high,snapshot,0-1:2 2:1 3:0,0.007657894170244559,133
+sherbrooke,high,snapshot,0-1:2 2:1 3:1,0.007845511475199244,135
+sherbrooke,high,snapshot,0-1:2 2:1 3:2,0.015063520448730178,263
+sherbrooke,high,snapshot,0-1:2 2:2 3:0,0.012048629144228102,206
+sherbrooke,high,snapshot,0-1:2 2:2 3:1,0.002261490282479029,40
+sherbrooke,high,snapshot,0-1:2 2:2 3:2,0.00884763070826475,159
+sherbrooke,high,snapshot,0-1:0 2-3:0,0.005509342137414757,96
+sherbrooke,high,snapshot,0-1:0 2-3:1,0.0054738204209924006,95
+sherbrooke,high,snapshot,0-1:0 2-3:2,0.013048848927189764,227
+sherbrooke,high,snapshot,0-1:1 2-3:0,0.027805130126454244,485
+sherbrooke,high,snapshot,0-1:1 2-3:1,0.027434832332366415,479
+sherbrooke,high,snapshot,0-1:1 2-3:2,0.02520969495272881,441
+sherbrooke,high,snapshot,0-1:2 2-3:0,0.027316357024037303,477
+sherbrooke,high,snapshot,0-1:2 2-3:1,0.02689267025828598,470
+sherbrooke,high,snapshot,0-1:2 2-3:2,0.018705206209886395,327
+sherbrooke,high,snapshot,0:0 1-2:0 3:0,0.0,0
+sherbrooke,high,snapshot,0:0 1-2:0 3:1,0.0,0
+sherbrooke,high,snapshot,0:0 1-2:0 3:2,0.0,0
+sherbrooke,high,snapshot,0:0 1-2:1 3:0,0.0,0
+sherbrooke,high,snapshot,0:0 1-2:1 3:1,0.0,0
+sherbrooke,high,snapshot,0:0 1-2:1 3:2,0.0,0
+sherbrooke,high,snapshot,0:0 1-2:2 3:0,0.0,0
+sherbrooke,high,snapshot,0:0 1-2:2 3:1,0.0,0
+sherbrooke,high,snapshot,0:0 1-2:2 3:2,0.0,0
+sherbrooke,high,snapshot,0:1 1-2:0 3:0,0.0035112129864290653,61
+sherbrooke,high,snapshot,0:1 1-2:0 3:1,0.00340624079560571,59
+sherbrooke,high,snapshot,0:1 1-2:0 3:2,0.0021301438479140672,37
+sherbrooke,high,snapshot,0:1 1-2:1 3:0,0.0034549772792569454,61
+sherbrooke,high,snapshot,0:1 1-2:1 3:1,0.003484636507056013,61
+sherbrooke,high,snapshot,0:1 1-2:1 3:2,0.0037391137774666645,65
+sherbrooke,high,snapshot,0:1 1-2:2 3:0,0.0035149777675130916,61
+sherbrooke,high,snapshot,0:1 1-2:2 3:1,0.00357919637473114,63
+sherbrooke,high,snapshot,0:1 1-2:2 3:2,0.004462574154811592,78
+sherbrooke,high,snapshot,0:2 1-2:0 3:0,0.0016717696359382765,29
+sherbrooke,high,snapshot,0:2 1-2:0 3:1,0.001584050577735111,28
+sherbrooke,high,snapshot,0:2 1-2:0 3:2,0.00011360698696945016,2
+sherbrooke,high,snapshot,0:2 1-2:1 3:0,0.0016111828778578613,28
+sherbrooke,high,snapshot,0:2 1-2:1 3:1,0.0016260737948114478,29
+sherbrooke,high,snapshot,0:2 1-2:1 3:2,0.0019360488731684855,34
+sherbrooke,high,snapshot,0:2 1-2:2 3:0,0.0016239805864780555,29
+sherbrooke,high,snapshot,0:2 1-2:2 3:1,0.0016873717152045015,30
+sherbrooke,high,snapshot,0:2 1-2:2 3:2,0.002697219746335859,47
+sherbrooke,high,snapshot,0:0 1:0 2-3:0,0.02246261165050252,393
+sherbrooke,high,snapshot,0:0 1:0 2-3:1,0.021704572924901827,380
+sherbrooke,high,snapshot,0:0 1:0 2-3:2,0.0116001548745666,204
+sherbrooke,high,snapshot,0:0 1:1 2-3:0,0.0022906071331085217,40
+sherbrooke,high,snapshot,0:0 1:1 2-3:1,0.0018996525380074233,34
+sherbrooke,high,snapshot,0:0 1:1 2-3:2,0.006726821244268392,118
+sherbrooke,high,snapshot,0:0 1:2 2-3:0,0.0005327152862218493,9
+sherbrooke,high,snapshot,0:0 1:2 2-3:1,0.00010537638265266897,3
+sherbrooke,high,snapshot,0:0 1:2 2-3:2,0.0,0
+sherbrooke,high,snapshot,0:1 1:0 2-3:0,0.0,0
+sherbrooke,high,snapshot,0:1 1:0 2-3:1,0.0,0
+sherbrooke,high,snapshot,0:1 1:0 2-3:2,0.0,0
+sherbrooke,high,snapshot,0:1 1:1 2-3:0,0.020831862148268102,365
+sherbrooke,high,snapshot,0:1 1:1 2-3:1,0.02054015502411117,360
+sherbrooke,high,snapshot,0:1 1:1 2-3:2,0.011609659733914259,204
+sherbrooke,high,snapshot,0:1 1:2 2-3:0,0.0,0
+sherbrooke,high,snapshot,0:1 1:2 2-3:1,0.0,0
+sherbrooke,high,snapshot,0:1 1:2 2-3:2,0.005172425332970411,91
+sherbrooke,high,snapshot,0:2 1:0 2-3:0,0.0006545148351472729,12
+sherbrooke,high,snapshot,0:2 1:0 2-3:1,0.0006377125726528129,12
+sherbrooke,high,snapshot,0:2 1:0 2-3:2,0.006417223282414479,112
+sherbrooke,high,snapshot,0:2 1:1 2-3:0,0.0002160527536008721,4
+sherbrooke,high,snapshot,0:2 1:1 2-3:1,0.0001733404501550028,4
+sherbrooke,high,snapshot,0:2 1:1 2-3:2,0.0002289490750750575,4
+sherbrooke,high,snapshot,0:2 1:2 2-3:0,0.021956481959210954,384
+sherbrooke,high,snapshot,0:2 1:2 2-3:1,0.021486921151228074,376
+sherbrooke,high,snapshot,0:2 1:2 2-3:2,0.01141243601837664,201
+torino,low,ideal,0:0 1:0 2:0 3:0,-0.0,1
+torino,low,ideal,0:0 1:0 2:0 3:1,-0.0,0
+torino,low,ideal,0:0 1:0 2:0 3:2,-0.0,0
+torino,low,ideal,0:0 1:0 2:1 3:0,0.0,0
+torino,low,ideal,0:0 1:0 2:1 3:1,0.0,1
+torino,low,ideal,0:0 1:0 2:1 3:2,-0.0,0
+torino,low,ideal,0:0 1:0 2:2 3:0,-0.0,0
+torino,low,ideal,0:0 1:0 2:2 3:1,-0.0,0
+torino,low,ideal,0:0 1:0 2:2 3:2,0.0,1
+torino,low,ideal,0:0 1:1 2:0 3:0,-0.0,0
+torino,low,ideal,0:0 1:1 2:0 3:1,-0.0,0
+torino,low,ideal,0:0 1:1 2:0 3:2,0.0,0
+torino,low,ideal,0:0 1:1 2:1 3:0,0.04,495
+torino,low,ideal,0:0 1:1 2:1 3:1,-0.0,0
+torino,low,ideal,0:0 1:1 2:1 3:2,0.0,0
+torino,low,ideal,0:0 1:1 2:2 3:0,0.0,1
+torino,low,ideal,0:0 1:1 2:2 3:1,0.04,495
+torino,low,ideal,0:0 1:1 2:2 3:2,-0.0,0
+torino,low,ideal,0:0 1:2 2:0 3:0,-0.0,0
+torino,low,ideal,0:0 1:2 2:0 3:1,-0.0,1
+torino,low,ideal,0:0 1:2 2:0 3:2,0.04,495
+torino,low,ideal,0:0 1:2 2:1 3:0,0.0,0
+torino,low,ideal,0:0 1:2 2:1 3:1,0.0,0
+torino,low,ideal,0:0 1:2 2:1 3:2,-0.0,1
+torino,low,ideal,0:0 1:2 2:2 3:0,0.0,0
+torino,low,ideal,0:0 1:2 2:2 3:1,0.0,0
+torino,low,ideal,0:0 1:2 2:2 3:2,0.0,0
+torino,low,ideal,0:1 1:0 2:0 3:0,-0.0,0
+torino,low,ideal,0:1 1:0 2:0 3:1,-0.0,1
+torino,low,ideal,0:1 1:0 2:0 3:2,0.04,495
+torino,low,ideal,0:1 1:0 2:1 3:0,-0.0,0
+torino,low,ideal,0:1 1:0 2:1 3:1,0.0,1
+torino,low,ideal,0:1 1:0 2:1 3:2,0.0,0
+torino,low,ideal,0:1 1:0 2:2 3:0,0.0,0
+torino,low,ideal,0:1 1:0 2:2 3:1,-0.0,0
+torino,low,ideal,0:1 1:0 2:2 3:2,-0.0,0
+torino,low,ideal,0:1 1:1 2:0 3:0,-0.0,1
+torino,low,ideal,0:1 1:1 2:0 3:1,0.0,0
+torino,low,ideal,0:1 1:1 2:0 3:2,0.0,0
+torino,low,ideal,0:1 1:1 2:1 3:0,-0.0,1
+torino,low,ideal,0:1 1:1 2:1 3:1,-0.0,0
+torino,low,ideal,0:1 1:1 2:1 3:2,0.0,1
+torino,low,ideal,0:1 1:1 2:2 3:0,-0.0,0
+torino,low,ideal,0:1 1:1 2:2 3:1,-0.0,0
+torino,low,ideal,0:1 1:1 2:2 3:2,-0.0,0
+torino,low,ideal,0:1 1:2 2:0 3:0,0.0,0
+torino,low,ideal,0:1 1:2 2:0 3:1,-0.0,0
+torino,low,ideal,0:1 1:2 2:0 3:2,0.0,0
+torino,low,ideal,0:1 1:2 2:1 3:0,0.04,495
+torino,low,ideal,0:1 1:2 2:1 3:1,-0.0,0
+torino,low,ideal,0:1 1:2 2:1 3:2,-0.0,0
+torino,low,ideal,0:1 1:2 2:2 3:0,-0.0,0
+torino,low,ideal,0:1 1:2 2:2 3:1,0.04,495
+torino,low,ideal,0:1 1:2 2:2 3:2,0.0,0
+torino,low,ideal,0:2 1:0 2:0 3:0,-0.0,0
+torino,low,ideal,0:2 1:0 2:0 3:1,0.0,0
+torino,low,ideal,0:2 1:0 2:0 3:2,-0.0,0
+torino,low,ideal,0:2 1:0 2:1 3:0,0.04,495
+torino,low,ideal,0:2 1:0 2:1 3:1,-0.0,0
+torino,low,ideal,0:2 1:0 2:1 3:2,-0.0,0
+torino,low,ideal,0:2 1:0 2:2 3:0,-0.0,0
+torino,low,ideal,0:2 1:0 2:2 3:1,0.04,495
+torino,low,ideal,0:2 1:0 2:2 3:2,-0.0,0
+torino,low,ideal,0:2 1:1 2:0 3:0,0.0,0
+torino,low,ideal,0:2 1:1 2:0 3:1,0.0,0
+torino,low,ideal,0:2 1:1 2:0 3:2,0.04,495
+torino,low,ideal,0:2 1:1 2:1 3:0,0.0,0
+torino,low,ideal,0:2 1:1 2:1 3:1,-0.0,0
+torino,low,ideal,0:2 1:1 2:1 3:2,-0.0,1
+torino,low,ideal,0:2 1:1 2:2 3:0,-0.0,0
+torino,low,ideal,0:2 1:1 2:2 3:1,-0.0,1
+torino,low,ideal,0:2 1:1 2:2 3:2,0.0,0
+torino,low,ideal,0:2 1:2 2:0 3:0,0.0,0
+torino,low,ideal,0:2 1:2 2:0 3:1,-0.0,1
+torino,low,ideal,0:2 1:2 2:0 3:2,0.0,1
+torino,low,ideal,0:2 1:2 2:1 3:0,-0.0,1
+torino,low,ideal,0:2 1:2 2:1 3:1,0.0,0
+torino,low,ideal,0:2 1:2 2:1 3:2,-0.0,0
+torino,low,ideal,0:2 1:2 2:2 3:0,0.0,0
+torino,low,ideal,0:2 1:2 2:2 3:1,0.0,0
+torino,low,ideal,0:2 1:2 2:2 3:2,-0.0,0
+torino,low,ideal,0-1:0 2:0 3:0,0.04,495
+torino,low,ideal,0-1:0 2:0 3:1,-0.0,0
+torino,low,ideal,0-1:0 2:0 3:2,-0.0,0
+torino,low,ideal,0-1:0 2:1 3:0,0.0,0
+torino,low,ideal,0-1:0 2:1 3:1,0.04,495
+torino,low,ideal,0-1:0 2:1 3:2,0.0,0
+torino,low,ideal,0-1:0 2:2 3:0,0.0,0
+torino,low,ideal,0-1:0 2:2 3:1,-0.0,0
+torino,low,ideal,0-1:0 2:2 3:2,0.04,495
+torino,low,ideal,0-1:1 2:0 3:0,-0.0,0
+torino,low,ideal,0-1:1 2:0 3:1,-0.0,0
+torino,low,ideal,0-1:1 2:0 3:2,0.0,1
+torino,low,ideal,0-1:1 2:1 3:0,0.04,495
+torino,low,ideal,0-1:1 2:1 3:1,0.0,0
+torino,low,ideal,0-1:1 2:1 3:2,-0.0,0
+torino,low,ideal,0-1:1 2:2 3:0,-0.0,0
+torino,low,ideal,0-1:1 2:2 3:1,0.04,495
+torino,low,ideal,0-1:1 2:2 3:2,0.0,0
+torino,low,ideal,0-1:2 2:0 3:0,-0.0,1
+torino,low,ideal,0-1:2 2:0 3:1,-0.0,1
+torino,low,ideal,0-1:2 2:0 3:2,0.04,495
+torino,low,ideal,0-1:2 2:1 3:0,0.0,0
+torino,low,ideal,0-1:2 2:1 3:1,-0.0,1
+torino,low,ideal,0-1:2 2:1 3:2,-0.0,0
+torino,low,ideal,0-1:2 2:2 3:0,0.0,0
+torino,low,ideal,0-1:2 2:2 3:1,-0.0,0
+torino,low,ideal,0-1:2 2:2 3:2,-0.0,1
+torino,low,ideal,0-1:0 2-3:0,-0.0,0
+torino,low,ideal,0-1:0 2-3:1,0.04,495
+torino,low,ideal,0-1:0 2-3:2,0.04,495
+torino,low,ideal,0-1:1 2-3:0,-0.0,0
+torino,low,ideal,0-1:1 2-3:1,-0.0,0
+torino,low,ideal,0-1:1 2-3:2,-0.0,0
+torino,low,ideal,0-1:2 2-3:0,0.04,495
+torino,low,ideal,0-1:2 2-3:1,-0.0,1
+torino,low,ideal,0-1:2 2-3:2,0.04,495
+torino,low,ideal,0:0 1-2:0 3:0,-0.0,0
+torino,low,ideal,0:0 1-2:0 3:1,-0.0,0
+torino,low,ideal,0:0 1-2:0 3:2,-0.0,0
+torino,low,ideal,0:0 1-2:1 3:0,0.0,0
+torino,low,ideal,0:0 1-2:1 3:1,0.0,0
+torino,low,ideal,0:0 1-2:1 3:2,0.0,0
+torino,low,ideal,0:0 1-2:2 3:0,0.0,0
+torino,low,ideal,0:0 1-2:2 3:1,0.0,0
+torino,low,ideal,0:0 1-2:2 3:2,-0.0,1
+torino,low,ideal,0:1 1-2:0 3:0,-0.0,0
+torino,low,ideal,0:1 1-2:0 3:1,-0.0,0
+torino,low,ideal,0:1 1-2:0 3:2,-0.0,0
+torino,low,ideal,0:1 1-2:1 3:0,0.0,0
+torino,low,ideal,0:1 1-2:1 3:1,0.0,0
+torino,low,ideal,0:1 1-2:1 3:2,0.0,0
+torino,low,ideal,0:1 1-2:2 3:0,0.0,0
+torino,low,ideal,0:1 1-2:2 3:1,0.0,0
+torino,low,ideal,0:1 1-2:2 3:2,-0.0,1
+torino,low,ideal,0:2 1-2:0 3:0,0.0,0
+torino,low,ideal,0:2 1-2:0 3:1,0.0,0
+torino,low,ideal,0:2 1-2:0 3:2,-0.0,0
+torino,low,ideal,0:2 1-2:1 3:0,0.0,1
+torino,low,ideal,0:2 1-2:1 3:1,0.0,1
+torino,low,ideal,0:2 1-2:1 3:2,0.0,0
+torino,low,ideal,0:2 1-2:2 3:0,-0.0,0
+torino,low,ideal,0:2 1-2:2 3:1,-0.0,0
+torino,low,ideal,0:2 1-2:2 3:2,-0.0,0
+torino,low,ideal,0:0 1:0 2-3:0,0.0,0
+torino,low,ideal,0:0 1:0 2-3:1,0.0,1
+torino,low,ideal,0:0 1:0 2-3:2,-0.0,0
+torino,low,ideal,0:0 1:1 2-3:0,0.0,0
+torino,low,ideal,0:0 1:1 2-3:1,0.0,1
+torino,low,ideal,0:0 1:1 2-3:2,-0.0,0
+torino,low,ideal,0:0 1:2 2-3:0,0.04,495
+torino,low,ideal,0:0 1:2 2-3:1,-0.0,0
+torino,low,ideal,0:0 1:2 2-3:2,0.04,495
+torino,low,ideal,0:1 1:0 2-3:0,0.04,495
+torino,low,ideal,0:1 1:0 2-3:1,-0.0,0
+torino,low,ideal,0:1 1:0 2-3:2,0.04,495
+torino,low,ideal,0:1 1:1 2-3:0,-0.0,0
+torino,low,ideal,0:1 1:1 2-3:1,0.0,1
+torino,low,ideal,0:1 1:1 2-3:2,0.0,0
+torino,low,ideal,0:1 1:2 2-3:0,-0.0,0
+torino,low,ideal,0:1 1:2 2-3:1,-0.0,0
+torino,low,ideal,0:1 1:2 2-3:2,0.0,0
+torino,low,ideal,0:2 1:0 2-3:0,-0.0,0
+torino,low,ideal,0:2 1:0 2-3:1,0.0,0
+torino,low,ideal,0:2 1:0 2-3:2,0.0,0
+torino,low,ideal,0:2 1:1 2-3:0,0.04,495
+torino,low,ideal,0:2 1:1 2-3:1,-0.0,0
+torino,low,ideal,0:2 1:1 2-3:2,0.04,495
+torino,low,ideal,0:2 1:2 2-3:0,-0.0,0
+torino,low,ideal,0:2 1:2 2-3:1,-0.0,0
+torino,low,ideal,0:2 1:2 2-3:2,-0.0,0
+torino,low,snapshot,0:0 1:0 2:0 3:0,0.0,0
+torino,low,snapshot,0:0 1:0 2:0 3:1,0.013647302984771252,205
+torino,low,snapshot,0:0 1:0 2:0 3:2,0.0005728746331675974,9
+torino,low,snapshot,0:0 1:0 2:1 3:0,0.0019154705670773764,29
+torino,low,snapshot,0:0 1:0 2:1 3:1,0.002215045395919823,33
+torino,low,snapshot,0:0 1:0 2:1 3:2,0.012577599975696276,191
+torino,low,snapshot,0:0 1:0 2:2 3:0,0.009560901840075858,147
+torino,low,snapshot,0:0 1:0 2:2 3:1,0.0,0
+torino,low,snapshot,0:0 1:0 2:2 3:2,0.0006554472823604094,11
+torino,low,snapshot,0:0 1:1 2:0 3:0,0.0,0
+torino,low,snapshot,0:0 1:1 2:0 3:1,0.01138538008652109,174
+torino,low,snapshot,0:0 1:1 2:0 3:2,0.0,0
+torino,low,snapshot,0:0 1:1 2:1 3:0,0.0016432710628384853,25
+torino,low,snapshot,0:0 1:1 2:1 3:1,0.0023290917793846342,36
+torino,low,snapshot,0:0 1:1 2:1 3:2,0.02108158515864459,319
+torino,low,snapshot,0:0 1:1 2:2 3:0,0.019539624862118046,295
+torino,low,snapshot,0:0 1:1 2:2 3:1,0.0,0
+torino,low,snapshot,0:0 1:1 2:2 3:2,9.126234350802707e-06,0
+torino,low,snapshot,0:0 1:2 2:0 3:0,0.001751098017892847,27
+torino,low,snapshot,0:0 1:2 2:0 3:1,0.008601167940910192,132
+torino,low,snapshot,0:0 1:2 2:0 3:2,0.00014362296486009223,3
+torino,low,snapshot,0:0 1:2 2:1 3:0,0.0,0
+torino,low,snapshot,0:0 1:2 2:1 3:1,0.0,0
+torino,low,snapshot,0:0 1:2 2:1 3:2,0.0,0
+torino,low,snapshot,0:0 1:2 2:2 3:0,0.004135851068403559,62
+torino,low,snapshot,0:0 1:2 2:2 3:1,0.0008578284710735641,13
+torino,low,snapshot,0:0 1:2 2:2 3:2,0.0012469461667978683,19
+torino,low,snapshot,0:1 1:0 2:0 3:0,0.0029834506945484018,45
+torino,low,snapshot,0:1 1:0 2:0 3:1,0.008468868549011525,129
+torino,low,snapshot,0:1 1:0 2:0 3:2,0.002856807930332636,43
+torino,low,snapshot,0:1 1:0 2:1 3:0,0.003362452351607548,51
+torino,low,snapshot,0:1 1:0 2:1 3:1,0.0014287722547150486,22
+torino,low,snapshot,0:1 1:0 2:1 3:2,0.0,0
+torino,low,snapshot,0:1 1:0 2:2 3:0,0.0,0
+torino,low,snapshot,0:1 1:0 2:2 3:1,0.0,0
+torino,low,snapshot,0:1 1:0 2:2 3:2,0.0,0
+torino,low,snapshot,0:1 1:1 2:0 3:0,0.0021138264698689507,34
+torino,low,snapshot,0:1 1:1 2:0 3:1,0.004575733575892649,67
+torino,low,snapshot,0:1 1:1 2:0 3:2,0.0,0
+torino,low,snapshot,0:1 1:1 2:1 3:0,0.004783557853588961,72
+torino,low,snapshot,0:1 1:1 2:1 3:1,0.008156431483415279,124
+torino,low,snapshot,0:1 1:1 2:1 3:2,0.00876890024465088,133
+torino,low,snapshot,0:1 1:1 2:2 3:0,0.004967015311561277,76
+torino,low,snapshot,0:1 1:1 2:2 3:1,0.0029497040596969497,45
+torino,low,snapshot,0:1 1:1 2:2 3:2,0.006688486342880894,103
+torino,low,snapshot,0:1 1:2 2:0 3:0,0.0020175522615659995,30
+torino,low,snapshot,0:1 1:2 2:0 3:1,0.01046301198848272,161
+torino,low,snapshot,0:1 1:2 2:0 3:2,0.002622213829125873,39
+torino,low,snapshot,0:1 1:2 2:1 3:0,6.595763696026172e-05,1
+torino,low,snapshot,0:1 1:2 2:1 3:1,0.0,0
+torino,low,snapshot,0:1 1:2 2:1 3:2,0.017653789509833547,269
+torino,low,snapshot,0:1 1:2 2:2 3:0,0.018777742761045796,285
+torino,low,snapshot,0:1 1:2 2:2 3:1,0.0029423640821825557,44
+torino,low,snapshot,0:1 1:2 2:2 3:2,0.0018765324402823349,28
+torino,low,snapshot,0:2 1:0 2:0 3:0,0.003782468657108968,57
+torino,low,snapshot,0:2 1:0 2:0 3:1,0.006707129603118486,104
+torino,low,snapshot,0:2 1:0 2:0 3:2,0.002492637694615745,38
+torino,low,snapshot,0:2 1:0 2:1 3:0,0.003510106142181561,53
+torino,low,snapshot,0:2 1:0 2:1 3:1,0.005965633442305038,91
+torino,low,snapshot,0:2 1:0 2:1 3:2,0.017140057984515924,259
+torino,low,snapshot,0:2 1:0 2:2 3:0,0.013317901977241463,202
+torino,low,snapshot,0:2 1:0 2:2 3:1,0.0,0
+torino,low,snapshot,0:2 1:0 2:2 3:2,0.0020539379336427244,31
+torino,low,snapshot,0:2 1:1 2:0 3:0,0.0,0
+torino,low,snapshot,0:2 1:1 2:0 3:1,0.00715648995253314,110
+torino,low,snapshot,0:2 1:1 2:0 3:2,0.0,0
+torino,low,snapshot,0:2 1:1 2:1 3:0,0.0007425890800273638,12
+torino,low,snapshot,0:2 1:1 2:1 3:1,0.00025398680978756366,4
+torino,low,snapshot,0:2 1:1 2:1 3:2,9.557300827586421e-05,2
+torino,low,snapshot,0:2 1:1 2:2 3:0,0.004642867589838095,70
+torino,low,snapshot,0:2 1:1 2:2 3:1,0.0016259344826098706,25
+torino,low,snapshot,0:2 1:1 2:2 3:2,0.001705692446845544,26
+torino,low,snapshot,0:2 1:2 2:0 3:0,0.004566090831710329,70
+torino,low,snapshot,0:2 1:2 2:0 3:1,0.010815619466206822,161
+torino,low,snapshot,0:2 1:2 2:0 3:2,0.0005496374037045144,9
+torino,low,snapshot,0:2 1:2 2:1 3:0,0.0,0
+torino,low,snapshot,0:2 1:2 2:1 3:1,0.004667562758952714,71
+torino,low,snapshot,0:2 1:2 2:1 3:2,0.008576768346627581,130
+torino,low,snapshot,0:2 1:2 2:2 3:0,0.0070332621302297725,108
+torino,low,snapshot,0:2 1:2 2:2 3:1,0.0,0
+torino,low,snapshot,0:2 1:2 2:2 3:2,0.005594835266863366,86
+torino,low,snapshot,0-1:0 2:0 3:0,0.0015298073540873979,22
+torino,low,snapshot,0-1:0 2:0 3:1,0.02169729463135516,332
+torino,low,snapshot,0-1:0 2:0 3:2,0.0,0
+torino,low,snapshot,0-1:0 2:1 3:0,0.000958008393815027,15
+torino,low,snapshot,0-1:0 2:1 3:1,0.002391811988115139,36
+torino,low,snapshot,0-1:0 2:1 3:2,0.02283030425137443,346
+torino,low,snapshot,0-1:0 2:2 3:0,0.02546175439674083,385
+torino,low,snapshot,0-1:0 2:2 3:1,0.0,0
+torino,low,snapshot,0-1:0 2:2 3:2,0.0013992588788450575,20
+torino,low,snapshot,0-1:1 2:0 3:0,0.005525372454200099,84
+torino,low,snapshot,0-1:1 2:0 3:1,0.019973686458066294,302
+torino,low,snapshot,0-1:1 2:0 3:2,0.0010554011260760197,16
+torino,low,snapshot,0-1:1 2:1 3:0,0.0036879951703476382,56
+torino,low,snapshot,0-1:1 2:1 3:1,0.009916674136503083,150
+torino,low,snapshot,0-1:1 2:1 3:2,0.029635693177772652,449
+torino,low,snapshot,0-1:1 2:2 3:0,0.024262959125948703,368
+torino,low,snapshot,0-1:1 2:2 3:1,0.0,0
+torino,low,snapshot,0-1:1 2:2 3:2,0.006221544260462828,95
+torino,low,snapshot,0-1:2 2:0 3:0,0.006179099299987527,94
+torino,low,snapshot,0-1:2 2:0 3:1,0.018934510074814673,287
+torino,low,snapshot,0-1:2 2:0 3:2,0.0007547753529507954,11
+torino,low,snapshot,0-1:2 2:1 3:0,0.0020233079615153944,29
+torino,low,snapshot,0-1:2 2:1 3:1,0.006649043652754901,100
+torino,low,snapshot,0-1:2 2:1 3:2,0.009925330899520059,152
+torino,low,snapshot,0-1:2 2:2 3:0,0.010602166582854459,163
+torino,low,snapshot,0-1:2 2:2 3:1,0.0007776005467263135,11
+torino,low,snapshot,0-1:2 2:2 3:2,0.0067291785323457054,102
+torino,low,snapshot,0-1:0 2-3:0,0.028076734552738406,425
+torino,low,snapshot,0-1:0 2-3:1,0.03015744179191983,455
+torino,low,snapshot,0-1:0 2-3:2,0.005619788411976954,84
+torino,low,snapshot,0-1:1 2-3:0,0.03207052854635678,485
+torino,low,snapshot,0-1:1 2-3:1,0.03628978404486097,549
+torino,low,snapshot,0-1:1 2-3:2,0.012049910925033288,182
+torino,low,snapshot,0-1:2 2-3:0,0.006724869220086948,103
+torino,low,snapshot,0-1:2 2-3:1,0.012647775399093494,193
+torino,low,snapshot,0-1:2 2-3:2,0.004963944771298473,74
+torino,low,snapshot,0:0 1-2:0 3:0,0.0,0
+torino,low,snapshot,0:0 1-2:0 3:1,0.0,0
+torino,low,snapshot,0:0 1-2:0 3:2,0.0,0
+torino,low,snapshot,0:0 1-2:1 3:0,0.0,0
+torino,low,snapshot,0:0 1-2:1 3:1,0.0,0
+torino,low,snapshot,0:0 1-2:1 3:2,0.0,0
+torino,low,snapshot,0:0 1-2:2 3:0,0.0,0
+torino,low,snapshot,0:0 1-2:2 3:1,0.0,0
+torino,low,snapshot,0:0 1-2:2 3:2,6.227154482520995e-05,1
+torino,low,snapshot,0:1 1-2:0 3:0,0.0,0
+torino,low,snapshot,0:1 1-2:0 3:1,0.0,0
+torino,low,snapshot,0:1 1-2:0 3:2,0.0,0
+torino,low,snapshot,0:1 1-2:1 3:0,0.0040962728053576935,62
+torino,low,snapshot,0:1 1-2:1 3:1,0.004095383365866997,62
+torino,low,snapshot,0:1 1-2:1 3:2,0.0025462161707353486,39
+torino,low,snapshot,0:1 1-2:2 3:0,0.0,0
+torino,low,snapshot,0:1 1-2:2 3:1,0.0,0
+torino,low,snapshot,0:1 1-2:2 3:2,0.0,0
+torino,low,snapshot,0:2 1-2:0 3:0,0.0,0
+torino,low,snapshot,0:2 1-2:0 3:1,0.0,0
+torino,low,snapshot,0:2 1-2:0 3:2,0.0,0
+torino,low,snapshot,0:2 1-2:1 3:0,0.0018772250498818015,29
+torino,low,snapshot,0:2 1-2:1 3:1,0.001877687157549365,29
+torino,low,snapshot,0:2 1-2:1 3:2,0.001682629047257991,26
+torino,low,snapshot,0:2 1-2:2 3:0,0.0,0
+torino,low,snapshot,0:2 1-2:2 3:1,0.0,0
+torino,low,snapshot,0:2 1-2:2 3:2,0.0,0
+torino,low,snapshot,0:0 1:0 2-3:0,0.008879584193608169,136
+torino,low,snapshot,0:0 1:0 2-3:1,0.008457156509051038,129
+torino,low,snapshot,0:0 1:0 2-3:2,0.0,0
+torino,low,snapshot,0:0 1:1 2-3:0,0.026375413745967965,398
+torino,low,snapshot,0:0 1:1 2-3:1,0.02567807026054031,388
+torino,low,snapshot,0:0 1:1 2-3:2,0.005481348413391985,83
+torino,low,snapshot,0:0 1:2 2-3:0,0.0,0
+torino,low,snapshot,0:0 1:2 2-3:1,0.0019800343960851793,30
+torino,low,snapshot,0:0 1:2 2-3:2,0.0,0
+torino,low,snapshot,0:1 1:0 2-3:0,2.4397525216073992e-06,0
+torino,low,snapshot,0:1 1:0 2-3:1,0.0,0
+torino,low,snapshot,0:1 1:0 2-3:2,0.001303260985226747,20
+torino,low,snapshot,0:1 1:1 2-3:0,0.004746739080990559,72
+torino,low,snapshot,0:1 1:1 2-3:1,0.0074267304691740905,113
+torino,low,snapshot,0:1 1:1 2-3:2,0.00598357156495505,92
+torino,low,snapshot,0:1 1:2 2-3:0,0.025363654252655035,384
+torino,low,snapshot,0:1 1:2 2-3:1,0.02396095373348902,363
+torino,low,snapshot,0:1 1:2 2-3:2,0.007416427564128318,110
+torino,low,snapshot,0:2 1:0 2-3:0,0.023392807905527474,353
+torino,low,snapshot,0:2 1:0 2-3:1,0.024523488890636807,371
+torino,low,snapshot,0:2 1:0 2-3:2,0.010327865884383468,155
+torino,low,snapshot,0:2 1:1 2-3:0,0.0,0
+torino,low,snapshot,0:2 1:1 2-3:1,0.0015202708848597684,23
+torino,low,snapshot,0:2 1:1 2-3:2,0.0,1
+torino,low,snapshot,0:2 1:2 2-3:0,0.005357379846728692,82
+torino,low,snapshot,0:2 1:2 2-3:1,0.009332061782348734,142
+torino,low,snapshot,0:2 1:2 2-3:2,0.003140507238653336,49
+torino,middle,ideal,0:0 1:0 2:0 3:0,-0.0,1
+torino,middle,ideal,0:0 1:0 2:0 3:1,-0.0,0
+torino,middle,ideal,0:0 1:0 2:0 3:2,-0.0,0
+torino,middle,ideal,0:0 1:0 2:1 3:0,0.0,0
+torino,middle,ideal,0:0 1:0 2:1 3:1,0.0,1
+torino,middle,ideal,0:0 1:0 2:1 3:2,-0.0,0
+torino,middle,ideal,0:0 1:0 2:2 3:0,-0.0,0
+torino,middle,ideal,0:0 1:0 2:2 3:1,-0.0,0
+torino,middle,ideal,0:0 1:0 2:2 3:2,0.0,1
+torino,middle,ideal,0:0 1:1 2:0 3:0,-0.0,0
+torino,middle,ideal,0:0 1:1 2:0 3:1,-0.0,0
+torino,middle,ideal,0:0 1:1 2:0 3:2,0.0,0
+torino,middle,ideal,0:0 1:1 2:1 3:0,0.04,495
+torino,middle,ideal,0:0 1:1 2:1 3:1,-0.0,0
+torino,middle,ideal,0:0 1:1 2:1 3:2,0.0,0
+torino,middle,ideal,0:0 1:1 2:2 3:0,0.0,1
+torino,middle,ideal,0:0 1:1 2:2 3:1,0.04,495
+torino,middle,ideal,0:0 1:1 2:2 3:2,-0.0,0
+torino,middle,ideal,0:0 1:2 2:0 3:0,-0.0,0
+torino,middle,ideal,0:0 1:2 2:0 3:1,-0.0,1
+torino,middle,ideal,0:0 1:2 2:0 3:2,0.04,495
+torino,middle,ideal,0:0 1:2 2:1 3:0,0.0,0
+torino,middle,ideal,0:0 1:2 2:1 3:1,0.0,0
+torino,middle,ideal,0:0 1:2 2:1 3:2,-0.0,1
+torino,middle,ideal,0:0 1:2 2:2 3:0,0.0,0
+torino,middle,ideal,0:0 1:2 2:2 3:1,0.0,0
+torino,middle,ideal,0:0 1:2 2:2 3:2,0.0,0
+torino,middle,ideal,0:1 1:0 2:0 3:0,-0.0,0
+torino,middle,ideal,0:1 1:0 2:0 3:1,-0.0,1
+torino,middle,ideal,0:1 1:0 2:0 3:2,0.04,495
+torino,middle,ideal,0:1 1:0 2:1 3:0,-0.0,0
+torino,middle,ideal,0:1 1:0 2:1 3:1,0.0,1
+torino,middle,ideal,0:1 1:0 2:1 3:2,0.0,0
+torino,middle,ideal,0:1 1:0 2:2 3:0,0.0,0
+torino,middle,ideal,0:1 1:0 2:2 3:1,-0.0,0
+torino,middle,ideal,0:1 1:0 2:2 3:2,-0.0,0
+torino,middle,ideal,0:1 1:1 2:0 3:0,-0.0,1
+torino,middle,ideal,0:1 1:1 2:0 3:1,0.0,0
+torino,middle,ideal,0:1 1:1 2:0 3:2,0.0,0
+torino,middle,ideal,0:1 1:1 2:1 3:0,-0.0,1
+torino,middle,ideal,0:1 1:1 2:1 3:1,-0.0,0
+torino,middle,ideal,0:1 1:1 2:1 3:2,0.0,1
+torino,middle,ideal,0:1 1:1 2:2 3:0,-0.0,0
+torino,middle,ideal,0:1 1:1 2:2 3:1,-0.0,0
+torino,middle,ideal,0:1 1:1 2:2 3:2,-0.0,0
+torino,middle,ideal,0:1 1:2 2:0 3:0,0.0,0
+torino,middle,ideal,0:1 1:2 2:0 3:1,-0.0,0
+torino,middle,ideal,0:1 1:2 2:0 3:2,0.0,0
+torino,middle,ideal,0:1 1:2 2:1 3:0,0.04,495
+torino,middle,ideal,0:1 1:2 2:1 3:1,-0.0,0
+torino,middle,ideal,0:1 1:2 2:1 3:2,-0.0,0
+torino,middle,ideal,0:1 1:2 2:2 3:0,-0.0,0
+torino,middle,ideal,0:1 1:2 2:2 3:1,0.04,495
+torino,middle,ideal,0:1 1:2 2:2 3:2,0.0,0
+torino,middle,ideal,0:2 1:0 2:0 3:0,-0.0,0
+torino,middle,ideal,0:2 1:0 2:0 3:1,0.0,0
+torino,middle,ideal,0:2 1:0 2:0 3:2,-0.0,0
+torino,middle,ideal,0:2 1:0 2:1 3:0,0.04,495
+torino,middle,ideal,0:2 1:0 2:1 3:1,-0.0,0
+torino,middle,ideal,0:2 1:0 2:1 3:2,-0.0,0
+torino,middle,ideal,0:2 1:0 2:2 3:0,-0.0,0
+torino,middle,ideal,0:2 1:0 2:2 3:1,0.04,495
+torino,middle,ideal,0:2 1:0 2:2 3:2,-0.0,0
+torino,middle,ideal,0:2 1:1 2:0 3:0,0.0,0
+torino,middle,ideal,0:2 1:1 2:0 3:1,0.0,0
+torino,middle,ideal,0:2 1:1 2:0 3:2,0.04,495
+torino,middle,ideal,0:2 1:1 2:1 3:0,0.0,0
+torino,middle,ideal,0:2 1:1 2:1 3:1,-0.0,0
+torino,middle,ideal,0:2 1:1 2:1 3:2,-0.0,1
+torino,middle,ideal,0:2 1:1 2:2 3:0,-0.0,0
+torino,middle,ideal,0:2 1:1 2:2 3:1,-0.0,1
+torino,middle,ideal,0:2 1:1 2:2 3:2,0.0,0
+torino,middle,ideal,0:2 1:2 2:0 3:0,0.0,0
+torino,middle,ideal,0:2 1:2 2:0 3:1,-0.0,1
+torino,middle,ideal,0:2 1:2 2:0 3:2,0.0,1
+torino,middle,ideal,0:2 1:2 2:1 3:0,-0.0,1
+torino,middle,ideal,0:2 1:2 2:1 3:1,0.0,0
+torino,middle,ideal,0:2 1:2 2:1 3:2,-0.0,0
+torino,middle,ideal,0:2 1:2 2:2 3:0,0.0,0
+torino,middle,ideal,0:2 1:2 2:2 3:1,0.0,0
+torino,middle,ideal,0:2 1:2 2:2 3:2,-0.0,0
+torino,middle,ideal,0-1:0 2:0 3:0,0.04,495
+torino,middle,ideal,0-1:0 2:0 3:1,-0.0,0
+torino,middle,ideal,0-1:0 2:0 3:2,-0.0,0
+torino,middle,ideal,0-1:0 2:1 3:0,0.0,0
+torino,middle,ideal,0-1:0 2:1 3:1,0.04,495
+torino,middle,ideal,0-1:0 2:1 3:2,0.0,0
+torino,middle,ideal,0-1:0 2:2 3:0,0.0,0
+torino,middle,ideal,0-1:0 2:2 3:1,-0.0,0
+torino,middle,ideal,0-1:0 2:2 3:2,0.04,495
+torino,middle,ideal,0-1:1 2:0 3:0,-0.0,0
+torino,middle,ideal,0-1:1 2:0 3:1,-0.0,0
+torino,middle,ideal,0-1:1 2:0 3:2,0.0,1
+torino,middle,ideal,0-1:1 2:1 3:0,0.04,495
+torino,middle,ideal,0-1:1 2:1 3:1,0.0,0
+torino,middle,ideal,0-1:1 2:1 3:2,-0.0,0
+torino,middle,ideal,0-1:1 2:2 3:0,-0.0,0
+torino,middle,ideal,0-1:1 2:2 3:1,0.04,495
+torino,middle,ideal,0-1:1 2:2 3:2,0.0,0
+torino,middle,ideal,0-1:2 2:0 3:0,-0.0,1
+torino,middle,ideal,0-1:2 2:0 3:1,-0.0,1
+torino,middle,ideal,0-1:2 2:0 3:2,0.04,495
+torino,middle,ideal,0-1:2 2:1 3:0,0.0,0
+torino,middle,ideal,0-1:2 2:1 3:1,-0.0,1
+torino,middle,ideal,0-1:2 2:1 3:2,-0.0,0
+torino,middle,ideal,0-1:2 2:2 3:0,0.0,0
+torino,middle,ideal,0-1:2 2:2 3:1,-0.0,0
+torino,middle,ideal,0-1:2 2:2 3:2,-0.0,1
+torino,middle,ideal,0-1:0 2-3:0,-0.0,0
+torino,middle,ideal,0-1:0 2-3:1,0.04,495
+torino,middle,ideal,0-1:0 2-3:2,0.04,495
+torino,middle,ideal,0-1:1 2-3:0,-0.0,0
+torino,middle,ideal,0-1:1 2-3:1,-0.0,0
+torino,middle,ideal,0-1:1 2-3:2,-0.0,0
+torino,middle,ideal,0-1:2 2-3:0,0.04,495
+torino,middle,ideal,0-1:2 2-3:1,-0.0,1
+torino,middle,ideal,0-1:2 2-3:2,0.04,495
+torino,middle,ideal,0:0 1-2:0 3:0,-0.0,0
+torino,middle,ideal,0:0 1-2:0 3:1,-0.0,0
+torino,middle,ideal,0:0 1-2:0 3:2,-0.0,0
+torino,middle,ideal,0:0 1-2:1 3:0,0.0,0
+torino,middle,ideal,0:0 1-2:1 3:1,0.0,0
+torino,middle,ideal,0:0 1-2:1 3:2,0.0,0
+torino,middle,ideal,0:0 1-2:2 3:0,0.0,0
+torino,middle,ideal,0:0 1-2:2 3:1,0.0,0
+torino,middle,ideal,0:0 1-2:2 3:2,-0.0,1
+torino,middle,ideal,0:1 1-2:0 3:0,-0.0,0
+torino,middle,ideal,0:1 1-2:0 3:1,-0.0,0
+torino,middle,ideal,0:1 1-2:0 3:2,-0.0,0
+torino,middle,ideal,0:1 1-2:1 3:0,0.0,0
+torino,middle,ideal,0:1 1-2:1 3:1,0.0,0
+torino,middle,ideal,0:1 1-2:1 3:2,0.0,0
+torino,middle,ideal,0:1 1-2:2 3:0,0.0,0
+torino,middle,ideal,0:1 1-2:2 3:1,0.0,0
+torino,middle,ideal,0:1 1-2:2 3:2,-0.0,1
+torino,middle,ideal,0:2 1-2:0 3:0,0.0,0
+torino,middle,ideal,0:2 1-2:0 3:1,0.0,0
+torino,middle,ideal,0:2 1-2:0 3:2,-0.0,0
+torino,middle,ideal,0:2 1-2:1 3:0,0.0,1
+torino,middle,ideal,0:2 1-2:1 3:1,0.0,1
+torino,middle,ideal,0:2 1-2:1 3:2,0.0,0
+torino,middle,ideal,0:2 1-2:2 3:0,-0.0,0
+torino,middle,ideal,0:2 1-2:2 3:1,-0.0,0
+torino,middle,ideal,0:2 1-2:2 3:2,-0.0,0
+torino,middle,ideal,0:0 1:0 2-3:0,0.0,0
+torino,middle,ideal,0:0 1:0 2-3:1,0.0,1
+torino,middle,ideal,0:0 1:0 2-3:2,-0.0,0
+torino,middle,ideal,0:0 1:1 2-3:0,0.0,0
+torino,middle,ideal,0:0 1:1 2-3:1,0.0,1
+torino,middle,ideal,0:0 1:1 2-3:2,-0.0,0
+torino,middle,ideal,0:0 1:2 2-3:0,0.04,495
+torino,middle,ideal,0:0 1:2 2-3:1,-0.0,0
+torino,middle,ideal,0:0 1:2 2-3:2,0.04,495
+torino,middle,ideal,0:1 1:0 2-3:0,0.04,495
+torino,middle,ideal,0:1 1:0 2-3:1,-0.0,0
+torino,middle,ideal,0:1 1:0 2-3:2,0.04,495
+torino,middle,ideal,0:1 1:1 2-3:0,-0.0,0
+torino,middle,ideal,0:1 1:1 2-3:1,0.0,1
+torino,middle,ideal,0:1 1:1 2-3:2,0.0,0
+torino,middle,ideal,0:1 1:2 2-3:0,-0.0,0
+torino,middle,ideal,0:1 1:2 2-3:1,-0.0,0
+torino,middle,ideal,0:1 1:2 2-3:2,0.0,0
+torino,middle,ideal,0:2 1:0 2-3:0,-0.0,0
+torino,middle,ideal,0:2 1:0 2-3:1,0.0,0
+torino,middle,ideal,0:2 1:0 2-3:2,0.0,0
+torino,middle,ideal,0:2 1:1 2-3:0,0.04,495
+torino,middle,ideal,0:2 1:1 2-3:1,-0.0,0
+torino,middle,ideal,0:2 1:1 2-3:2,0.04,495
+torino,middle,ideal,0:2 1:2 2-3:0,-0.0,0
+torino,middle,ideal,0:2 1:2 2-3:1,-0.0,0
+torino,middle,ideal,0:2 1:2 2-3:2,-0.0,0
+torino,middle,snapshot,0:0 1:0 2:0 3:0,0.0016921064769360235,43
+torino,middle,snapshot,0:0 1:0 2:0 3:1,0.008134900439319947,206
+torino,middle,snapshot,0:0 1:0 2:0 3:2,0.0,0
+torino,middle,snapshot,0:0 1:0 2:1 3:0,0.0,0
+torino,middle,snapshot,0:0 1:0 2:1 3:1,0.0,0
+torino,middle,snapshot,0:0 1:0 2:1 3:2,0.0,0
+torino,middle,snapshot,0:0 1:0 2:2 3:0,0.0032548656077396065,62
+torino,middle,snapshot,0:0 1:0 2:2 3:1,0.0,0
+torino,middle,snapshot,0:0 1:0 2:2 3:2,0.00060227807454261,36
+torino,middle,snapshot,0:0 1:1 2:0 3:0,0.0,0
+torino,middle,snapshot,0:0 1:1 2:0 3:1,0.027664174134683434,705
+torino,middle,snapshot,0:0 1:1 2:0 3:2,0.0,0
+torino,middle,snapshot,0:0 1:1 2:1 3:0,0.0,0
+torino,middle,snapshot,0:0 1:1 2:1 3:1,0.0,0
+torino,middle,snapshot,0:0 1:1 2:1 3:2,0.031904471739713974,813
+torino,middle,snapshot,0:0 1:1 2:2 3:0,0.032029271404326876,836
+torino,middle,snapshot,0:0 1:1 2:2 3:1,0.0,0
+torino,middle,snapshot,0:0 1:1 2:2 3:2,0.0015675532829615003,20
+torino,middle,snapshot,0:0 1:2 2:0 3:0,0.0,0
+torino,middle,snapshot,0:0 1:2 2:0 3:1,0.0,0
+torino,middle,snapshot,0:0 1:2 2:0 3:2,0.0,0
+torino,middle,snapshot,0:0 1:2 2:1 3:0,0.002264806938461014,58
+torino,middle,snapshot,0:0 1:2 2:1 3:1,0.0038829677998973764,99
+torino,middle,snapshot,0:0 1:2 2:1 3:2,0.004082258379901282,104
+torino,middle,snapshot,0:0 1:2 2:2 3:0,0.0,0
+torino,middle,snapshot,0:0 1:2 2:2 3:1,0.0,0
+torino,middle,snapshot,0:0 1:2 2:2 3:2,0.0,0
+torino,middle,snapshot,0:1 1:0 2:0 3:0,0.003031931757022781,77
+torino,middle,snapshot,0:1 1:0 2:0 3:1,0.0028272388260824877,72
+torino,middle,snapshot,0:1 1:0 2:0 3:2,0.004622428389075329,117
+torino,middle,snapshot,0:1 1:0 2:1 3:0,0.0,0
+torino,middle,snapshot,0:1 1:0 2:1 3:1,0.0,0
+torino,middle,snapshot,0:1 1:0 2:1 3:2,0.0,0
+torino,middle,snapshot,0:1 1:0 2:2 3:0,0.0,0
+torino,middle,snapshot,0:1 1:0 2:2 3:1,0.0012305030953579446,32
+torino,middle,snapshot,0:1 1:0 2:2 3:2,0.0020737417855220632,53
+torino,middle,snapshot,0:1 1:1 2:0 3:0,0.001613934840241309,41
+torino,middle,snapshot,0:1 1:1 2:0 3:1,0.007261464623271711,184
+torino,middle,snapshot,0:1 1:1 2:0 3:2,0.003501962729466833,89
+torino,middle,snapshot,0:1 1:1 2:1 3:0,0.003501483463587725,89
+torino,middle,snapshot,0:1 1:1 2:1 3:1,0.0002539707838548054,7
+torino,middle,snapshot,0:1 1:1 2:1 3:2,0.0,0
+torino,middle,snapshot,0:1 1:1 2:2 3:0,0.0,0
+torino,middle,snapshot,0:1 1:1 2:2 3:1,0.0,0
+torino,middle,snapshot,0:1 1:1 2:2 3:2,0.0,0
+torino,middle,snapshot,0:1 1:2 2:0 3:0,0.0,0
+torino,middle,snapshot,0:1 1:2 2:0 3:1,0.014632221096609362,376
+torino,middle,snapshot,0:1 1:2 2:0 3:2,0.0,0
+torino,middle,snapshot,0:1 1:2 2:1 3:0,0.006431716926862172,163
+torino,middle,snapshot,0:1 1:2 2:1 3:1,0.006412409865774794,163
+torino,middle,snapshot,0:1 1:2 2:1 3:2,0.02555796631927697,652
+torino,middle,snapshot,0:1 1:2 2:2 3:0,0.022848633484444145,608
+torino,middle,snapshot,0:1 1:2 2:2 3:1,0.003932930215872045,76
+torino,middle,snapshot,0:1 1:2 2:2 3:2,0.007368161092622283,187
+torino,middle,snapshot,0:2 1:0 2:0 3:0,0.0,0
+torino,middle,snapshot,0:2 1:0 2:0 3:1,0.03744512038797156,953
+torino,middle,snapshot,0:2 1:0 2:0 3:2,0.0,0
+torino,middle,snapshot,0:2 1:0 2:1 3:0,0.0,0
+torino,middle,snapshot,0:2 1:0 2:1 3:1,0.0,0
+torino,middle,snapshot,0:2 1:0 2:1 3:2,0.030915754265200896,788
+torino,middle,snapshot,0:2 1:0 2:2 3:0,0.03009299763472345,768
+torino,middle,snapshot,0:2 1:0 2:2 3:1,0.0,0
+torino,middle,snapshot,0:2 1:0 2:2 3:2,0.0,0
+torino,middle,snapshot,0:2 1:1 2:0 3:0,0.0,0
+torino,middle,snapshot,0:2 1:1 2:0 3:1,0.0,0
+torino,middle,snapshot,0:2 1:1 2:0 3:2,0.0,0
+torino,middle,snapshot,0:2 1:1 2:1 3:0,0.0022620922963831184,58
+torino,middle,snapshot,0:2 1:1 2:1 3:1,0.002285704711881583,58
+torino,middle,snapshot,0:2 1:1 2:1 3:2,0.003931744673813007,99
+torino,middle,snapshot,0:2 1:1 2:2 3:0,0.002127042980286932,0
+torino,middle,snapshot,0:2 1:1 2:2 3:1,0.0,0
+torino,middle,snapshot,0:2 1:1 2:2 3:2,0.0,7
+torino,middle,snapshot,0:2 1:2 2:0 3:0,0.0,0
+torino,middle,snapshot,0:2 1:2 2:0 3:1,0.0,0
+torino,middle,snapshot,0:2 1:2 2:0 3:2,0.0,0
+torino,middle,snapshot,0:2 1:2 2:1 3:0,0.0,0
+torino,middle,snapshot,0:2 1:2 2:1 3:1,0.0,0
+torino,middle,snapshot,0:2 1:2 2:1 3:2,0.002685986081192188,68
+torino,middle,snapshot,0:2 1:2 2:2 3:0,0.004917827798420652,178
+torino,middle,snapshot,0:2 1:2 2:2 3:1,0.00027008415767242104,0
+torino,middle,snapshot,0:2 1:2 2:2 3:2,0.0,0
+torino,middle,snapshot,0-1:0 2:0 3:0,0.003855087287706646,98
+torino,middle,snapshot,0-1:0 2:0 3:1,0.02155628337154406,551
+torino,middle,snapshot,0-1:0 2:0 3:2,0.0032881138208103325,84
+torino,middle,snapshot,0-1:0 2:1 3:0,0.005387766903900886,137
+torino,middle,snapshot,0-1:0 2:1 3:1,0.0074206782278720485,188
+torino,middle,snapshot,0-1:0 2:1 3:2,0.029706594126567943,757
+torino,middle,snapshot,0-1:0 2:2 3:0,0.02215870350970957,566
+torino,middle,snapshot,0-1:0 2:2 3:1,0.0,0
+torino,middle,snapshot,0-1:0 2:2 3:2,0.0,0
+torino,middle,snapshot,0-1:1 2:0 3:0,0.007521584388994056,191
+torino,middle,snapshot,0-1:1 2:0 3:1,0.025052968364897114,639
+torino,middle,snapshot,0-1:1 2:0 3:2,0.005216756358385781,133
+torino,middle,snapshot,0-1:1 2:1 3:0,0.0,0
+torino,middle,snapshot,0-1:1 2:1 3:1,0.0,0
+torino,middle,snapshot,0-1:1 2:1 3:2,0.020111574774237407,515
+torino,middle,snapshot,0-1:1 2:2 3:0,0.02595416045946905,662
+torino,middle,snapshot,0-1:1 2:2 3:1,0.0073874083591127385,187
+torino,middle,snapshot,0-1:1 2:2 3:2,0.004412237083469045,112
+torino,middle,snapshot,0-1:2 2:0 3:0,0.0,0
+torino,middle,snapshot,0-1:2 2:0 3:1,0.0020340369881259143,52
+torino,middle,snapshot,0-1:2 2:0 3:2,0.0,0
+torino,middle,snapshot,0-1:2 2:1 3:0,0.003454108691957492,88
+torino,middle,snapshot,0-1:2 2:1 3:1,0.006193918758151152,157
+torino,middle,snapshot,0-1:2 2:1 3:2,0.0032442460011572246,82
+torino,middle,snapshot,0-1:2 2:2 3:0,0.0035128514412082834,65
+torino,middle,snapshot,0-1:2 2:2 3:1,0.003089119820646568,103
+torino,middle,snapshot,0-1:2 2:2 3:2,0.0,0
+torino,middle,snapshot,0-1:0 2-3:0,0.0318753152137205,811
+torino,middle,snapshot,0-1:0 2-3:1,0.03513463841057093,894
+torino,middle,snapshot,0-1:0 2-3:2,0.010455464729762458,265
+torino,middle,snapshot,0-1:1 2-3:0,0.03154249629400487,804
+torino,middle,snapshot,0-1:1 2-3:1,0.0321704610233962,819
+torino,middle,snapshot,0-1:1 2-3:2,0.01495508510406062,379
+torino,middle,snapshot,0-1:2 2-3:0,0.002060720189248434,53
+torino,middle,snapshot,0-1:2 2-3:1,0.0035859242393188424,91
+torino,middle,snapshot,0-1:2 2-3:2,0.0038027793002416723,97
+torino,middle,snapshot,0:0 1-2:0 3:0,0.0,0
+torino,middle,snapshot,0:0 1-2:0 3:1,0.0,0
+torino,middle,snapshot,0:0 1-2:0 3:2,0.0,0
+torino,middle,snapshot,0:0 1-2:1 3:0,0.004495524359526145,115
+torino,middle,snapshot,0:0 1-2:1 3:1,0.005165904981327247,131
+torino,middle,snapshot,0:0 1-2:1 3:2,0.0013539216997891018,35
+torino,middle,snapshot,0:0 1-2:2 3:0,0.0,0
+torino,middle,snapshot,0:0 1-2:2 3:1,0.0,0
+torino,middle,snapshot,0:0 1-2:2 3:2,0.0,0
+torino,middle,snapshot,0:1 1-2:0 3:0,0.0,0
+torino,middle,snapshot,0:1 1-2:0 3:1,0.0,0
+torino,middle,snapshot,0:1 1-2:0 3:2,0.0,0
+torino,middle,snapshot,0:1 1-2:1 3:0,0.0,0
+torino,middle,snapshot,0:1 1-2:1 3:1,0.0,0
+torino,middle,snapshot,0:1 1-2:1 3:2,0.0,0
+torino,middle,snapshot,0:1 1-2:2 3:0,0.009932869085989787,252
+torino,middle,snapshot,0:1 1-2:2 3:1,0.01049644710220999,266
+torino,middle,snapshot,0:1 1-2:2 3:2,0.007289042912460145,185
+torino,middle,snapshot,0:2 1-2:0 3:0,0.0,0
+torino,middle,snapshot,0:2 1-2:0 3:1,0.0,0
+torino,middle,snapshot,0:2 1-2:0 3:2,0.0,0
+torino,middle,snapshot,0:2 1-2:1 3:0,0.0,0
+torino,middle,snapshot,0:2 1-2:1 3:1,0.0,0
+torino,middle,snapshot,0:2 1-2:1 3:2,0.0,0
+torino,middle,snapshot,0:2 1-2:2 3:0,0.0,0
+torino,middle,snapshot,0:2 1-2:2 3:1,0.0,0
+torino,middle,snapshot,0:2 1-2:2 3:2,0.0,0
+torino,middle,snapshot,0:0 1:0 2-3:0,0.0013484649582908971,35
+torino,middle,snapshot,0:0 1:0 2-3:1,0.0,0
+torino,middle,snapshot,0:0 1:0 2-3:2,0.0,0
+torino,middle,snapshot,0:0 1:1 2-3:0,0.0348126831767212,886
+torino,middle,snapshot,0:0 1:1 2-3:1,0.03610287754763328,919
+torino,middle,snapshot,0:0 1:1 2-3:2,0.003716128851932504,95
+torino,middle,snapshot,0:0 1:2 2-3:0,0.00020730680175372662,5
+torino,middle,snapshot,0:0 1:2 2-3:1,0.0018472941202841387,47
+torino,middle,snapshot,0:0 1:2 2-3:2,0.0,0
+torino,middle,snapshot,0:1 1:0 2-3:0,0.0,0
+torino,middle,snapshot,0:1 1:0 2-3:1,0.0,0
+torino,middle,snapshot,0:1 1:0 2-3:2,0.0,0
+torino,middle,snapshot,0:1 1:1 2-3:0,0.00453813099211249,116
+torino,middle,snapshot,0:1 1:1 2-3:1,0.0,0
+torino,middle,snapshot,0:1 1:1 2-3:2,0.0035578659433715227,90
+torino,middle,snapshot,0:1 1:2 2-3:0,0.029002541650115087,739
+torino,middle,snapshot,0:1 1:2 2-3:1,0.030172291201669886,769
+torino,middle,snapshot,0:1 1:2 2-3:2,0.01076393807517658,273
+torino,middle,snapshot,0:2 1:0 2-3:0,0.037941737833929665,965
+torino,middle,snapshot,0:2 1:0 2-3:1,0.035459365860547466,903
+torino,middle,snapshot,0:2 1:0 2-3:2,0.0020936754753742666,37
+torino,middle,snapshot,0:2 1:1 2-3:0,0.0,0
+torino,middle,snapshot,0:2 1:1 2-3:1,0.0,62
+torino,middle,snapshot,0:2 1:1 2-3:2,0.0,16
+torino,middle,snapshot,0:2 1:2 2-3:0,0.0,0
+torino,middle,snapshot,0:2 1:2 2-3:1,0.00244419556656291,0
+torino,middle,snapshot,0:2 1:2 2-3:2,0.0,0
+torino,high,ideal,0:0 1:0 2:0 3:0,-0.0,1
+torino,high,ideal,0:0 1:0 2:0 3:1,-0.0,0
+torino,high,ideal,0:0 1:0 2:0 3:2,-0.0,0
+torino,high,ideal,0:0 1:0 2:1 3:0,0.0,0
+torino,high,ideal,0:0 1:0 2:1 3:1,0.0,1
+torino,high,ideal,0:0 1:0 2:1 3:2,-0.0,0
+torino,high,ideal,0:0 1:0 2:2 3:0,-0.0,0
+torino,high,ideal,0:0 1:0 2:2 3:1,-0.0,0
+torino,high,ideal,0:0 1:0 2:2 3:2,0.0,1
+torino,high,ideal,0:0 1:1 2:0 3:0,-0.0,0
+torino,high,ideal,0:0 1:1 2:0 3:1,-0.0,0
+torino,high,ideal,0:0 1:1 2:0 3:2,0.0,0
+torino,high,ideal,0:0 1:1 2:1 3:0,0.04,495
+torino,high,ideal,0:0 1:1 2:1 3:1,-0.0,0
+torino,high,ideal,0:0 1:1 2:1 3:2,0.0,0
+torino,high,ideal,0:0 1:1 2:2 3:0,0.0,1
+torino,high,ideal,0:0 1:1 2:2 3:1,0.04,495
+torino,high,ideal,0:0 1:1 2:2 3:2,-0.0,0
+torino,high,ideal,0:0 1:2 2:0 3:0,-0.0,0
+torino,high,ideal,0:0 1:2 2:0 3:1,-0.0,1
+torino,high,ideal,0:0 1:2 2:0 3:2,0.04,495
+torino,high,ideal,0:0 1:2 2:1 3:0,0.0,0
+torino,high,ideal,0:0 1:2 2:1 3:1,0.0,0
+torino,high,ideal,0:0 1:2 2:1 3:2,-0.0,1
+torino,high,ideal,0:0 1:2 2:2 3:0,0.0,0
+torino,high,ideal,0:0 1:2 2:2 3:1,0.0,0
+torino,high,ideal,0:0 1:2 2:2 3:2,0.0,0
+torino,high,ideal,0:1 1:0 2:0 3:0,-0.0,0
+torino,high,ideal,0:1 1:0 2:0 3:1,-0.0,1
+torino,high,ideal,0:1 1:0 2:0 3:2,0.04,495
+torino,high,ideal,0:1 1:0 2:1 3:0,-0.0,0
+torino,high,ideal,0:1 1:0 2:1 3:1,0.0,1
+torino,high,ideal,0:1 1:0 2:1 3:2,0.0,0
+torino,high,ideal,0:1 1:0 2:2 3:0,0.0,0
+torino,high,ideal,0:1 1:0 2:2 3:1,-0.0,0
+torino,high,ideal,0:1 1:0 2:2 3:2,-0.0,0
+torino,high,ideal,0:1 1:1 2:0 3:0,-0.0,1
+torino,high,ideal,0:1 1:1 2:0 3:1,0.0,0
+torino,high,ideal,0:1 1:1 2:0 3:2,0.0,0
+torino,high,ideal,0:1 1:1 2:1 3:0,-0.0,1
+torino,high,ideal,0:1 1:1 2:1 3:1,-0.0,0
+torino,high,ideal,0:1 1:1 2:1 3:2,0.0,1
+torino,high,ideal,0:1 1:1 2:2 3:0,-0.0,0
+torino,high,ideal,0:1 1:1 2:2 3:1,-0.0,0
+torino,high,ideal,0:1 1:1 2:2 3:2,-0.0,0
+torino,high,ideal,0:1 1:2 2:0 3:0,0.0,0
+torino,high,ideal,0:1 1:2 2:0 3:1,-0.0,0
+torino,high,ideal,0:1 1:2 2:0 3:2,0.0,0
+torino,high,ideal,0:1 1:2 2:1 3:0,0.04,495
+torino,high,ideal,0:1 1:2 2:1 3:1,-0.0,0
+torino,high,ideal,0:1 1:2 2:1 3:2,-0.0,0
+torino,high,ideal,0:1 1:2 2:2 3:0,-0.0,0
+torino,high,ideal,0:1 1:2 2:2 3:1,0.04,495
+torino,high,ideal,0:1 1:2 2:2 3:2,0.0,0
+torino,high,ideal,0:2 1:0 2:0 3:0,-0.0,0
+torino,high,ideal,0:2 1:0 2:0 3:1,0.0,0
+torino,high,ideal,0:2 1:0 2:0 3:2,-0.0,0
+torino,high,ideal,0:2 1:0 2:1 3:0,0.04,495
+torino,high,ideal,0:2 1:0 2:1 3:1,-0.0,0
+torino,high,ideal,0:2 1:0 2:1 3:2,-0.0,0
+torino,high,ideal,0:2 1:0 2:2 3:0,-0.0,0
+torino,high,ideal,0:2 1:0 2:2 3:1,0.04,495
+torino,high,ideal,0:2 1:0 2:2 3:2,-0.0,0
+torino,high,ideal,0:2 1:1 2:0 3:0,0.0,0
+torino,high,ideal,0:2 1:1 2:0 3:1,0.0,0
+torino,high,ideal,0:2 1:1 2:0 3:2,0.04,495
+torino,high,ideal,0:2 1:1 2:1 3:0,0.0,0
+torino,high,ideal,0:2 1:1 2:1 3:1,-0.0,0
+torino,high,ideal,0:2 1:1 2:1 3:2,-0.0,1
+torino,high,ideal,0:2 1:1 2:2 3:0,-0.0,0
+torino,high,ideal,0:2 1:1 2:2 3:1,-0.0,1
+torino,high,ideal,0:2 1:1 2:2 3:2,0.0,0
+torino,high,ideal,0:2 1:2 2:0 3:0,0.0,0
+torino,high,ideal,0:2 1:2 2:0 3:1,-0.0,1
+torino,high,ideal,0:2 1:2 2:0 3:2,0.0,1
+torino,high,ideal,0:2 1:2 2:1 3:0,-0.0,1
+torino,high,ideal,0:2 1:2 2:1 3:1,0.0,0
+torino,high,ideal,0:2 1:2 2:1 3:2,-0.0,0
+torino,high,ideal,0:2 1:2 2:2 3:0,0.0,0
+torino,high,ideal,0:2 1:2 2:2 3:1,0.0,0
+torino,high,ideal,0:2 1:2 2:2 3:2,-0.0,0
+torino,high,ideal,0-1:0 2:0 3:0,0.04,495
+torino,high,ideal,0-1:0 2:0 3:1,-0.0,0
+torino,high,ideal,0-1:0 2:0 3:2,-0.0,0
+torino,high,ideal,0-1:0 2:1 3:0,0.0,0
+torino,high,ideal,0-1:0 2:1 3:1,0.04,495
+torino,high,ideal,0-1:0 2:1 3:2,0.0,0
+torino,high,ideal,0-1:0 2:2 3:0,0.0,0
+torino,high,ideal,0-1:0 2:2 3:1,-0.0,0
+torino,high,ideal,0-1:0 2:2 3:2,0.04,495
+torino,high,ideal,0-1:1 2:0 3:0,-0.0,0
+torino,high,ideal,0-1:1 2:0 3:1,-0.0,0
+torino,high,ideal,0-1:1 2:0 3:2,0.0,1
+torino,high,ideal,0-1:1 2:1 3:0,0.04,495
+torino,high,ideal,0-1:1 2:1 3:1,0.0,0
+torino,high,ideal,0-1:1 2:1 3:2,-0.0,0
+torino,high,ideal,0-1:1 2:2 3:0,-0.0,0
+torino,high,ideal,0-1:1 2:2 3:1,0.04,495
+torino,high,ideal,0-1:1 2:2 3:2,0.0,0
+torino,high,ideal,0-1:2 2:0 3:0,-0.0,1
+torino,high,ideal,0-1:2 2:0 3:1,-0.0,1
+torino,high,ideal,0-1:2 2:0 3:2,0.04,495
+torino,high,ideal,0-1:2 2:1 3:0,0.0,0
+torino,high,ideal,0-1:2 2:1 3:1,-0.0,1
+torino,high,ideal,0-1:2 2:1 3:2,-0.0,0
+torino,high,ideal,0-1:2 2:2 3:0,0.0,0
+torino,high,ideal,0-1:2 2:2 3:1,-0.0,0
+torino,high,ideal,0-1:2 2:2 3:2,-0.0,1
+torino,high,ideal,0-1:0 2-3:0,-0.0,0
+torino,high,ideal,0-1:0 2-3:1,0.04,495
+torino,high,ideal,0-1:0 2-3:2,0.04,495
+torino,high,ideal,0-1:1 2-3:0,-0.0,0
+torino,high,ideal,0-1:1 2-3:1,-0.0,0
+torino,high,ideal,0-1:1 2-3:2,-0.0,0
+torino,high,ideal,0-1:2 2-3:0,0.04,495
+torino,high,ideal,0-1:2 2-3:1,-0.0,1
+torino,high,ideal,0-1:2 2-3:2,0.04,495
+torino,high,ideal,0:0 1-2:0 3:0,-0.0,0
+torino,high,ideal,0:0 1-2:0 3:1,-0.0,0
+torino,high,ideal,0:0 1-2:0 3:2,-0.0,0
+torino,high,ideal,0:0 1-2:1 3:0,0.0,0
+torino,high,ideal,0:0 1-2:1 3:1,0.0,0
+torino,high,ideal,0:0 1-2:1 3:2,0.0,0
+torino,high,ideal,0:0 1-2:2 3:0,0.0,0
+torino,high,ideal,0:0 1-2:2 3:1,0.0,0
+torino,high,ideal,0:0 1-2:2 3:2,-0.0,1
+torino,high,ideal,0:1 1-2:0 3:0,-0.0,0
+torino,high,ideal,0:1 1-2:0 3:1,-0.0,0
+torino,high,ideal,0:1 1-2:0 3:2,-0.0,0
+torino,high,ideal,0:1 1-2:1 3:0,0.0,0
+torino,high,ideal,0:1 1-2:1 3:1,0.0,0
+torino,high,ideal,0:1 1-2:1 3:2,0.0,0
+torino,high,ideal,0:1 1-2:2 3:0,0.0,0
+torino,high,ideal,0:1 1-2:2 3:1,0.0,0
+torino,high,ideal,0:1 1-2:2 3:2,-0.0,1
+torino,high,ideal,0:2 1-2:0 3:0,0.0,0
+torino,high,ideal,0:2 1-2:0 3:1,0.0,0
+torino,high,ideal,0:2 1-2:0 3:2,-0.0,0
+torino,high,ideal,0:2 1-2:1 3:0,0.0,1
+torino,high,ideal,0:2 1-2:1 3:1,0.0,1
+torino,high,ideal,0:2 1-2:1 3:2,0.0,0
+torino,high,ideal,0:2 1-2:2 3:0,-0.0,0
+torino,high,ideal,0:2 1-2:2 3:1,-0.0,0
+torino,high,ideal,0:2 1-2:2 3:2,-0.0,0
+torino,high,ideal,0:0 1:0 2-3:0,0.0,0
+torino,high,ideal,0:0 1:0 2-3:1,0.0,1
+torino,high,ideal,0:0 1:0 2-3:2,-0.0,0
+torino,high,ideal,0:0 1:1 2-3:0,0.0,0
+torino,high,ideal,0:0 1:1 2-3:1,0.0,1
+torino,high,ideal,0:0 1:1 2-3:2,-0.0,0
+torino,high,ideal,0:0 1:2 2-3:0,0.04,495
+torino,high,ideal,0:0 1:2 2-3:1,-0.0,0
+torino,high,ideal,0:0 1:2 2-3:2,0.04,495
+torino,high,ideal,0:1 1:0 2-3:0,0.04,495
+torino,high,ideal,0:1 1:0 2-3:1,-0.0,0
+torino,high,ideal,0:1 1:0 2-3:2,0.04,495
+torino,high,ideal,0:1 1:1 2-3:0,-0.0,0
+torino,high,ideal,0:1 1:1 2-3:1,0.0,1
+torino,high,ideal,0:1 1:1 2-3:2,0.0,0
+torino,high,ideal,0:1 1:2 2-3:0,-0.0,0
+torino,high,ideal,0:1 1:2 2-3:1,-0.0,0
+torino,high,ideal,0:1 1:2 2-3:2,0.0,0
+torino,high,ideal,0:2 1:0 2-3:0,-0.0,0
+torino,high,ideal,0:2 1:0 2-3:1,0.0,0
+torino,high,ideal,0:2 1:0 2-3:2,0.0,0
+torino,high,ideal,0:2 1:1 2-3:0,0.04,495
+torino,high,ideal,0:2 1:1 2-3:1,-0.0,0
+torino,high,ideal,0:2 1:1 2-3:2,0.04,495
+torino,high,ideal,0:2 1:2 2-3:0,-0.0,0
+torino,high,ideal,0:2 1:2 2-3:1,-0.0,0
+torino,high,ideal,0:2 1:2 2-3:2,-0.0,0
+torino,high,snapshot,0:0 1:0 2:0 3:0,0.009223039380474822,239
+torino,high,snapshot,0:0 1:0 2:0 3:1,0.005306724369923925,133
+torino,high,snapshot,0:0 1:0 2:0 3:2,1.8539589359499842e-05,8
+torino,high,snapshot,0:0 1:0 2:1 3:0,0.0023594996886180373,83
+torino,high,snapshot,0:0 1:0 2:1 3:1,0.0073909509571868275,195
+torino,high,snapshot,0:0 1:0 2:1 3:2,0.010010524799619664,251
+torino,high,snapshot,0:0 1:0 2:2 3:0,0.000869466189596278,0
+torino,high,snapshot,0:0 1:0 2:2 3:1,0.0,0
+torino,high,snapshot,0:0 1:0 2:2 3:2,0.0034975665950695185,96
+torino,high,snapshot,0:0 1:1 2:0 3:0,0.0,0
+torino,high,snapshot,0:0 1:1 2:0 3:1,0.004323380669557608,108
+torino,high,snapshot,0:0 1:1 2:0 3:2,0.0,0
+torino,high,snapshot,0:0 1:1 2:1 3:0,0.005169414812262517,118
+torino,high,snapshot,0:0 1:1 2:1 3:1,0.010450785383596053,271
+torino,high,snapshot,0:0 1:1 2:1 3:2,0.009602721121773636,248
+torino,high,snapshot,0:0 1:1 2:2 3:0,0.009111358706944912,249
+torino,high,snapshot,0:0 1:1 2:2 3:1,0.0,0
+torino,high,snapshot,0:0 1:1 2:2 3:2,0.006850793843671787,185
+torino,high,snapshot,0:0 1:2 2:0 3:0,0.0003778882365634247,16
+torino,high,snapshot,0:0 1:2 2:0 3:1,0.004200365598644632,108
+torino,high,snapshot,0:0 1:2 2:0 3:2,0.0,0
+torino,high,snapshot,0:0 1:2 2:1 3:0,0.0,0
+torino,high,snapshot,0:0 1:2 2:1 3:1,0.0,0
+torino,high,snapshot,0:0 1:2 2:1 3:2,0.0,0
+torino,high,snapshot,0:0 1:2 2:2 3:0,0.005430013377402484,140
+torino,high,snapshot,0:0 1:2 2:2 3:1,0.0009544583639887921,32
+torino,high,snapshot,0:0 1:2 2:2 3:2,0.0028985354693561284,68
+torino,high,snapshot,0:1 1:0 2:0 3:0,0.003885291930769674,113
+torino,high,snapshot,0:1 1:0 2:0 3:1,0.004728126790022003,124
+torino,high,snapshot,0:1 1:0 2:0 3:2,0.004160568868360214,99
+torino,high,snapshot,0:1 1:0 2:1 3:0,0.005202369310089453,128
+torino,high,snapshot,0:1 1:0 2:1 3:1,0.003669598891401547,101
+torino,high,snapshot,0:1 1:0 2:1 3:2,0.0018496642118948053,49
+torino,high,snapshot,0:1 1:0 2:2 3:0,0.0,0
+torino,high,snapshot,0:1 1:0 2:2 3:1,0.0,0
+torino,high,snapshot,0:1 1:0 2:2 3:2,0.0,0
+torino,high,snapshot,0:1 1:1 2:0 3:0,0.0,0
+torino,high,snapshot,0:1 1:1 2:0 3:1,0.002156384363015345,87
+torino,high,snapshot,0:1 1:1 2:0 3:2,0.0,0
+torino,high,snapshot,0:1 1:1 2:1 3:0,0.010274190138958937,265
+torino,high,snapshot,0:1 1:1 2:1 3:1,0.007266032180172647,181
+torino,high,snapshot,0:1 1:1 2:1 3:2,0.01602143614349357,424
+torino,high,snapshot,0:1 1:1 2:2 3:0,0.005495774217337047,142
+torino,high,snapshot,0:1 1:1 2:2 3:1,0.006562889351703519,144
+torino,high,snapshot,0:1 1:1 2:2 3:2,0.0006840513355888447,12
+torino,high,snapshot,0:1 1:2 2:0 3:0,0.0009390834867763363,30
+torino,high,snapshot,0:1 1:2 2:0 3:1,0.007580483201792761,159
+torino,high,snapshot,0:1 1:2 2:0 3:2,0.0,0
+torino,high,snapshot,0:1 1:2 2:1 3:0,0.0,0
+torino,high,snapshot,0:1 1:2 2:1 3:1,0.0064743054720653335,183
+torino,high,snapshot,0:1 1:2 2:1 3:2,0.007355909530104688,173
+torino,high,snapshot,0:1 1:2 2:2 3:0,0.01641758737968974,417
+torino,high,snapshot,0:1 1:2 2:2 3:1,0.0037339586223408827,115
+torino,high,snapshot,0:1 1:2 2:2 3:2,0.011897043297700199,331
+torino,high,snapshot,0:2 1:0 2:0 3:0,0.006547721964166292,166
+torino,high,snapshot,0:2 1:0 2:0 3:1,0.0,0
+torino,high,snapshot,0:2 1:0 2:0 3:2,0.0,0
+torino,high,snapshot,0:2 1:0 2:1 3:0,0.007143612928534823,167
+torino,high,snapshot,0:2 1:0 2:1 3:1,0.01717118418156576,440
+torino,high,snapshot,0:2 1:0 2:1 3:2,0.006459858116319026,171
+torino,high,snapshot,0:2 1:0 2:2 3:0,0.0030355837958679233,98
+torino,high,snapshot,0:2 1:0 2:2 3:1,0.0,0
+torino,high,snapshot,0:2 1:0 2:2 3:2,0.012218325954239355,319
+torino,high,snapshot,0:2 1:1 2:0 3:0,0.0,0
+torino,high,snapshot,0:2 1:1 2:0 3:1,0.0011448239646226015,35
+torino,high,snapshot,0:2 1:1 2:0 3:2,0.0,0
+torino,high,snapshot,0:2 1:1 2:1 3:0,0.003046053496471327,80
+torino,high,snapshot,0:2 1:1 2:1 3:1,0.0016174715780172383,36
+torino,high,snapshot,0:2 1:1 2:1 3:2,0.0,6
+torino,high,snapshot,0:2 1:1 2:2 3:0,0.005169793862099397,139
+torino,high,snapshot,0:2 1:1 2:2 3:1,0.004744817743389126,131
+torino,high,snapshot,0:2 1:1 2:2 3:2,0.005056045727420558,117
+torino,high,snapshot,0:2 1:2 2:0 3:0,0.003616968282222255,94
+torino,high,snapshot,0:2 1:2 2:0 3:1,0.012111444228943882,315
+torino,high,snapshot,0:2 1:2 2:0 3:2,0.0,0
+torino,high,snapshot,0:2 1:2 2:1 3:0,0.0010264698568412303,42
+torino,high,snapshot,0:2 1:2 2:1 3:1,0.0025551034373846055,71
+torino,high,snapshot,0:2 1:2 2:1 3:2,0.01587091878517188,407
+torino,high,snapshot,0:2 1:2 2:2 3:0,0.0104226566904674,253
+torino,high,snapshot,0:2 1:2 2:2 3:1,0.000620548384801995,8
+torino,high,snapshot,0:2 1:2 2:2 3:2,0.0001567707586926031,11
+torino,high,snapshot,0-1:0 2:0 3:0,0.0,0
+torino,high,snapshot,0-1:0 2:0 3:1,0.010880245564334826,282
+torino,high,snapshot,0-1:0 2:0 3:2,0.0,0
+torino,high,snapshot,0-1:0 2:1 3:0,0.005138879352113606,117
+torino,high,snapshot,0-1:0 2:1 3:1,0.01025478351241514,260
+torino,high,snapshot,0-1:0 2:1 3:2,0.011926794291313022,313
+torino,high,snapshot,0-1:0 2:2 3:0,0.018865286537195124,507
+torino,high,snapshot,0-1:0 2:2 3:1,0.002649721502653474,76
+torino,high,snapshot,0-1:0 2:2 3:2,0.011070229339865754,279
+torino,high,snapshot,0-1:1 2:0 3:0,0.0,0
+torino,high,snapshot,0-1:1 2:0 3:1,0.014221972228202949,367
+torino,high,snapshot,0-1:1 2:0 3:2,0.0,0
+torino,high,snapshot,0-1:1 2:1 3:0,0.010738794587956135,275
+torino,high,snapshot,0-1:1 2:1 3:1,0.01456381909063128,381
+torino,high,snapshot,0-1:1 2:1 3:2,0.028608513015494986,736
+torino,high,snapshot,0-1:1 2:2 3:0,0.02003632752601156,516
+torino,high,snapshot,0-1:1 2:2 3:1,0.002691456860146988,61
+torino,high,snapshot,0-1:1 2:2 3:2,0.005244562397773504,149
+torino,high,snapshot,0-1:2 2:0 3:0,0.0025812438970404424,74
+torino,high,snapshot,0-1:2 2:0 3:1,0.01741925590041291,450
+torino,high,snapshot,0-1:2 2:0 3:2,0.0,0
+torino,high,snapshot,0-1:2 2:1 3:0,0.004167984151276436,124
+torino,high,snapshot,0-1:2 2:1 3:1,0.004510918526827503,122
+torino,high,snapshot,0-1:2 2:1 3:2,0.020382945474811846,522
+torino,high,snapshot,0-1:2 2:2 3:0,0.015621610059731629,385
+torino,high,snapshot,0-1:2 2:2 3:1,0.0,0
+torino,high,snapshot,0-1:2 2:2 3:2,0.0,0
+torino,high,snapshot,0-1:0 2-3:0,0.025952910178692404,673
+torino,high,snapshot,0-1:0 2-3:1,0.03247336773626106,856
+torino,high,snapshot,0-1:0 2-3:2,0.014584475933587974,376
+torino,high,snapshot,0-1:1 2-3:0,0.029740211492611624,758
+torino,high,snapshot,0-1:1 2-3:1,0.0319851573368478,836
+torino,high,snapshot,0-1:1 2-3:2,0.017395193193342137,453
+torino,high,snapshot,0-1:2 2-3:0,0.009975170195681107,262
+torino,high,snapshot,0-1:2 2-3:1,0.01053624992932626,250
+torino,high,snapshot,0-1:2 2-3:2,0.0015492031576672149,42
+torino,high,snapshot,0:0 1-2:0 3:0,0.0,0
+torino,high,snapshot,0:0 1-2:0 3:1,0.0,0
+torino,high,snapshot,0:0 1-2:0 3:2,0.0,0
+torino,high,snapshot,0:0 1-2:1 3:0,0.0,0
+torino,high,snapshot,0:0 1-2:1 3:1,0.0,0
+torino,high,snapshot,0:0 1-2:1 3:2,0.0,0
+torino,high,snapshot,0:0 1-2:2 3:0,0.001992972990072044,52
+torino,high,snapshot,0:0 1-2:2 3:1,0.0019069880543485193,50
+torino,high,snapshot,0:0 1-2:2 3:2,0.0016083433241152172,41
+torino,high,snapshot,0:1 1-2:0 3:0,0.0,0
+torino,high,snapshot,0:1 1-2:0 3:1,0.0,0
+torino,high,snapshot,0:1 1-2:0 3:2,0.0,0
+torino,high,snapshot,0:1 1-2:1 3:0,0.005935837601098583,153
+torino,high,snapshot,0:1 1-2:1 3:1,0.005975705118743373,154
+torino,high,snapshot,0:1 1-2:1 3:2,0.006086323482013606,157
+torino,high,snapshot,0:1 1-2:2 3:0,0.0,0
+torino,high,snapshot,0:1 1-2:2 3:1,0.0,0
+torino,high,snapshot,0:1 1-2:2 3:2,0.0,0
+torino,high,snapshot,0:2 1-2:0 3:0,0.0,0
+torino,high,snapshot,0:2 1-2:0 3:1,0.0,0
+torino,high,snapshot,0:2 1-2:0 3:2,0.0,0
+torino,high,snapshot,0:2 1-2:1 3:0,0.003716514762690891,96
+torino,high,snapshot,0:2 1-2:1 3:1,0.0037618551312911647,97
+torino,high,snapshot,0:2 1-2:1 3:2,0.0038766949696957863,101
+torino,high,snapshot,0:2 1-2:2 3:0,0.0,0
+torino,high,snapshot,0:2 1-2:2 3:1,0.0,0
+torino,high,snapshot,0:2 1-2:2 3:2,0.0,0
+torino,high,snapshot,0:0 1:0 2-3:0,0.0,0
+torino,high,snapshot,0:0 1:0 2-3:1,0.0036540483394659046,73
+torino,high,snapshot,0:0 1:0 2-3:2,0.007209823269608412,192
+torino,high,snapshot,0:0 1:1 2-3:0,0.021349149770844202,543
+torino,high,snapshot,0:0 1:1 2-3:1,0.02642971948827469,707
+torino,high,snapshot,0:0 1:1 2-3:2,0.014589454672657867,381
+torino,high,snapshot,0:0 1:2 2-3:0,0.002264459253844611,65
+torino,high,snapshot,0:0 1:2 2-3:1,0.003893199179584506,95
+torino,high,snapshot,0:0 1:2 2-3:2,0.0,0
+torino,high,snapshot,0:1 1:0 2-3:0,0.0,0
+torino,high,snapshot,0:1 1:0 2-3:1,0.0,0
+torino,high,snapshot,0:1 1:0 2-3:2,0.0,0
+torino,high,snapshot,0:1 1:1 2-3:0,0.004409220482644783,124
+torino,high,snapshot,0:1 1:1 2-3:1,0.0,0
+torino,high,snapshot,0:1 1:1 2-3:2,0.005038665512113232,118
+torino,high,snapshot,0:1 1:2 2-3:0,0.019768019417663502,488
+torino,high,snapshot,0:1 1:2 2-3:1,0.026089032583329577,682
+torino,high,snapshot,0:1 1:2 2-3:2,0.011263344963667795,313
+torino,high,snapshot,0:2 1:0 2-3:0,0.015340642784231645,391
+torino,high,snapshot,0:2 1:0 2-3:1,0.02519688499731517,676
+torino,high,snapshot,0:2 1:0 2-3:2,0.018460489784191958,478
+torino,high,snapshot,0:2 1:1 2-3:0,0.0008281958867680278,34
+torino,high,snapshot,0:2 1:1 2-3:1,0.0009740599681272763,18
+torino,high,snapshot,0:2 1:1 2-3:2,0.0005765309057782205,10
+torino,high,snapshot,0:2 1:2 2-3:0,0.0038601955077913687,99
+torino,high,snapshot,0:2 1:2 2-3:1,0.0040393952136739755,90
+torino,high,snapshot,0:2 1:2 2-3:2,0.0,0

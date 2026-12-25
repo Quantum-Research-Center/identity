@@ -1,0 +1,426 @@
+\clearpage
+\section{Study II. How much does a real layout allow?}\label{sec:paths}
+\subsection{Placement and the comparison plans}
+On a line of qubits, each interior site has two possible partners.
+How much do we gain by changing which neighbors we read together? We first examine
+the design cost on actual chip layouts. We then measure detection
+rates for several possible errors at fixed budgets.
+We used the archived IBM Sherbrooke and Torino models of 26 February
+2025 \cite{ibm}. The former has 127 physical sites with directed ECR
+gates and the latter has 133 sites with CZ gates. We followed the
+same placement rule as in the earlier study to keep the regions
+fixed. We screened out sites with readout error at least .25 and
+links with native gate error at least .15. For each nonrepeating
+path $P$ of ten sites, count the reversal once and define
+\begin{equation}\label{eq:path}
+ C(P)=\sum_{i\in P}r_i+\sum_{ij\ \mathrm{along}\ P}e_{ij},
+\end{equation}
+with $r_i$ the reported readout error and $e_{ij}$ the smaller
+available native error on the link. From 921 paths on Sherbrooke
+and 907 on Torino we used the minimum, median and 90th percentile
+scores. Each starts at its lower numbered endpoint. We take the first
+$n$ sites, one candidate qubit per site. We retain all eligible
+links between them. Appendix~\ref{app:graphs} lists the physical
+qubits and displays both graphs.
+
+We compared separate sites, the best fixed set of disjoint partners
+allowing separate readings too, and a schedule free to switch partners
+across the graph. We enumerated matchings on the selected regions
+and optimized \eqref{eq:design}. For the complete graph we used its
+permutation symmetry to reduce the search to the fractions using
+each number of pairs. Across 60 path designs and 110 complete-graph
+designs through 128 qubits, the largest ratio of a feasible $W$ to
+the numerical lower bound in \eqref{eq:cert} was below 1.000001.
+This checks the optimizer in floating point. It gives no estimate
+of the constant in the minimax theorem.
+
+\begin{center}\small
+\captionof{table}{Ideal design cost $W$ on a path. Lower values mean
+less uncertainty per copy. The last column shows the fraction saved
+relative to the best arrangement with fixed partners.}
+\begin{tabular}{@{}rrrrr@{}}\toprule
+Sites & Separate & Fixed partners & Switching & Saving\\\midrule
+2 & 28.0 & 19.4 & 19.4 & 0.0\%\\
+4 & 784.0 & 376.0 & 370.8 & 1.4\%\\
+6 & 21,952 & 7,291 & 7,031 & 3.6\%\\
+8 & 614,656 & 141,376 & 132,582 & 6.2\%\\
+10 & 17,210,368 & 2,741,382 & 2,490,830 & 9.1\%\\\bottomrule
+\end{tabular}
+\end{center}
+At ten sites with every pair available, the corresponding optimum
+is about 1.19 times the unrestricted benchmark. At 128 sites the ratio
+is still about 1.19, while fixed pairs cost roughly 220,000 times that
+benchmark. These large sizes are evaluations of a polynomial in
+support weight. They involve no simulation of a 128-qubit state.
+
+To plan the snapshot experiments we used scalar proxies
+$\eta_i=1-2r_i$ and $\gamma_{ij}=1-4e_{ij}/3$. The first is the
+symmetric bit gain. The second is the depolarizing gain that would
+give average infidelity $e_{ij}$ on four dimensions. The reported
+errors need not arise from these channels. We therefore use the
+proxies only to choose the schedule and evaluate it separately below.
+
+\clearpage
+\subsection{The same paths under the two criteria}
+We solved \eqref{eq:lambda} on all 60 design instances with the
+same legal matchings as in the $W_G$ study. The primal weights are
+fractions of runs. The dual weights specify a distribution of
+difficult supports. The ratio of the upper and lower values was
+below 1.000001 throughout. The ideal paths with even $n$ give
+$\Lambda_G=5^{-n/2}$, as predicted by \eqref{eq:bipartite}.
+The two designs agree on an ideal two-site edge. On the ten-site
+path, minimizing $W_G$ instead retains only 58.7\% of the best
+local rate. Conversely the rate-optimal plan returned by the
+solver costs 10.1\% more in $W$ there.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.99\linewidth]{figures/graph_tradeoff.pdf}
+\caption{Left, the shaded interval separates the two thresholds.
+At a tie we use separate sites. Right, the ratio
+$\min_S h_S(w_W)/\Lambda_G$ for the design minimizing $W$.
+The colored paths use the middle placement and the planning
+gains. These are model predictions.}
+\end{figure}
+
+\begin{center}\small
+\captionof{table}{Local rate coefficient $10^5\Lambda_G$ for ten
+qubits under the planning gains. Higher means that even the least
+visible small change leaves more information.}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Chip & Low & Middle & High & Ideal path\\\midrule
+Sherbrooke & 22.11 & 11.10 & 4.72 & 32.00\\
+Torino & 16.93 & 7.19 & 4.98 & 32.00\\\bottomrule
+\end{tabular}
+\end{center}
+Two paths of the same length on Sherbrooke differ by a factor
+of 4.68 in this rate. The graph specifies which measurements
+are feasible, while each site's noise changes how much an
+observation is worth. A sum of gate errors can screen paths
+quickly \cite{mapping}. It does not specify the outcome distributions
+needed to optimize the actual experiment.
+
+\clearpage
+\section{Study III. Does the advantage survive circuit noise?}\label{sec:aer}
+\subsection{Calibrating the entire outcome distribution}
+For four sites on each of the six paths we compiled one-qubit and
+two-qubit circuits with Qiskit 2.6.3, Aer 0.18.4 and IBM Runtime
+0.53.0. Compilation used basic routing, optimization level 1 and seed
+241219. Each Bell block has one native two-qubit gate. Cycling the axes
+on its second input uses zero, one or two applications of $S^\dagger$
+followed by $H$. No swap gates or additional qubits were used.
+These are local density-matrix simulations with the input supplied
+to the analyzer.
+
+To model imperfect rotations and asymmetric readout, we supplied
+the four probes $\ket{0},\ket{1},\ket{+},(\ket{0}+i\ket{1})/\sqrt2$
+to each single site and all sixteen products to each pair. We solved
+for each block's outcome probabilities as a linear function of its
+Pauli coefficients, applying assignment errors once on the measured
+physical wires. Tensoring the calibrated maps of disjoint blocks gives
+the law for a whole circuit, including for an entangled input. We
+checked this against full four-qubit Aer simulations on a rotated
+mixed state for all 171 settings per region. The largest absolute
+probability difference across the 1,026 comparisons was below
+$10^{-12}$. This tests the simulator implementation under its
+independent block model. Interactions between concurrent hardware
+gates, drift and leakage remain untested.
+
+\subsection{A comparison with the same statistical rule}
+On each path we used 32,768 and 65,536 candidate copies. There are
+81 separate settings, 144 with fixed partners, and 171 when switching.
+We divided each budget into two identical lists. We rounded the
+fractional counts in each list down, giving remaining runs to the
+largest remainders. On Torino's middle path the sites are
+$50,49,48,47$. The switching plan uses the middle edge alone on
+4.67\% of runs. Most runs still use the same four options available
+to the fixed plan.
+
+Our primary score combines all distinct pairs of runs, correcting
+for the full calibrated response. A control multiplies estimates
+from independent halves on the very same records. Both have mean
+$x$ from \eqref{eq:energy}. Appendix~\ref{app:estimator} derives their
+null variances. We drew complete outcome counts independently by
+setting from the multinomial laws. For each score we reject strictly
+above the 200th largest value in 3,999 simulated null experiments.
+Exchangeability bounds the false alarm rate by $200/4000=.05$
+averaged over the calibration sample. This argument assumes an exact,
+stable model. It does not give conditional protection for every
+estimated cutoff.
+
+We froze each cutoff for 2,000 fresh trials per case, including a null
+check. Conditional standard errors are at most 1.12 percentage points.
+Across 54 designs the primary null rates averaged 5.05\% and ranged
+from 3.70\% to 6.20\%. The acquisition budgets exclude the work of
+calibrating the detector. We used exact simulator probabilities for
+the probe states.
+
+\clearpage
+\subsection{What changes with placement and with the direction of failure?}
+The target is $I/16$. The 19 alternatives have the form
+$\rho_Q=(I+.30Q)/16$ with $Q$ Hermitian and eight eigenvalues of
+each sign $\pm1$. Thus every alternative has distance .15 from
+the target. The design was fixed without knowledge of $Q$.
+
+We used $B^{\otimes4}$ to spread a change across 81 products and
+$ZIII$ to concentrate it on one site. We also rotated a diagonal
+matrix with eight signs of each kind by independent random unitaries
+from QR decomposition of complex Gaussian matrices. We used one
+rotation for the circuit check and 16 more for replication.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.98\linewidth]{figures/graph_aer.pdf}
+\caption{Four-qubit spread change, 32,768 copies, snapshot noise.
+Each point uses 2,000 trials. Whiskers give 95\% Wilson intervals
+conditional on the cutoff, which can be smaller than the marker.
+Path labels refer to the ten-site score in \eqref{eq:path}.}
+\label{fig:power}
+\end{figure}
+
+\begin{center}\small
+\captionof{table}{Detection percentages averaged over the 16 extra
+orientations, with 125 trials per orientation and 32,768 copies per
+trial. The same orientations are used for each plan.}
+\begin{tabular}{@{}llrrr@{}}\toprule
+Chip & Path & Separate & Fixed partners & Switching\\\midrule
+Sherbrooke & Low & 70.30 & 99.70 & 99.55\\
+ & Middle & 54.25 & 97.55 & 97.95\\
+ & High & 53.30 & 97.30 & 97.00\\
+Torino & Low & 60.20 & 98.80 & 99.25\\
+ & Middle & 32.90 & 89.45 & 90.75\\
+ & High & 28.25 & 85.90 & 85.45\\\bottomrule
+\end{tabular}
+\end{center}
+
+Allowing pair measurements substantially improved detection on
+each path. Switching partners produced much smaller differences of
+both signs. For the spread case on Torino's middle path the three
+rates were 33.65\%, 88.60\% and 88.90\%. For the single-site change
+they were 31.30\%, 93.35\% and 93.50\%. The result may seem
+surprising because Bell readings never measure $ZIII$ directly.
+The test must also check all the other products. More precise
+estimates of unchanged correlations reduce the background variation
+against which the one change must stand out. A test told the failing
+site and axis in advance could concentrate its entire budget there.
+
+\clearpage
+\subsection{Two controls on the interpretation}
+For the middle Torino region we repeated the experiment with ideal
+components, asymmetric readout alone and pair depolarization alone.
+The last model applies a two-qubit depolarizing channel of strength
+.02 after each native two-qubit gate. The controls use the ideal
+allocation, and the full snapshot uses the planned proxy allocation.
+
+\begin{center}\small
+\captionof{table}{Detection percentages on the spread change,
+32,768 copies. The two statistics use identical outcomes within a
+given plan. Distinct plans use separate measurements.}
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+&\multicolumn{3}{c}{Two halves}&\multicolumn{3}{c}{All distinct pairs}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Model & Separate & Fixed & Switch & Separate & Fixed & Switch\\\midrule
+Ideal & 56.55 & 96.70 & 96.75 & 74.20 & 99.65 & 99.80\\
+Readout only & 23.50 & 72.15 & 70.65 & 32.70 & 88.80 & 88.60\\
+Pair errors only & 60.55 & 95.75 & 96.20 & 74.00 & 99.60 & 99.60\\
+Snapshot & 26.20 & 70.60 & 70.95 & 33.65 & 88.60 & 88.90\\\bottomrule
+\end{tabular}
+\end{center}
+
+Under the snapshot the calibrated null standard deviations of the
+primary score are .07197, .02810 and .02791 in that order. At double
+the copy budget the separate plan reaches 69.85\% detection and
+both paired plans detect all 2,000 simulated spread alternatives.
+On all six paths, fixed partners at 32,768 copies gave higher
+observed detection of the spread change than separate sites at
+65,536 copies. The differences range from 0.40 percentage points
+on low-score Sherbrooke to 21.00 points on high-score Torino. The
+smallest differences are within sampling uncertainty.
+The identical physical model for separate readout in the ideal and
+pair-only rows also illustrates the variation due to independent
+thresholds and trials. We see no reliable evidence here for a large
+incremental benefit of changing partners on four sites.
+
+\subsection*{A direct check of the variance formula}
+Appendix~\ref{app:estimator} predicts how much each statistic
+fluctuates at equality, before any threshold is fitted.
+For each of the 54 designs we divided the standard deviation
+in the 2,000 new null trials by its analytic prediction.
+A ratio of one means exact agreement.
+
+\begin{center}\small
+\captionof{table}{Observed divided by predicted standard deviation.
+Each entry summarizes 18 designs as minimum, median and maximum.}
+\begin{tabular}{@{}lrr@{}}\toprule
+Design & Two independent halves & All distinct pairs\\\midrule
+Separate & .979,\ .995,\ 1.026 & .962,\ 1.001,\ 1.030\\
+Fixed partners & .980,\ 1.009,\ 1.040 & .976,\ 1.010,\ 1.043\\
+Changing partners & .971,\ 1.001,\ 1.033 & .978,\ 1.011,\ 1.047\\\bottomrule
+\end{tabular}
+\end{center}
+The empirical spread is within 5\% of the prediction throughout
+this simulation. The comparison checks the scoring rule under the
+fitted model. It does not test the accuracy of that model on a
+working processor.
+
+\clearpage
+\subsection{Optimizing with the complete detector response}
+For a finite comparison we allowed all 171 settings and the 510
+specified alternatives $(I\pm .30P)/16$ with $P$ any nonidentity
+four-site Pauli word. These states are physical and at distance .15
+from $I/16$. This family tests changes in individual products. It
+does not cover superpositions of directions.
+
+For each setting $b$ we evaluated both laws from the fitted response
+and computed $K_b$ in \eqref{eq:stein} using all sixteen outcomes.
+The program \texttt{noisy\_design.py} solves the linear program for
+a schedule and checks the converse by weighting alternatives.
+Across all twelve ideal and snapshot instances the ratios of
+the resulting bounds were below 1.000001.
+For ideal settings, the divergence of a compatible product is
+$-\tfrac12\log(1-.30^2)$ and is zero otherwise. Uniformly cycling
+axes makes the least observed product occur with frequency $1/25$
+on this path. The resulting exponent is .00188621, which agrees
+with the direct optimization.
+
+\begin{center}\small
+\captionof{table}{Worst-case miss exponent multiplied by 1,000
+for the 510 alternatives under the simulated detector.
+The middle columns use the planning gains. The final column
+optimizes independently over all settings with the full response.}
+\begin{tabular}{@{}llrrrr@{}}\toprule
+Chip & Path & Separate & Minimize $W$ & Maximize local rate & Full fit\\\midrule
+Sherbrooke & Low & .496 & 1.451 & 1.598 & 1.643\\
+ & Middle & .397 & 1.154 & 1.305 & 1.367\\
+ & High & .390 & 1.155 & 1.257 & 1.333\\
+Torino & Low & .449 & 1.355 & 1.485 & 1.542\\
+ & Middle & .261 & .774 & .882 & .913\\
+ & High & .236 & .728 & .814 & .897\\\bottomrule
+\end{tabular}
+\end{center}
+
+On the middle Torino path, optimizing the fitted probabilities
+raises the minimum exponent from .000774 to .000913 relative
+to the plan minimizing $W$. This is an improvement for the stated
+finite family and the high-reliability criterion. It does not
+predict a particular power at 32,768 copies. Nor can it guarantee
+the same exponent against all mixed states. Adding possible
+alternatives can only reduce the minimum.
+
+This is one way to use full calibrations when measured probabilities
+do not obey a scalar noise model. It also exposes an experimental
+cost. Estimating every response column accurately can itself take
+more preparations than testing the candidate. The finite interval
+analysis in Study I addresses this for two endpoints only.
+
+\clearpage
+\subsection{Finite guarantees for all 510 changes}\label{sec:finite}
+Even with an optimal exponent, a laboratory needs a number of
+copies to request. For this specified family we can bracket that
+number directly. The calculations condition on the complete fitted
+laws. Put $J=510$, $\alpha=.05$, $\beta=.10$ and let $E$ denote
+the optimized exponent in the preceding table.
+
+\textbf{Necessary budget.}
+Any successful test turns the observation into a rejection bit
+of probability at most $\alpha$ under the target and at least
+$1-\beta$ under each alternative. Grouping records by the decision
+cannot increase relative entropy, by the log-sum inequality.
+The least divergence across alternatives is at most $NE$ by the
+definition of the design optimum. Consequently
+\[
+ N\ge \frac{\alpha\log(\alpha/(1-\beta))+
+      (1-\alpha)\log((1-\alpha)/\beta)}{E}.
+\]
+We used the dual upper bound on $E$ and rounded the result up.
+
+\textbf{Sufficient budget.}
+For setting $b$ and alternative $j$ compute
+$C_{bj}=-\log\sum_y\sqrt{p_b(y)q_{bj}(y)}$.
+Let $L_j$ be the likelihood of the entire record under $j$ divided
+by its target likelihood. Reject if any $L_j\ge J\beta/\alpha$.
+Independence gives
+\[
+  \E_0\sqrt{L_j}=\E_j(1/\sqrt{L_j})
+                =\exp\big[-\textstyle\sum_b m_b C_{bj}\big].
+\]
+Markov's inequality and a union bound under the target give the
+desired errors whenever every sum is at least
+$C_*=\tfrac12\log[J/(\alpha\beta)]$. Maximize
+$c=\min_j\sum_b w_b C_{bj}$ by linear programming and set
+$m_b=\lceil C_* w_b/c\rceil$. Rounding up preserves all constraints.
+
+\begin{center}\small
+\captionof{table}{Candidate copies at distance .15 for the calibrated
+four-qubit family. The two sufficient columns use the same likelihood
+rule. Only the schedule changes.}
+\begin{tabular}{@{}llrrr@{}}\toprule
+Chip & Path & Necessary & Sufficient using $W$ & Sufficient using $C$\\\midrule
+Sherbrooke & Low & 1,214 & 16,164 & 14,249\\
+ & Middle & 1,459 & 20,295 & 17,086\\
+ & High & 1,497 & 20,250 & 17,521\\
+Torino & Low & 1,294 & 17,289 & 15,167\\
+ & Middle & 2,186 & 29,988 & 25,466\\
+ & High & 2,223 & 31,932 & 25,911\\\bottomrule
+\end{tabular}
+\end{center}
+The gap remains substantial. The converse uses a single difficult
+alternative, while the construction protects 510 comparisons by a
+union bound. These are conditional guarantees under the simulator
+laws. An arbitrary mixed-state alternative need not be one of
+these 510 changes.
+
+\clearpage
+\section{Discussion}
+\subsection{What should an experimenter optimize?}
+The strongest claim depends on what can be verified about the
+source and the apparatus. With a specified target, start by asking
+whether a state at the required distance can reproduce every
+available observation. The radius in \eqref{eq:radius} separates
+that possibility from an ordinary shortage of data. If the two
+hypotheses intersect in observation space, the remedy is an
+additional measurement or a tighter calibration.
+
+Once separation is possible, the error requirement matters.
+For an experiment that must drive the chance of a miss very low,
+the best list protects its weakest direction. For a growing register
+at fixed error probabilities, the combined uncertainty from many
+directions governs the budget. A maximum matching suffices for
+the former in the uniform bipartite model. Even on an ideal path
+the latter benefits from changing partners. With heterogeneous
+noise, both optimizations must use the locations of the qubits
+as well as their connections.
+
+\subsection{What the evidence establishes}
+The strongest finite statement here is conditional. On the three
+Torino pairs, the parity response intervals imply exact minimum
+budgets against a specified Bell mixture. An arbitrary physical
+state could have the same two parity statistics and differ in a
+direction excluded by this model. The published counts allow us
+to check the predictions on unused repeats but do not give
+independent ground truth for the input state.
+
+A prospective hardware experiment should first interleave trusted
+probes with reference preparations on several edges. It should
+freeze the rule, prepare independent candidates with recorded
+mixing probabilities, and report the number of false alarms and
+misses on new batches. Repeating the calibration after each batch
+tests stability. To extend the comparison to multiple pairs, one
+must also measure the response of concurrent gates and quantify
+departures from the product model. A direct test of the general
+theory requires alternatives beyond the two-state family.
+
+\subsection{Open questions}
+Sharp growing-dimension bounds for arbitrary spectra, circuit
+depth beyond one layer, and optimization under correlated,
+time-dependent errors remain open in this analysis. The limits
+in Sections~\ref{sec:graph} and \ref{sec:localgraph} have different
+orders of quantifiers. A theory uniform in register size, distance
+and both error probabilities would explain the transition between
+them. Section~\ref{sec:matched} settles the local allocation for unknown
+additive offsets and equal trial costs. The optimal split with
+uncertain gains, unequal costs or drift remains to be determined.
+
+\subsection*{Code and data}
+The archive includes the parity totals, interval calculations,
+hardware runner, simulator records, linear programs, fitted response
+tables and figure scripts. The original overlap results are preserved
+in Appendix~\ref{app:earlier}.

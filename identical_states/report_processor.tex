@@ -1,0 +1,238 @@
+\chapterstart{Processor records}{What did the Torino processor record?}{sec:qpu}
+Return to the question from Section~\ref{sec:scope}. A source is
+supposed to prepare $\Phi^+$. Can we catch a switch to $\Psi^-$ on
+at least 15\% of preparations? This time we have real counts to tell us
+how often each command leads to a disagreement.
+
+\subsection{Where the observations came from}
+Pal and colleagues published records from the IBM Torino processor
+\cite{pal}. We used three pairs of neighboring qubits for
+which both commands were available. On each pair we studied $XX$ and
+$ZZ$ separately. Here both qubits are read individually. We keep only
+whether their bits disagree.
+
+Each combination of pair, measurement and command has five batches
+of 2,048 shots. This gives $3\times2\times2\times5\times2{,}048
+=122{,}880$ processor shots. We used the first three batches to
+choose a test and set the other two aside to check it.
+
+\subsection{Follow qubits 87 and 88}
+For $XX$, count how many times the recorded bits were 01 or 10.
+The last column allows for uncertainty from seeing only a finite
+number of preparations.
+
+\begin{center}
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Command & Disagreements & Observed rate & Range used in test\\
+\midrule
+$\Phi^+$ & 705 of 6,144 & 11.47\% & 10.34--12.68\%\\
+$\Psi^-$ & 5,478 of 6,144 & 89.16\% & 87.98--90.27\%\\
+\bottomrule
+\end{tabular*}
+\end{center}
+We chose intervals wide enough that, under a stable independent
+sampling model, repeating the calibration would cover all twelve
+true probabilities together at least 95\% of the time. The proposed
+test must work for every set of rates in those intervals. Its 5\%
+false alarm limit assumes the rates stay within them. Uncertainty
+in calibration is a separate risk.
+
+\point{What was measured}{The two commands were run on different
+dates, 19 October and 8 November 2025. We know the requested preparations
+and the resulting counts. We cannot independently tell how close the
+physical states were to their ideal descriptions. The 15\% mixture is
+a model we apply to these records.}
+
+\clearpage
+\subsection{Why 139 trials on this pair?}
+A correct source is hardest to protect from false alarms when its
+disagreement probability is as high as allowed, 12.68\%. A faulty
+source is hardest to detect when both probabilities are as low as
+allowed and the replacement fraction is just 15\%. Its rate is then
+\[
+ .85\times 10.338\% + .15\times 87.978\% \ \approx\ 21.98\% .
+\]
+We now have the same counting problem as on page~\pageref{sec:count}. We must distinguish two closer probabilities.
+
+\subsection{A decision at the boundary}
+Measure $XX$ on 139 fresh preparations and count disagreements.
+Reject if the count exceeds 24. Below 24,
+keep the source. At exactly 24, draw a uniform number between zero
+and one and reject if it is less than about $.191$.
+
+Why use a random number? Compare the three choices at exactly 24.
+The table uses the unrounded calibration limits for both calculations.
+\begin{center}
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Decision at 24 & Maximum false alarm rate & Minimum detection\\
+\midrule
+Always keep & 4.49\% & 89.49\%\\
+Reject about 19.1\% of the time & 5.00\% & 90.14\%\\
+Always reject & 7.17\% & 92.92\%\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The middle row uses the full false alarm allowance. That small margin lets us reach the detection goal.
+
+\subsection{Could a cleverer choice succeed with 138?}
+Imagine a device that supplies enough information to imitate either
+measurement. On this pair, for the two most difficult cases, we can
+start with the $XX$ bit and sometimes flip it at random to reproduce
+the $ZZ$ probabilities. This works even if an experimenter chooses
+the next measurement after looking at earlier answers.
+
+If a strategy using both axes could beat the best $XX$ test in these
+cases, the imitation would give an equally good strategy using $XX$
+alone. But at 138 trials even the best counting rule reaches only
+89.88\% detection. This proves minimality under our assumptions.
+Appendix~\ref{sec:parity} gives the argument and the numbers needed
+for the comparison.
+
+\point{What calibration costs here}{Treating the two observed fractions
+as perfectly known would suggest 88 trials. Protecting against the
+uncertainty in those fractions raises the count to 139. Neither number
+includes the earlier calibration shots.}
+
+\clearpage
+\subsection{Move the same question to a different pair}
+The table gives the smallest number of candidate preparations meeting
+both error limits. The first two columns of numbers restrict us to a
+single axis. The last column allows switching between them during
+the test.
+
+\begin{center}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Physical qubits & $XX$ only & $ZZ$ only & Best with either available\\
+\midrule
+12 and 18 & 47 & 48 & 47\\
+80 and 92 & 52 & 50 & 50\\
+87 and 88 & 139 & 253 & 139\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The best axis changes with the pair. On 87 and 88 the choice is
+especially important. Using $ZZ$ alone costs 114 additional trials.
+\begin{center}\centering
+\includegraphics[width=.99\linewidth]{figures/graph_parity.pdf}
+\captionof{figure}{Predicted detection as we increase the number of preparations.
+Follow each curve to the first point reaching 90\%. The horizontal
+scale changes from panel to panel. These calculations use the most
+difficult probabilities allowed by the calibration.}
+\end{center}
+
+\subsection{A fault small enough to disappear}
+For a very small replacement fraction, the possible disagreement
+rates for a changed source can overlap those for a correct source on
+both axes. The ranges on 87 and 88 can hide a replacement fraction
+as large as 3.02\%. On 12 and 18 the corresponding limit is 1.51\%.
+This is the hidden-distance calculation from Section~\ref{sec:hidden}
+applied to this one family of faults.
+
+Extra candidate readings cannot separate identical predictions.
+Additional calibration could narrow the ranges.
+
+\point{Back to the 50-trial example}{With the illustrative rates on
+page~\pageref{sec:count}, 41 trials suffice. Reject above four
+disagreements and about 46.86\% of the time at four. Detection reaches
+90.34\%. Even the best rule at 40 reaches only 89.79\%.
+See page~\pageref{app:count} for the calculation.}
+
+\clearpage
+\subsection{Check the rule on records set aside earlier}
+We kept the chosen axis, count cutoff and randomization fixed. We
+then asked how often the rule would reject if we drew a test from
+the two unused batches of each command. For a 15\% fault each draw
+first selects the replacement command with probability $.15$.
+Within each command we sample without reusing a shot in the same test.
+
+We can compute the average over all such draws exactly. Call this a
+\emph{replay}. It uses real processor outcomes to answer a hypothetical
+question. The processor never ran our mixed test in this data set.
+
+\begin{center}\small
+\captionof{table}{How often the rule rejects, in percent. The ranges in parentheses
+are simultaneous 95\% bounds for independent trials assuming a stable
+response. The first column of rates measures false alarms.}\label{tab:replay}
+\begin{tabular}{@{}llrr@{}}\toprule
+Sites & Axis & Correct label & 15\% mixture\\\midrule
+12,18 & $XX$ & 4.43 (1.99--9.19) & 93.47 (91.31--95.27)\\
+80,92 & $ZZ$ & 2.45 (0.98--5.24) & 92.04 (89.62--94.12)\\
+87,88 & $XX$ & 1.30 (0.30--5.31) & 93.88 (87.50--97.31)\\\bottomrule
+\end{tabular}
+\end{center}
+
+All three central estimates meet our goals. But consider the first
+row. The estimated false alarm rate is 4.43\%, and its upper bound
+is 9.19\%. In fact, every upper bound in that column exceeds 5\%.
+The check leaves open whether the false alarm requirement is met.
+\begin{center}\centering
+\includegraphics[width=.99\linewidth]{figures/graph_repeats.pdf}
+\captionof{figure}{Each point shows the fraction of unexpected results in 2,048
+processor shots \cite{pal}. For $\Phi^+$ this means disagreement.
+For $\Psi^-$ it means agreement. The shaded batches were set aside.
+Lines connect batch labels, which need not be equally spaced in time.}
+\end{center}
+
+Because the two commands were recorded twenty days apart, a change
+in the instrument can look like a change in preparation. We also
+inspected the public data before planning the analysis.
+Appendix~\ref{app:replay} checks differences between batches of the
+same command. They give a reason to measure stability in a fresh run.
+
+\clearpage
+\subsection{Can we run the whole procedure from scratch?}
+We used Qiskit Aer, a program that simulates quantum circuits, with
+IBM's archived model of Torino from 26 February 2025 \cite{ibm}.
+Here we could generate fresh records after fixing the test. This
+experiment includes errors in the operations that prepare the pair,
+in the choice of measurement axis and in the final readout.
+
+\begin{center}\centering
+\begin{minipage}{.50\linewidth}
+\[
+\Qcircuit @C=.62em @R=1em {
+ \lstick{\ket0}&\gate H&\ctrl{1}&\gate{Z^b}&\gate{R_j}&\meter\\
+ \lstick{\ket0}&\qw&\targ&\gate{X^b}&\gate{R_j}&\meter
+}
+\]
+\end{minipage}\hfill
+\begin{minipage}{.47\linewidth}\small
+The command $b=0$ prepares $\Phi^+$ and $b=1$ prepares $\Psi^-$
+up to phase in the ideal circuit. Use $R_X=H$ or $R_Z=I$.
+We count a disagreement when the two bits differ.
+\end{minipage}
+\captionof{figure}{The simulated circuit starts with two zeroes. For $b=0$ the
+two gates raised to the power $b$ do nothing. For $b=1$ they switch
+the intended state. The same measurement follows either command.}
+\end{center}
+
+First we generated 122,880 simulated calibration and diagnostic shots.
+Then we tested each pair in 512 independent experiments with the correct
+command and 512 with a 15\% chance of substitution. This used 336,896
+additional simulated shots. In each row the interval for the budget
+lies between what is necessary and what we can prove is sufficient.
+We ran the larger number, using $XX$ in all three cases.
+
+\begin{center}\small
+\captionof{table}{Qiskit Aer results. The last two columns are percentages with
+simultaneous 95\% intervals from the fresh simulated trials.}\label{tab:bell-aer}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Sites & Budget bracket & False alarm & Detection\\\midrule
+12,18 & 206--222 & 1.95 (0.71--4.19) & 96.48 (93.75--98.27)\\
+80,92 & 44--45 & 2.73 (1.20--5.24) & 92.58 (88.99--95.31)\\
+87,88 & 62--62 & 1.76 (0.60--3.92) & 91.41 (87.62--94.36)\\\bottomrule
+\end{tabular}
+\end{center}
+
+The pair that needed the fewest trials in the processor analysis now
+needs the largest sufficient budget. In the simulator the readout
+error on qubit 12 alone is 14.58\%, compared with 0.83\% on qubit 18.
+All three links report a two-qubit gate error below 0.33\%.
+
+\point{A practical lesson}{A reliable gate can sit next to an unreliable
+readout. The simulator and the public records describe different dates
+and circuits. Choosing a pair for a new run requires a fresh check of
+the whole preparation and measurement.}

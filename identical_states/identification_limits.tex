@@ -1,0 +1,172 @@
+\clearpage
+\section{What survives the noise?}\label{sec:limits}
+\subsection{An exact obstruction for any target}
+A setting $b$ specifies a legal circuit, physical location and
+readout. The probability of record $y$ is
+\[
+  p_b^\theta(y\mid\rho)=\Tr(E_{by}^\theta\rho),\qquad
+  E_{by}^\theta\succeq0,\qquad\sum_y E_{by}^\theta=I .
+\]
+The matrices include everything that happens after the input
+boundary. For example, a channel $\mathcal N$ followed by an ideal
+effect $F$ gives $E=\mathcal N^*(F)$. Classical assignment errors
+mix these effects. A preparation error before that boundary belongs
+to $\rho$. Moving the boundary changes the question being tested.
+
+Let $\theta$ range over a compact set of calibrations, fixed within
+an experiment. With known calibration the set has one member.
+Assume a finite menu and finite outcome sets with continuous
+probabilities. Write $p^\theta(\rho)$ for the vector of all setting
+laws. Define the largest error the apparatus can hide by
+\begin{equation}\label{eq:radius}
+ R_\sigma=\max_{\rho,\theta_0,\theta_1}
+ \{D(\rho,\sigma):p^{\theta_0}(\sigma)=p^{\theta_1}(\rho)\}.
+\end{equation}
+Two possible explanations for the same data may assign different
+values to the unknown calibration. This is why two values appear
+in \eqref{eq:radius}. When probe observations are available, include
+their laws as additional settings. They depend only on $\theta$.
+
+\begin{result}[Identifiability]
+If $\delta\le R_\sigma$, every level-$\alpha$ test has worst-case
+detection at most $\alpha$, even with adaptive choices of settings.
+If $\delta>R_\sigma$, there is a fixed list with both errors tending
+to zero uniformly.
+\end{result}
+\begin{proof}
+For an indistinguishable pair, conditional on any past record the
+next requested setting has the same outcome law in both worlds.
+Induction gives identical transcript laws. Conversely the two compact
+sets of probability vectors are then disjoint, at some positive
+distance $s$ in maximum norm. Repeat every setting $m$ times and
+accept when the empirical vector is within $s/2$ of the null set.
+With $L$ total coordinates, either error is bounded by
+$2L\exp(-ms^2/2)$ by Hoeffding's inequality \cite{hoeffding}.
+\end{proof}
+
+\textbf{A calibration limit with no sampling error.}
+A qubit with $Z$ mean $.6$ and detector gain $.8$ produces the
+same measured mean $.48$ as one with mean $.8$ and gain $.6$.
+Take both states diagonal, so the other two axes are fair.
+The states are .10 apart. More candidate copies alone cannot
+remove this ambiguity. A trusted probe of known $Z$ mean can.
+
+\textbf{Loss of coherence.}
+Complete dephasing of all qubits in the computational basis sends
+$\ket{+}^{\otimes n}$ and $I/d$ to exactly the same state. Hence
+$R_{I/d}=1-1/d$ even if all later measurements are available.
+This is the largest possible distance from $I/d$, since every
+pure state has that distance and the norm is convex. By contrast,
+an invertible channel followed by an informationally complete set
+of readouts has radius zero. Inverting a very small gain can still
+require many samples.
+
+\clearpage
+\subsection{The optimal decay of the miss probability}\label{sec:stein}
+Use the notation $p=(p_b)_b$ for an admissible null vector and
+$q=(q_b)_b$ for an admissible alternative. Denote their compact
+sets by $\mathcal P_0,\mathcal P_1$. Control false alarms uniformly
+over $\mathcal P_0$ and misses over $\mathcal P_1$. Put
+$K_b(p,q)=\sum_y p_b(y)\log[p_b(y)/q_b(y)]$, with zero terms
+omitted and a positive numerator over zero giving infinity.
+
+\begin{limitresult}[Fixed lists at fixed register size]
+For $0<\alpha<1$, independent observations and the finite menu above,
+\begin{equation}\label{eq:stein}
+ \lim_{N\to\infty}-\frac1N\log\beta_N^*
+ =\mathcal E_\delta
+ =\sup_{\substack{w_b>0\\\sum_b w_b=1}}\ 
+   \inf_{p\in\mathcal P_0,\,q\in\mathcal P_1}\sum_b w_b K_b(p,q).
+\end{equation}
+Here $N$ counts all scheduled trials, including probes if optimized.
+For strictly positive laws one can maximize over the closed simplex.
+\end{limitresult}
+
+\begin{proof}
+Fix positive fractions and take integer counts $m_b=Nw_b+O(1)$.
+Accept if the empirical vector $z$ lies within $N^{-1/3}$ of the
+null set in maximum norm. Hoeffding's bound makes the false alarm
+probability tend to zero. Under $q$, any specified histogram vector
+has probability at most $\exp[-\sum_b m_b K_b(z,q)]$, by the
+multinomial formula. There are at most $(N+1)^L$ vectors.
+Compactness and lower semicontinuity of relative entropy show
+that the smallest normalized exponent among accepted vectors
+and alternatives has limit inferior at least the inner infimum.
+This proves achievability, including an infinite limit.
+
+Conversely take a subsequence of lists with limiting fractions $v$.
+Fix any pair $p,q$ with all $K_b$ finite. Under $p$ the log likelihood
+ratio divided by $N$ converges in probability to $\sum v_bK_b$ by
+independence and bounded variance for this fixed pair. The acceptance
+region has $p$ probability at least $1-\alpha$. Intersect it with
+the event that the log ratio per shot is at most its limit plus
+$\epsilon$. Changing measure gives miss probability at least
+\[
+ (1-\alpha-o(1))\exp[-N(\textstyle\sum_b v_b K_b+\epsilon)] .
+\]
+Take the infimum over such pairs. Even if some $v_b$ vanish, mixing $v$ with
+a fraction $\xi$ of the uniform list gives at least $1-\xi$ times
+this infimum because every divergence is nonnegative. Let $\xi$
+and $\epsilon$ tend to zero. If no all-finite pair exists the
+achievability argument already gives an infinite exponent.
+\end{proof}
+
+This is a fixed-list application of the classical composite testing
+principle. Compare Bergh, Datta and Salzmann \cite[Proposition~11]{bergh}
+for finite sets of classical channels and Zhu and colleagues
+\cite{twosample} for two-sample testing. With finitely many possible
+pairs and positive probabilities, \eqref{eq:stein} is a linear
+program. Maximize $t$ subject to $\sum_b w_bK_b(p,q)\ge t$ for
+every pair. A distribution on pairs gives an upper bound by taking
+the largest average divergence of any one setting.
+
+\clearpage
+\subsection{Which state change is hardest to see?}\label{sec:local}
+Consider a known apparatus and a full-rank $\sigma$. Omit identically
+zero effects. Write $\mathcal H$ for the traceless Hermitian matrices
+$H$ with $\|H\|_1=1$. They parameterize small changes
+$\rho=\sigma+2\delta H$ at distance $\delta$. Define
+\[
+ I_b(H)=\sum_y\frac{\big(\Tr E_{by}H\big)^2}{\Tr E_{by}\sigma}.
+\]
+This quantity measures the squared change in each probability,
+giving more weight to changes in rare outcomes. It is the classical
+Fisher information along this direction \cite{designopt}.
+
+\begin{localresult}[Local limit for a known mixed state]
+For fixed $n$ and the finite menu,
+\begin{equation}\label{eq:local}
+ \lim_{\delta\downarrow0}\frac{\mathcal E_\delta}{2\delta^2}
+ =\max_{w_b\ge0,\ \sum w_b=1}
+     \ \min_{H\in\mathcal H}\sum_b w_b I_b(H).
+\end{equation}
+\end{localresult}
+\begin{proof}
+Along any ray from $\sigma$, relative entropy from the target is
+convex in the displacement and minimized at zero. Every alternative
+can therefore be moved to distance exactly $\delta$ without
+increasing the objective. For $2\delta<\lambda_{\min}(\sigma)$
+all the indicated directions are physical. The probability ratio
+is $1+2\delta\,\Tr(E_{by}H)/\Tr(E_{by}\sigma)$. The coefficient
+of $2\delta$ is bounded by $1/\lambda_{\min}(\sigma)$ since
+$\|H\|_{\op}\le1$. Expansion of the negative logarithm gives
+$2\delta^2 I_b(H)+O_\sigma(\delta^3)$ after averaging, since the
+linear terms sum to zero. The remainder is uniform in $H$ and in
+the design, which proves the claim.
+\end{proof}
+
+\textbf{A first optimal strategy.}
+At $I/2$, suppose the three axis readings have positive gains $g_a$
+and no offsets. Write $H=(u_X X+u_Y Y+u_Z Z)/2$ for a real unit
+vector $u$. The objective is $\sum_a w_a g_a^2 u_a^2$. Its minimum
+is the smallest $w_a g_a^2$. Equalizing the three numbers gives
+\[
+        w_a=\frac{g_a^{-2}}{\sum_c g_c^{-2}},\qquad
+        \lim_{\delta\downarrow0}\frac{\mathcal E_\delta}{2\delta^2}
+             =\frac1{\sum_c g_c^{-2}} .
+\]
+The least reliable axis needs the most repetitions because the
+entire error could lie on it. If that axis has zero gain, the two
+states polarized along it have the same record as the target and
+$R_{I/2}=1/2$. To extend the argument to a chip, we need to know
+which directions can be read together.

@@ -1,0 +1,76 @@
+\thispagestyle{empty}
+\pdfbookmark[1]{Quantum State Identification under Noise}{cover}
+\eyebrow{Research report \enspace / \enspace Quantum information}
+{\color{sea}\hrule height 1.15pt}
+\vspace{19pt}
+{\sffamily\bfseries\color{navy}\fontsize{32}{34}\selectfont
+Quantum State Identification\\under Noise\par}
+\vspace{5pt}
+{\sffamily\color{sea}\fontsize{16}{19}\selectfont
+How can we tell whether a quantum device prepared\\
+the state we asked for?\par}
+\vspace{15pt}
+Mithilesh Kumar$^{1,*}$, Haneen Muhammed, Donita Lemek,\\
+Fathima Ak and Sankhana Suresh
+
+{\small $^1$Krea University, Sri City, Andhra Pradesh 517646, India\\
+$^*$\href{mailto:mithilesh.kumar@krea.edu.in}{mithilesh.kumar@krea.edu.in}\par}
+\vspace{14pt}
+\begin{center}
+\begin{tikzpicture}[font=\sffamily,>=Stealth]
+\node[rounded corners=3pt,fill=ice,text=navy,minimum width=3.7cm,minimum height=1.56cm,align=center] (a) at (0,0) {\textbf{Prepare a pair}\\[-1pt]\small Two qubits};
+\node[rounded corners=3pt,fill=ice,text=navy,minimum width=3.75cm,minimum height=1.56cm,align=center] (b) at (5.25,0) {\textbf{Choose a test}\\[-1pt]\small Read both qubits};
+\node[rounded corners=3pt,fill=ice,text=navy,minimum width=3.9cm,minimum height=1.56cm,align=center] (c) at (10.5,0) {\textbf{Record two bits}\\[-1pt]\small 00, 01, 10 or 11};
+\draw[->,thick,sea] (a) -- (b);
+\draw[->,thick,sea] (b) -- (c);
+\draw[->,thick,sea,rounded corners] (c.south) -- ++(0,-.69) -| (a.south);
+\node[fill=white,text=sea,font=\small\sffamily] at (5.25,-1.47) {Repeat with a fresh pair};
+\end{tikzpicture}
+\end{center}
+\stephead{Abstract}
+Two devices can produce the same measurement statistics
+even when they prepare very different quantum states. A change of measurement
+can sometimes reveal the difference. Noise can also erase it completely.
+How can we tell these situations apart, and how many times should we run
+an experiment when the difference survives?
+
+We begin with two qubits and count how often their readings disagree.
+We then study how to distribute a limited number of preparations among
+measurements on a larger chip. A link can help us detect a small change more quickly on a fixed
+chip. Yet when we ask how to reach a given accuracy as we add more
+qubits, the best plan can leave that same link unused. We explain
+why the two answers differ.
+
+We apply the theory to published IBM Torino records and to simulations.
+For one fault affecting 15\% of preparations, a model fitted to three
+physical pairs predicts minimum budgets of 47, 50 and 139 trials
+to detect the fault at least 90\% of the time while keeping false
+alarms at or below 5\%. The published data let us check parts of that prediction.
+Verifying both error limits requires a fresh processor experiment.
+
+\clearpage
+\phantomsection\pdfbookmark[1]{How to read this report}{guide}
+{\sffamily\bfseries\color{navy}\fontsize{22}{24}\selectfont How to read this report\par}
+The starting point is a simple question about two recorded bits. If you
+are comfortable with percentages, you can follow the first example.
+We introduce the quantum notation as it becomes useful. The proofs and
+the details needed to repeat the calculations follow the main report.
+
+\stephead{The question}
+\jump{sec:pair}{1 \quad What does a quantum device tell us?}{Compare two preparations that look identical on the screen.}
+\jump{sec:scope}{2 \quad How much evidence is enough?}{Choose an error tolerance and work through a test with 50 trials.}
+\jump{sec:hidden}{3 \quad What can noise hide?}{Decide whether to repeat the test, change it or check the detector.}
+\stephead{Choosing measurements}
+\jump{sec:design}{4 \quad What makes a strategy optimal?}{Work out how to divide 120 trials among three measurements.}
+\jump{sec:bell}{5 \quad How does the wiring change the answer?}{Read a circuit diagram and weigh the value of a link between qubits.}
+\stephead{Evidence and conclusions}
+\jump{sec:qpu}{6 \quad What did the Torino processor record?}{Follow one pair of qubits from measured counts to a proposed test.}
+\jump{sec:paths}{7 \quad Where should we place a larger experiment?}{Compare paths on the Sherbrooke and Torino chips.}
+\jump{sec:aer}{8 \quad What happens in a circuit simulation?}{Test whether measuring pairs helps for different kinds of faults.}
+\jump{sec:outlook}{9 \quad What can we conclude?}{Separate the mathematical guarantees from the experimental evidence.}
+\stephead{For a closer look}
+\jump{app:notation}{Mathematical appendices}{State matrices, limits of detection, strategies and proofs.}
+\jump{sec:parity}{Methods and supporting data}{Calibration, decision rules, circuit simulations and statistical checks.}
+{\sffamily\small\hyperref[app:graphs]{Chip maps, p.~\pageref*{app:graphs}}\hfill
+\hyperref[app:earlier]{Original experiment, p.~\pageref*{app:earlier}}\hfill
+\hyperref[sec:bib]{References, p.~\pageref*{sec:bib}}}

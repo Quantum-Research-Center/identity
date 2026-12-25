@@ -1,0 +1,117 @@
+\clearpage
+\section{The original overlap experiment}\label{app:earlier}
+
+\subsection{An ideal two-qubit baseline}\label{sec:phase1}
+We begin with the question that motivated the original experiment.
+When both registers are easy to prepare, which comparison gives a more
+accurate estimate of their overlap for the same number of runs? The original experiment used the Qiskit Aer statevector
+simulator with full connectivity and no noise. Each register held two
+qubits. Each qubit began in $\ket{0}$ and was rotated about the $y$ axis by $\pi/3$ in register $A$ or
+$5\pi/6$ in register $B$. The rotation difference $\Delta=\pi/2$
+gives $O=|\langle\psi_A|\psi_B\rangle|^2=\cos^4(\Delta/2)=.25$.
+
+A destructive SWAP measurement \cite{destructive} assigns $-1$ to outcome
+$11$ of each Bell measurement and $+1$ to the other outcomes.
+The product of the signs from pairs $(0,2)$ and $(1,3)$ has mean $O$.
+Local classical shadows \cite{shadows} instead measure each qubit on a
+random Pauli axis. The experiment compared every snapshot in $A$ with
+every snapshot in $B$. Table~\ref{tab:original} and Fig.~\ref{fig:original}
+retain the reported results for 100 separately seeded trials per budget.
+We measure how far the estimates fall from .25. Root mean square error
+(RMSE) gives more weight to large misses than mean absolute error (MAE).
+
+\begin{table}[htbp]
+\centering\small
+\caption{Original ideal experiment. For $e_t=\widehat O_t-.25$, mean
+absolute error (MAE) is the average of $|e_t|$ and root mean square error
+(RMSE) is the square root of the average of $e_t^2$.}\label{tab:original}
+\begin{tabular}{rccccc}
+\toprule
+ & \multicolumn{2}{c}{MAE} & \multicolumn{2}{c}{RMSE} & RMSE ratio \\
+Shots & SWAP & Shadows & SWAP & Shadows & Shadows/SWAP \\
+\midrule
+100   & 0.0810 & 0.1258 & 0.1014 & 0.1646 & 1.62 \\
+200   & 0.0631 & 0.0835 & 0.0755 & 0.1067 & 1.41 \\
+500   & 0.0333 & 0.0456 & 0.0401 & 0.0578 & 1.44 \\
+1000  & 0.0215 & 0.0366 & 0.0278 & 0.0447 & 1.61 \\
+2000  & 0.0169 & 0.0220 & 0.0210 & 0.0296 & 1.41 \\
+5000  & 0.0108 & 0.0159 & 0.0136 & 0.0196 & 1.44 \\
+10000 & 0.0074 & 0.0102 & 0.0097 & 0.0131 & 1.36 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.493\linewidth]{mae_vs_shots.png}\hfill
+\includegraphics[width=.493\linewidth]{mean_overlap.png}
+\caption{Original absolute errors and mean overlaps. The left panel includes
+a $1/\sqrt M$ guide. The right panel shows one standard deviation across
+trials, which describes the spread of individual estimates.}
+\label{fig:original}
+\end{figure}
+
+Destructive SWAP had lower RMSE at all seven budgets. The shadow-to-SWAP
+ratio ranged from 1.36 to 1.62 and averaged 1.47. This baseline establishes
+accuracy for a particular overlap. The $I/d$ example in Section~\ref{sec:hidden}
+shows why that accuracy alone cannot establish equality of mixed states.
+
+\clearpage
+\subsection{Reported errors and the finite-sample correction}\label{sec:historic}
+The original ideal experiment compared its measured errors with the
+leading large-sample approximations. The archived comparison is reproduced
+below. With $M$ records per register, the exact shadow mean square
+error for this pair is $1.875/M+47.0625/M^2$.
+
+\begin{center}\small
+\captionof{table}{The original theoretical and measured RMSE values. The reported shadow theory column retains only the leading variance term.}
+\begin{tabular}{rcccc}
+\toprule
+ & \multicolumn{2}{c}{SWAP} & \multicolumn{2}{c}{Shadows} \\
+Shots & Theory & Measured & Theory & Measured \\
+\midrule
+100   & 0.0968 & 0.1014 & 0.1369 & 0.1646 \\
+200   & 0.0684 & 0.0755 & 0.0968 & 0.1067 \\
+500   & 0.0433 & 0.0401 & 0.0612 & 0.0578 \\
+1000  & 0.0306 & 0.0278 & 0.0433 & 0.0447 \\
+2000  & 0.0216 & 0.0210 & 0.0306 & 0.0296 \\
+5000  & 0.0137 & 0.0136 & 0.0194 & 0.0196 \\
+10000 & 0.0097 & 0.0097 & 0.0137 & 0.0131 \\
+\bottomrule
+\end{tabular}
+\end{center}
+The original shadow theory column uses just $\sqrt{1.875/M}$. Its coefficient
+$1.369$ describes the large-sample limit. The standard deviation of one independent
+pair score is $\sqrt{49-0.25^2}\simeq6.996$. Including reuse gives RMSE $0.1532$ at
+100 shots and $0.0137$ at 10,000. The correction matters most on the first row.
+At large $M$ shadows need about twice as many shots for this pair.
+
+
+\subsection{Why the correction matters here}
+Let $h(A_i,B_j)$ be the overlap of two independently prepared shadow
+estimates, and let $\mu$ be the true overlap. Subtract $\mu$ and
+split the remainder into its conditional means given $A_i$ or $B_j$
+and a residual of conditional mean zero given either record.
+The three terms are uncorrelated. Averaging the first two terms
+over all $M^2$ pairs gives variances that decay as $1/M$. The residual
+has zero covariance with a residual that shares just one index, so
+its variance decays as $1/M^2$. Here each conditional mean has
+variance $.9375$, and the remaining variance is
+$49-.25^2-2(.9375)=47.0625$. The same principle motivates counting
+shared observations carefully in Appendix~\ref{app:upper}.
+
+\subsection{How to interpret the earlier experiments}
+A reference preparation label can supply useful information if a
+source can prepare the required mixture and disclose the label. That
+capability is an extra resource. The four Bell counts distinguish
+certain changes in population but lose off-diagonal coherences
+in the Bell basis. Adding local measurements restores specific
+missing information. These are useful checks on what an instrument
+records. None establishes the cost of detecting an arbitrary change.
+
+The earlier manuscript and its source and simulation files are retained
+in the project archive as versions 3 and 4. They include the reference-label,
+hybrid, routing and corrupted-batch experiments. The present theorems
+assume independent runs with stable responses. They do not inherit
+a guarantee against replacement of a whole batch. For the original
+ideal experiment only the supplied figures, text and tables survive.
+Its raw trials were unavailable.

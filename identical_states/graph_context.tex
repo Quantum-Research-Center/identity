@@ -1,0 +1,104 @@
+\clearpage
+\section{What can be measured together?}\label{sec:bell}
+\subsection{A decision that depends on the wiring}
+Let $X,Y,Z$ be the three Pauli observables, with signs $+1$ and
+$-1$ for bits zero and one. Juxtaposition denotes a tensor product
+and $I$ ignores a wire. If the two qubits are far apart we can read
+each along $X$ and multiply the signs to learn $XX$. A direct gate
+also allows the following alternative.
+\begin{figure}[htbp]\centering
+\begin{minipage}{.45\linewidth}\centering
+\textbf{Separate axes}
+\[
+\Qcircuit @C=.9em @R=1em {
+ \lstick{1}&\gate H&\meter&\rstick{x_1}\cw\\
+ \lstick{2}&\gate H&\meter&\rstick{x_2}\cw
+}
+\]
+$XI=x_1,\quad IX=x_2,\quad XX=x_1x_2$
+\end{minipage}\hfill
+\begin{minipage}{.52\linewidth}\centering
+\textbf{Bell basis}
+\[
+\Qcircuit @C=.9em @R=1em {
+ \lstick{1}&\ctrl{1}&\gate H&\meter&\rstick{u}\cw\\
+ \lstick{2}&\targ&\qw&\meter&\rstick{v}\cw
+}
+\]
+$XX=u,\quad ZZ=v,\quad YY=-uv$
+\end{minipage}
+\caption{At left a Hadamard gate before ordinary readout measures
+$X$ on each qubit. At right a controlled NOT followed by a Hadamard
+reads two joint signs. Both circuits give $XX$. Only the first
+also reports $XI$ and $IX$.}
+\end{figure}
+
+A Bell measurement, shown at right, yields two signs and their
+product. Since $(XX)(ZZ)=-YY$, it checks three joint properties of
+the pair at once. Each separate-site sign is lost. This tradeoff is
+central to Bell shadows \cite{ippoliti}.
+
+For example, take $\sigma=I/16$ and $\rho=(I+.30XIXI)/16$.
+They are .15 apart. Using only Bell measurements on $(1,2)$ and
+$(3,4)$, even after local changes of axes, gives identical records.
+Every nonidentity product in the measured basis acts on both
+members of each pair it touches. $XIXI$ acts on one member of each.
+It is orthogonal to all those products. Pairing $(1,3)$ reveals
+the change if that link exists. Separate $X$ readings on those
+sites also work. The difficulty is to choose a set of readings
+before knowing which product changed.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.94\linewidth]{figures/graph_choices.pdf}
+\caption{Each row is a fresh copy. A line joins two sites measured
+together. The center plan can omit a pair. The last plan can also
+change partners if the physical links allow it. The entire list
+can be compiled in advance.}\label{fig:graphs}
+\end{figure}
+\clearpage
+\subsection{When the informative direction is unknown}
+Write $r_P=\Tr(P\rho)$ and $s_P=\Tr(P\sigma)$ for the means of the
+$4^n-1$ nonidentity Pauli strings. Call the sites where $P$ differs
+from $I$ its \emph{support}, denoted by $S(P)$. Orthogonality of
+the Pauli matrices and Cauchy--Schwarz on the eigenvalues give
+\begin{equation}\label{eq:energy}
+ x=\sum_{P\ne I}(r_P-s_P)^2=d\Tr[(\rho-\sigma)^2]\ge 4D^2 .
+\end{equation}
+The $XIXI$ example concentrates the whole discrepancy in a single
+product. An equally consequential failure can be much harder to
+find. For $0\le k\le n$, consider
+\[
+ B=(X+Y+Z)/\sqrt3,\qquad
+ \rho_k=\frac{I+.30 B^{\otimes k}\otimes Z^{\otimes(n-k)}}{d}.
+\]
+Since $B^2=I$ and $\Tr B=0$, all these states have the same spectrum
+and distance .15 from $I/d$. They divide a squared change of .09 from $I/d$
+equally across $3^k$ products. A detector that singles out any one
+of those products sees a mean of just $.30/\sqrt{3^k}$.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.95\linewidth]{figures/pooled_failure.pdf}
+\caption{The individual checks shown here use independent runs. The rule keeps one sign per
+copy, with 240 fresh copies per product. It assigns $.025/(4^n-1)$
+to each binomial tail and rejects if any check fails. Independent
+binomial probabilities give 74.18\% detection for one five-qubit
+change and 5.19\% for the same change spread over 243 products.
+The null rejection probability is 4.33\%.}
+\end{figure}
+
+\subsection{From individual checks to a common decision}
+The same total discrepancy appears in each of these examples.
+A strategy that waits for one convincing signal can fail on almost
+every trial when the change is spread out. Liu and Acharya
+\cite{restricted} combine evidence across two-outcome measurements.
+Yu \cite{yu} pools observations shared by different settings in
+tomography. Classical shadows use distinct runs to estimate quadratic
+quantities \cite{shadows}. Other shallow circuits target specific
+quantities such as stabilizer fidelities \cite{shallow}.
+
+Our test combines all readings of the same product before estimating
+its squared change. It then adds the estimates across products.
+The next question is how many runs each measurement should receive.
+A run can answer several questions, a link can change which answers
+are available, and a noisy detector can make each answer less useful.
+These three effects enter the design below.

@@ -1,0 +1,113 @@
+\section{From a state vector to a testing problem}\label{app:notation}
+The appendices give precise assumptions, arguments and reproducibility
+details. Appendix~\ref{sec:limits} treats a finite menu of noisy
+measurements. Appendices~\ref{sec:graph}--\ref{sec:complete} specialize
+to a graph. To follow the processor calculation directly, start at
+Appendix~\ref{sec:parity}.
+
+\subsection{A matrix for both pure states and mixtures}
+Write the amplitudes of a pure state as a column $\ket{\psi}$ of length
+one. Its conjugate transpose is the row $\bra{\psi}$. The density matrix
+$\ket{\psi}\bra{\psi}$ is their outer product. A random choice of pure
+states is described by the weighted average of their density matrices.
+For the two preparations on page~\pageref{sec:pair}, the rows and columns
+are in the order $00,01,10,11$. We obtain
+\[
+  \Phi^+=\tfrac12\begin{pmatrix}1&0&0&1\\0&0&0&0\\0&0&0&0\\1&0&0&1\end{pmatrix},
+ \qquad
+  \rho_{\rm coin}=\tfrac12\begin{pmatrix}1&0&0&0\\0&0&0&0\\0&0&0&0\\0&0&0&1\end{pmatrix}.
+\]
+The diagonals explain why ordinary readout agrees. The entries in the two
+opposite corners explain why the $X$ correlations differ. The trace
+$\Tr$ adds the diagonal entries. A state matrix is positive semidefinite,
+meaning that its eigenvalues are nonnegative, and its trace is one.
+A full-rank state has strictly positive eigenvalues.
+
+\subsection{Trace distance and the worst miss probability}
+Let $d=2^n$. Each preparation supplies an independent copy of the
+same positive matrix $\rho$ of trace one. We have a classical
+description of the target $\sigma$. The distance
+\begin{equation}\label{eq:distance}
+ D(\rho,\sigma)=\tfrac12\|\rho-\sigma\|_1
+              =\max_{0\le E\le I}|\Tr E(\rho-\sigma)|
+\end{equation}
+is the largest probability difference in an ideal yes-or-no
+measurement. To see this, diagonalize $\rho-\sigma$ and take the
+projector onto its positive eigenvalues. Their sum equals half the
+sum of absolute eigenvalues since the difference has trace zero.
+
+We use \emph{identification} to mean deciding
+\[
+ H_0:\ \rho=\sigma \qquad\text{against}\qquad
+ H_1:\ \rho\in\mathcal A_\delta=\{\rho:D(\rho,\sigma)\ge\delta\}.
+\]
+We assume a nonempty alternative. States strictly inside the gap
+may receive either decision. Without a positive gap a sequence of
+alternatives can approach the null arbitrarily closely, and every
+finite experiment has continuous outcome probabilities. Passing
+the test therefore does not establish exact equality.
+
+For a legal experiment $M$ on $N$ copies and a possibly randomized
+rule $T$ with $T=1$ meaning rejection, define
+\begin{equation}\label{eq:minimax}
+ \beta_N^*(\delta,\alpha)=
+ \inf_{M,T:\ \Pr_{\sigma,M}(T=1)\le\alpha}
+ \ \sup_{\rho\in\mathcal A_\delta}\Pr_{\rho,M}(T=0).
+\end{equation}
+The inner supremum allows a different hard state for each design.
+The same state persists throughout a run. Unless stated otherwise
+the list of circuits and their counts is fixed before any data
+arrive. We allow arbitrary processing of the full classical record.
+No gate joins two copies.
+
+\clearpage
+\subsection{How a state becomes a list of correlations}
+The Pauli matrices and identity are
+\[
+ X=\begin{pmatrix}0&1\\1&0\end{pmatrix},\quad
+ Y=\begin{pmatrix}0&-i\\i&0\end{pmatrix},\quad
+ Z=\begin{pmatrix}1&0\\0&-1\end{pmatrix},\quad
+ I=\begin{pmatrix}1&0\\0&1\end{pmatrix}.
+\]
+Here $i^2=-1$. Juxtaposition across sites denotes a tensor product,
+so $XI=X\otimes I$. For example $X$ interchanges $\ket0$ and $\ket1$.
+The action of $XX$ interchanges $\ket{00}$ and $\ket{11}$, giving
+eigenvalue $+1$ on $\ket{\Phi^+}$ and $-1$ on $\ket{\Phi^-}$.
+The subspace with $ZZ=+1$ is spanned by those two vectors, so only
+$\Phi^+$ can give both signs $+1$ with certainty.
+
+The $4^n$ products form an orthogonal matrix basis with
+$\Tr(PQ)=d$ for equal products and zero otherwise. Consequently
+$\rho=d^{-1}\sum_P\Tr(P\rho)P$. The identity coefficient is one.
+The remaining coefficients are the observable mean signs.
+
+Write $r_P=\Tr(P\rho)$ and $s_P=\Tr(P\sigma)$ for the means of the
+$4^n-1$ nonidentity Pauli strings. Call the sites where $P$ differs
+from $I$ its \emph{support}, denoted by $S(P)$. Orthogonality of
+the Pauli matrices and Cauchy--Schwarz on the eigenvalues give
+\begin{equation}\label{eq:energy}
+ x=\sum_{P\ne I}(r_P-s_P)^2=d\Tr[(\rho-\sigma)^2]\ge 4D^2 .
+\end{equation}
+For the state $\rho=(I+.30XIXI)/16$ the eigenvalues of $\rho-I/16$
+are $\pm.30/16$ eight times each. This proves the distance is $.15$.
+The $XIXI$ example concentrates the whole discrepancy in a single
+product. An equally consequential failure can be much harder to
+find. For $0\le k\le n$, consider
+\[
+ B=(X+Y+Z)/\sqrt3,\qquad
+ \rho_k=\frac{I+.30 B^{\otimes k}\otimes Z^{\otimes(n-k)}}{d}.
+\]
+Since $B^2=I$ and $\Tr B=0$, all these states have the same spectrum
+and distance .15 from $I/d$. They divide a squared change of .09 from $I/d$
+equally across $3^k$ products. A detector that singles out any one
+of those products sees a mean of just $.30/\sqrt{3^k}$.
+
+The left panel in Section~\ref{sec:bell} uses $n=5$ and $k=0,\ldots,5$.
+The right panel compares $k=0$ and $k=n$ for $1\le n\le5$.
+Each changed sign has probability $(1+.30/\sqrt{3^k})/2$ of
+being $+1$. An unchanged sign is fair. For each product let $a_P$ be
+the probability that its binomial count lies between the two rejection
+tails. Independence of the lists gives rejection probability
+$1-\prod_{P\ne I}a_P$. This calculation describes the individual
+checks only. The combined estimator in Appendix~\ref{app:upper}
+uses shared records.

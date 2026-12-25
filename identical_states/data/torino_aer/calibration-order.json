@@ -1,0 +1,422 @@
+[
+  {
+    "pair": "12-18",
+    "axis": "X",
+    "label": 0,
+    "shots": 2048,
+    "repeat": 0
+  },
+  {
+    "pair": "80-92",
+    "axis": "X",
+    "label": 1,
+    "shots": 2048,
+    "repeat": 0
+  },
+  {
+    "pair": "87-88",
+    "axis": "Z",
+    "label": 1,
+    "shots": 2048,
+    "repeat": 0
+  },
+  {
+    "pair": "12-18",
+    "axis": "X",
+    "label": 1,
+    "shots": 2048,
+    "repeat": 0
+  },
+  {
+    "pair": "80-92",
+    "axis": "Z",
+    "label": 1,
+    "shots": 2048,
+    "repeat": 0
+  },
+  {
+    "pair": "80-92",
+    "axis": "X",
+    "label": 0,
+    "shots": 2048,
+    "repeat": 0
+  },
+  {
+    "pair": "12-18",
+    "axis": "Z",
+    "label": 1,
+    "shots": 2048,
+    "repeat": 0
+  },
+  {
+    "pair": "80-92",
+    "axis": "Z",
+    "label": 0,
+    "shots": 2048,
+    "repeat": 0
+  },
+  {
+    "pair": "87-88",
+    "axis": "X",
+    "label": 1,
+    "shots": 2048,
+    "repeat": 0
+  },
+  {
+    "pair": "87-88",
+    "axis": "Z",
+    "label": 0,
+    "shots": 2048,
+    "repeat": 0
+  },
+  {
+    "pair": "87-88",
+    "axis": "X",
+    "label": 0,
+    "shots": 2048,
+    "repeat": 0
+  },
+  {
+    "pair": "12-18",
+    "axis": "Z",
+    "label": 0,
+    "shots": 2048,
+    "repeat": 0
+  },
+  {
+    "pair": "80-92",
+    "axis": "X",
+    "label": 0,
+    "shots": 2048,
+    "repeat": 1
+  },
+  {
+    "pair": "12-18",
+    "axis": "Z",
+    "label": 0,
+    "shots": 2048,
+    "repeat": 1
+  },
+  {
+    "pair": "87-88",
+    "axis": "X",
+    "label": 0,
+    "shots": 2048,
+    "repeat": 1
+  },
+  {
+    "pair": "87-88",
+    "axis": "Z",
+    "label": 0,
+    "shots": 2048,
+    "repeat": 1
+  },
+  {
+    "pair": "12-18",
+    "axis": "Z",
+    "label": 1,
+    "shots": 2048,
+    "repeat": 1
+  },
+  {
+    "pair": "87-88",
+    "axis": "X",
+    "label": 1,
+    "shots": 2048,
+    "repeat": 1
+  },
+  {
+    "pair": "12-18",
+    "axis": "X",
+    "label": 1,
+    "shots": 2048,
+    "repeat": 1
+  },
+  {
+    "pair": "80-92",
+    "axis": "Z",
+    "label": 0,
+    "shots": 2048,
+    "repeat": 1
+  },
+  {
+    "pair": "87-88",
+    "axis": "Z",
+    "label": 1,
+    "shots": 2048,
+    "repeat": 1
+  },
+  {
+    "pair": "80-92",
+    "axis": "Z",
+    "label": 1,
+    "shots": 2048,
+    "repeat": 1
+  },
+  {
+    "pair": "80-92",
+    "axis": "X",
+    "label": 1,
+    "shots": 2048,
+    "repeat": 1
+  },
+  {
+    "pair": "12-18",
+    "axis": "X",
+    "label": 0,
+    "shots": 2048,
+    "repeat": 1
+  },
+  {
+    "pair": "87-88",
+    "axis": "Z",
+    "label": 1,
+    "shots": 2048,
+    "repeat": 2
+  },
+  {
+    "pair": "80-92",
+    "axis": "Z",
+    "label": 1,
+    "shots": 2048,
+    "repeat": 2
+  },
+  {
+    "pair": "12-18",
+    "axis": "X",
+    "label": 0,
+    "shots": 2048,
+    "repeat": 2
+  },
+  {
+    "pair": "87-88",
+    "axis": "X",
+    "label": 0,
+    "shots": 2048,
+    "repeat": 2
+  },
+  {
+    "pair": "12-18",
+    "axis": "X",
+    "label": 1,
+    "shots": 2048,
+    "repeat": 2
+  },
+  {
+    "pair": "12-18",
+    "axis": "Z",
+    "label": 1,
+    "shots": 2048,
+    "repeat": 2
+  },
+  {
+    "pair": "87-88",
+    "axis": "X",
+    "label": 1,
+    "shots": 2048,
+    "repeat": 2
+  },
+  {
+    "pair": "80-92",
+    "axis": "X",
+    "label": 0,
+    "shots": 2048,
+    "repeat": 2
+  },
+  {
+    "pair": "80-92",
+    "axis": "Z",
+    "label": 0,
+    "shots": 2048,
+    "repeat": 2
+  },
+  {
+    "pair": "80-92",
+    "axis": "X",
+    "label": 1,
+    "shots": 2048,
+    "repeat": 2
+  },
+  {
+    "pair": "87-88",
+    "axis": "Z",
+    "label": 0,
+    "shots": 2048,
+    "repeat": 2
+  },
+  {
+    "pair": "12-18",
+    "axis": "Z",
+    "label": 0,
+    "shots": 2048,
+    "repeat": 2
+  },
+  {
+    "pair": "12-18",
+    "axis": "Z",
+    "label": 1,
+    "shots": 2048,
+    "repeat": 3
+  },
+  {
+    "pair": "87-88",
+    "axis": "X",
+    "label": 0,
+    "shots": 2048,
+    "repeat": 3
+  },
+  {
+    "pair": "12-18",
+    "axis": "Z",
+    "label": 0,
+    "shots": 2048,
+    "repeat": 3
+  },
+  {
+    "pair": "87-88",
+    "axis": "Z",
+    "label": 0,
+    "shots": 2048,
+    "repeat": 3
+  },
+  {
+    "pair": "87-88",
+    "axis": "X",
+    "label": 1,
+    "shots": 2048,
+    "repeat": 3
+  },
+  {
+    "pair": "80-92",
+    "axis": "X",
+    "label": 1,
+    "shots": 2048,
+    "repeat": 3
+  },
+  {
+    "pair": "80-92",
+    "axis": "X",
+    "label": 0,
+    "shots": 2048,
+    "repeat": 3
+  },
+  {
+    "pair": "87-88",
+    "axis": "Z",
+    "label": 1,
+    "shots": 2048,
+    "repeat": 3
+  },
+  {
+    "pair": "80-92",
+    "axis": "Z",
+    "label": 0,
+    "shots": 2048,
+    "repeat": 3
+  },
+  {
+    "pair": "12-18",
+    "axis": "X",
+    "label": 0,
+    "shots": 2048,
+    "repeat": 3
+  },
+  {
+    "pair": "12-18",
+    "axis": "X",
+    "label": 1,
+    "shots": 2048,
+    "repeat": 3
+  },
+  {
+    "pair": "80-92",
+    "axis": "Z",
+    "label": 1,
+    "shots": 2048,
+    "repeat": 3
+  },
+  {
+    "pair": "12-18",
+    "axis": "Z",
+    "label": 1,
+    "shots": 2048,
+    "repeat": 4
+  },
+  {
+    "pair": "80-92",
+    "axis": "X",
+    "label": 0,
+    "shots": 2048,
+    "repeat": 4
+  },
+  {
+    "pair": "87-88",
+    "axis": "Z",
+    "label": 0,
+    "shots": 2048,
+    "repeat": 4
+  },
+  {
+    "pair": "87-88",
+    "axis": "Z",
+    "label": 1,
+    "shots": 2048,
+    "repeat": 4
+  },
+  {
+    "pair": "80-92",
+    "axis": "Z",
+    "label": 1,
+    "shots": 2048,
+    "repeat": 4
+  },
+  {
+    "pair": "12-18",
+    "axis": "X",
+    "label": 0,
+    "shots": 2048,
+    "repeat": 4
+  },
+  {
+    "pair": "87-88",
+    "axis": "X",
+    "label": 1,
+    "shots": 2048,
+    "repeat": 4
+  },
+  {
+    "pair": "80-92",
+    "axis": "X",
+    "label": 1,
+    "shots": 2048,
+    "repeat": 4
+  },
+  {
+    "pair": "80-92",
+    "axis": "Z",
+    "label": 0,
+    "shots": 2048,
+    "repeat": 4
+  },
+  {
+    "pair": "12-18",
+    "axis": "Z",
+    "label": 0,
+    "shots": 2048,
+    "repeat": 4
+  },
+  {
+    "pair": "12-18",
+    "axis": "X",
+    "label": 1,
+    "shots": 2048,
+    "repeat": 4
+  },
+  {
+    "pair": "87-88",
+    "axis": "X",
+    "label": 0,
+    "shots": 2048,
+    "repeat": 4
+  }
+]

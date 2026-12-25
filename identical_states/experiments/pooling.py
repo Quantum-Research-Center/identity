@@ -20,7 +20,8 @@ AX = "IXYZ"
 CAL, TEST, CHUNK = 3999, 2000, 96
 CHIPS = ("sherbrooke", "torino")
 RANKS = ("low", "middle", "high")
-METHODS = ("peak", "within", "split", "all_pairs", "combined")
+SCORES = ("peak", "within", "split", "all_pairs", "within_pairs")
+METHODS = SCORES + ("combined",)
 
 
 @lru_cache(None)
@@ -88,6 +89,9 @@ class Design:
             self.reps = np.bincount(self.ids)
             self.within_weights = 1/(self.reps[self.ids]*self.visibility[self.ids]**2 *
                                     np.repeat(self.count.astype(float)**2, self.d-1))
+            self.local_count = 2*np.repeat(self.count, self.d-1)
+            self.pair_weights = 1/(self.reps[self.ids]*self.visibility[self.ids]**2 *
+                                    self.local_count*(self.local_count-1))
         self.V = np.linalg.norm(1/(2*self.m*self.visibility**2))
         self.std = np.sqrt(np.sum(2/(2*self.m*(2*self.m-1)*self.visibility**4)))
         assert self.count.min() >= 1 and 2*sum(self.count) == self.budget
@@ -131,7 +135,15 @@ class Design:
             # Sum products of distinct shots after subtracting the null mean.
             diag = 2*self.m*(1+t*t) - 2*t*(x+y)
             all_pairs = (((u+v)**2-diag)/(2*self.m*(2*self.m-1)*self.visibility**2)).sum(axis=1)
-            out.append(np.column_stack((peak, within, split, all_pairs)))
+            if self.parity:
+                within_pairs = all_pairs
+            else:
+                # Use every distinct pair within each setting, then average
+                # across settings. This isolates the effect of pooling.
+                local = a+b
+                local_diag = self.local_count*(1+t[self.ids]**2)-2*t[self.ids]*local
+                within_pairs = ((local-2*shift)**2-local_diag) @ self.pair_weights
+            out.append(np.column_stack((peak, within, split, all_pairs, within_pairs)))
         return np.vstack(out)
 
 
@@ -213,9 +225,10 @@ def job(arg):
                    V=D.V, optimum=D.limit, null_sd_mixed=D.std, mean_energy=np.mean(scores[:,3]),
                    expected_energy=np.sum((alt-target)**2), sd_energy=np.std(scores[:,3], ddof=1),
                    **dict(zip(METHODS, reject.mean(axis=0))),
-                   **dict(zip(("cut_"+k for k in METHODS[:4]), levels)),
+                   **dict(zip(("cut_"+k for k in SCORES), levels)),
                    peak025=joint[0], energy025=joint[3],
-                   paired_se=np.std(reject[:,3].astype(float)-reject[:,1],ddof=1)/np.sqrt(TEST))
+                   paired_se=np.std(reject[:,3].astype(float)-reject[:,1],ddof=1)/np.sqrt(TEST),
+                   pooling_se=np.std(reject[:,3].astype(float)-reject[:,4],ddof=1)/np.sqrt(TEST))
         rows.append(row)
     print(index, cfg["profile"], cfg["plan"], n, cfg["chip"], cfg["placement"], cfg["route"],
           round(rows[-1]["all_pairs"], 3), flush=True)

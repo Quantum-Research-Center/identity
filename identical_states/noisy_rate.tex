@@ -1,0 +1,118 @@
+\clearpage
+\section{The best decay rate on a noisy graph}\label{sec:localgraph}
+\subsection{A different design problem on the same hardware}
+For a fixed register size, return to \eqref{eq:local}. At $\sigma=I/d$
+we obtain an exact linear program using the same columns $v_M(S)$ as
+in the copy bound. Let $\mathcal E_\delta(G)$ be the best fixed-list
+exponent over the measurements in \eqref{eq:effects}.
+
+\begin{limitresult}[The weakest direction]
+For positive site and edge gains,
+\begin{equation}\label{eq:lambda}
+ \lim_{\delta\downarrow0}\frac{\mathcal E_\delta(G)}{2\delta^2}
+   =\Lambda_G
+   =\max_w\min_{S\ne\varnothing}\sum_M w_M v_M(S)
+   =\min_\pi\max_M\sum_{S\ne\varnothing}\pi_S v_M(S).
+\end{equation}
+The two distributions range over matchings and nonempty supports,
+respectively. The schedule uses uniform rotations within each chosen
+matching. General measurements on the allowed blocks cannot improve
+this leading constant.
+\end{limitresult}
+
+\begin{proof}
+For a traceless direction $H$ of trace norm one write
+$z_P=\Tr(PH)$. The uniform rotations and recorded signs of
+Appendix~\ref{sec:graph} give quadratic information
+$\sum_P h_{S(P)}z_P^2$. Indeed, under $I/d$ distinct measured
+signs are orthogonal and each compatible component is attenuated
+by its gain. Now $\sum_P z_P^2=d\Tr H^2\ge1$. Equality, with all
+weight on any chosen nonidentity product $P$, is attained by
+$H=P/d$. Thus the least information equals the smallest $h_S$.
+The last equality of \eqref{eq:lambda} is linear programming duality.
+
+For the converse choose a minimizing $\pi$ and draw a support from
+it, then one of the $3^{|S|}$ words on it uniformly. In the notation
+of Appendix~\ref{app:lower}, the average information of these
+directions for one detector is
+\[
+  \sum_y p_y^0\sum_{S\ne\varnothing}\frac{\pi_S}{3^{|S|}}
+             \sum_{P:S(P)=S}a_y(P)^2 .
+\]
+The block calculation in Appendix~\ref{app:lower} bounds this by
+$\max_M\sum_S\pi_S v_M(S)=\Lambda_G$, for each allowed detector.
+It therefore bounds the average for every list. Some word has at
+most that information. For $\rho=(I+2\delta P)/d$, every outcome
+likelihood ratio lies in $[1-2\delta,1+2\delta]$. The Taylor
+remainder per trial is uniformly $O(\delta^3)$ and the log ratios
+have bounded variance. The likelihood converse in
+Appendix~\ref{sec:stein} therefore applies even to changing menus,
+taking a subsequence with the same hard word. This proves the bound.
+\end{proof}
+
+For a known single product, the lab could spend every shot on that
+one direction. The distribution $\pi$ certifies why a test required
+to cover all directions cannot do so. The limit takes $N$ to infinity
+first, then $\delta$ to zero, with $n$ fixed throughout.
+
+\clearpage
+\subsection{When is changing partners unnecessary?}
+Assume every site has gain $\eta$ and every edge has gain $\gamma$.
+Put $s=\eta^2/3$ and $a=3\gamma^2$. For a graph with maximum matching
+size $k$ and minimum vertex cover size $k$,
+\begin{equation}\label{eq:bipartite}
+  \Lambda_G=
+  \begin{cases}
+    s^n,&a\le1,\\
+    s^{n-2k}\big[a s^2/(1+(a-1)s)\big]^k,&a>1 .
+  \end{cases}
+\end{equation}
+A vertex cover meets every edge. By K\H{o}nig's theorem the two
+sizes agree on any bipartite graph, in particular on paths and
+trees. The result applies even if the chip has many competing
+maximum matchings.
+
+\begin{proof}
+For $a\le1$ no pair increases any entry of the separate-site
+column. For $a>1$ take one maximum matching. On each of its edges
+independently measure a Bell basis on a fraction
+$p=(1-s)/(1+(a-1)s)$ of runs. This equalizes the single-site value
+$s(1-p)$ and the two-site value $s^2[1+(a-1)p]$. Their common
+value is $a s^2/(1+(a-1)s)$. Multiplication over the blocks gives
+the lower bound in \eqref{eq:bipartite}.
+
+For an upper bound choose a cover $C$ of size $k$. Include every
+site outside $C$ in a random support and each site of $C$ independently
+with probability $1/(1+(a-1)s)$. The support is nonempty for
+$n\ge1$. Its mean separate-site value $\E s^{|S|}$ equals the
+right side of \eqref{eq:bipartite}. Weighting this distribution by
+$s^{|S|}$ and renormalizing preserves independence and changes
+the inclusion probability in $C$ to $q=1/a$.
+
+Relative to separate readings, a matched edge contributes a factor
+$1,0,a$ according as zero, one or two endpoints belong to $S$.
+Under the reweighted law its expectation is $aq=1$ for an edge
+crossing the cover and $(1-q)^2+a q^2\le1$ inside the cover.
+No edge lies wholly outside. The factors for a matching are
+independent. Thus every matching has expected value at most the
+separate-site average under the original distribution. This is
+the dual certificate in \eqref{eq:lambda}.
+\end{proof}
+
+\textbf{Two thresholds on the same chip.}
+For ideal sites, the rate improves when $\gamma>1/\sqrt3$.
+By \eqref{eq:threshold}, minimizing the fixed-error cost factor
+$W_G$ uses no pairs for $\gamma\le\sqrt{29}/9$. Thus for
+$.57735\ldots<\gamma\le .59835\ldots$ a useful link for one
+objective can be dispensable for the other. The rates and the
+copy bounds concern different limits. The threshold for $W_G$
+does not assert a sharp transition in the exact finite-$N$ power.
+
+For a concrete example take a path with $n=2k$, ideal sites and
+$\gamma=.59$. Then $a=1.0443$. Each pair raises the weakest
+information relative to separate sites by $3a/(2+a)$, while the
+$W$ criterion chooses separate sites. The ratio of the two local
+rates is $[3a/(2+a)]^k$. A modest discrepancy on two sites can
+therefore grow exponentially with the number of disjoint pairs.
+This compares the local coefficients after taking the small-gap
+limit separately at each size.

@@ -1,0 +1,332 @@
+\clearpage
+\section{A finite test with uncertain calibration}\label{sec:parity}
+\subsection{A family we can check with processor records}
+A general minimax theorem leaves an experimental question. Can we
+prove that a particular integer budget suffices and that even one
+fewer copy fails? We address this for a family of preparations and
+measurements for which repeated IBM records are available.
+
+Let $\Phi^+$ and $\Psi^-$ denote projectors onto
+$(\ket{00}+\ket{11})/\sqrt2$ and $(\ket{01}-\ket{10})/\sqrt2$.
+Consider
+\[
+ \sigma=\Phi^+,\qquad \rho_t=(1-t)\Phi^++t\Psi^-,
+ \qquad H_0:t=0,\quad H_1:\delta\le t\le1 .
+\]
+Orthogonality gives $D(\rho_t,\sigma)=t$. On each copy choose an
+axis $j=X$ or $Z$, measure both sites along that axis and keep the
+bit reporting whether their signs differ. Both axes separate the
+ideal endpoints. A $YY$ parity alone would give the same answer
+for both. The parity restriction is deliberate. Other records can
+carry more information in an asymmetric instrument.
+
+At a fixed physical pair let $a_j$ and $b_j$ be the probabilities
+of disagreement for the two endpoint preparations. Under a stable
+response the probability for a candidate is
+\begin{equation}\label{eq:parity}
+ r_j(t)=(1-t)a_j+t b_j,\qquad
+ a_j\in[a_j^-,a_j^+],\quad b_j\in[b_j^-,b_j^+].
+\end{equation}
+The intervals form a Cartesian product across endpoints and axes.
+Assume $0<a_j^-\le a_j^+<b_j^-\le b_j^+<1$.
+We require a single test valid for every calibration in this set.
+If only the commands that generated the endpoints are known, $t$
+is their mixing fraction. Interpreting it as the distance of a
+physical input requires the stated state model at the input boundary.
+
+\subsection{How much error can the calibration conceal?}
+The largest null probability is $u_j=a_j^+$. The smallest
+alternative probability is $l_j=(1-\delta)a_j^-+\delta b_j^-$.
+Consequently the exact indistinguishable range is
+\begin{equation}\label{eq:floor}
+ 0\le\delta\le\delta_0,\qquad
+ \delta_0=\min_j\frac{a_j^+-a_j^-}{b_j^--a_j^-}.
+\end{equation}
+Indeed, throughout this range choose $t=\delta$ and the lower
+endpoints under the alternative. Its vector $(l_j)_j$ is also a
+legal null vector. Above this range some axis separates the two
+intervals and repeated trials suffice. This floor describes the
+specified uncertainty set with no new probes. A tighter calibration
+changes the floor.
+
+\clearpage
+\subsection{Certifying an optimal strategy, even against switching}
+Take an informative axis $j$ with $u_j<l_j$. On $N$ copies let
+$K$ be its disagreement count. For $u<l$, define $B_N(u,l)$ by
+choosing $k$ and $0\le r\le1$ such that
+\begin{align*}
+  \Pr_u(K>k)+r\Pr_u(K=k)&=\alpha,\\
+  B_N(u,l)&=\Pr_l(K>k)+r\Pr_l(K=k),
+  \qquad K\sim\operatorname{Bin}(N,\cdot).
+\end{align*}
+Reject above $k$ and use a coin of probability $r$ at equality.
+The binomial likelihood ratio increases with $K$, so moving any
+rejection probability from a lower ratio to a higher one until
+the size is exhausted gives this most powerful rule. Monotonicity
+makes $u_j,l_j$ its worst cases. Thus $B_N(u_j,l_j)$ is the exact
+robust power when restricted to this one axis.
+
+For the converse fix the least favorable simple pair of laws
+$(u_j,l_j)$ at each informative axis. For an uninformative axis
+take $(l_j,l_j)$ instead. All are feasible simultaneously under
+the null and under the alternative $t=\delta$, respectively.
+Call the resulting pairs $(p_j,q_j)$.
+
+\begin{result}[A finite budget certificate]
+Suppose $0<u<l<1$ and for each $j$ there are $c_j,d_j\in[0,1]$
+satisfying
+\begin{equation}\label{eq:garble}
+  p_j=(1-u)c_j+u d_j,\qquad q_j=(1-l)c_j+l d_j .
+\end{equation}
+Then even an adaptive choice of the two axes gives worst-case
+power at most $B_N(u,l)$. If a legal axis attains .90 at $N$
+and $B_{N-1}(u,l)<.90$, its budget is minimal.
+\end{result}
+\begin{proof}
+Give the tester a hypothetical stronger binary instrument with
+probabilities $u,l$. When the tester requests axis $j$, use one
+fresh instrument reading. Report disagreement with probability
+$c_j$ after zero and $d_j$ after one. Equation~\eqref{eq:garble}
+reproduces its exact law in both cases, including after any history.
+This is the simulation direction of Blackwell's comparison of
+experiments \cite{blackwell}. A test on the simulated transcript
+cannot beat the optimal rule for the $N$ original instrument bits.
+An extra bit can always be ignored, which gives the budget claim.
+\end{proof}
+
+Use a real axis for $(u,l)$ when possible. Otherwise
+$u=\min_j p_j$ and $l=\max_j q_j$ work whenever some axis separates.
+Indeed the line through $(u,p_j),(l,q_j)$ has slope in $[0,1]$,
+is nonnegative at zero and at most one at one. A narrow gap
+between this upper bound and a feasible test can settle an integer
+budget even if neither axis simulates the other.
+
+\clearpage
+\section{Study I. Reanalysis of IBM Torino measurements}\label{sec:qpu}
+\subsection{What the processor actually measured}
+We used the published counts of Pal and colleagues \cite{pal}.
+The two files for $\Phi^+$ on 19 October 2025 and $\Psi^-$ on
+8 November 2025 share three Torino pairs. We retained all $XX$
+and $ZZ$ records on those pairs. Each of the twelve combinations
+of pair, axis and endpoint has five repeats of 2,048 shots.
+We reduced each record to the count of $01$ plus $10$. The pairs
+are direct edges in the archived graph in Appendix~\ref{sec:torgraph}.
+We did not submit these jobs or generate mixed-state shots on the
+processor.
+
+For each combination, repeats 0--2 supply 6,144 calibration samples.
+We used two-sided exact binomial intervals with tail probability
+$.05/24$. Under stationary independent trials the twelve intervals
+jointly cover with probability at least .95 by the union bound.
+The .05 false alarm and .90 detection requirements apply within
+the resulting rectangle. Calibration coverage is a separate
+statement. We analyzed each pair separately, with $t\ge .15$.
+
+\begin{center}\small
+\captionof{table}{Minimum candidate counts under the fitted rectangles.
+The floor is the smallest detectable gap boundary from \eqref{eq:floor}.
+The final columns give a power upper bound one copy below the optimum
+and an attained lower bound at it. Calibration copies are excluded.}
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Sites & Floor & $XX$ & $ZZ$ & Best $N$ & At $N-1$ & At $N$\\\midrule
+12,18 & .0151 & 47 & 48 & 47 & .8948 & .9012\\
+80,92 & .0156 & 52 & 50 & 50 & .8967 & .9013\\
+87,88 & .0302 & 139 & 253 & 139 & .8988 & .9014\\\bottomrule
+\end{tabular}
+\end{center}
+
+For sites 80,92 the $Z$ instrument simulates $X$ in the worst
+case with $(c,d)=(.00393,.99531)$. For 87,88 the $X$ instrument
+simulates $Z$ with $(.07006,.86799)$. For 12,18 neither simulation
+is exact. The hypothetical pair $(.041356,.162252)$ suffices
+for the lower bound. All calculations used unrounded endpoints.
+On 87,88 the rule rejects above 24 disagreements and rejects with
+probability .191 at exactly 24. Treating the estimated endpoint
+probabilities as exact would instead suggest 88 copies for $XX$.
+The 139-copy figure pays for the stated uncertainty.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.99\linewidth]{figures/graph_parity.pdf}
+\caption{Exact binomial power at the least favorable fitted probabilities.
+Dots mark the first budget reaching .90 for each axis. The curves
+are predictions derived from calibration. The horizontal scales differ.}
+\end{figure}
+
+\clearpage
+\subsection{Do the remaining records support the prediction?}
+We froze the axis, threshold and coin using the first three repeats
+only. The remaining two give 4,096 shots per endpoint and axis.
+To evaluate a test of size $N$ without treating resampled trials as
+fresh measurements, draw $J\sim\operatorname{Bin}(N,t)$ and select
+$J$ distinct records from the second endpoint and $N-J$ from the
+first. With $K_i$ disagreements in bank $i$ of size $m_i$, the
+conditional distribution of the count is the sum of independent
+draws
+\[
+ \operatorname{Hypergeom}(m_0,K_0,N-J)
+ +\operatorname{Hypergeom}(m_1,K_1,J).
+\]
+We evaluated the rejection probability exactly by summing over
+$J$ and both counts. This is a retrospective replay. We inspected
+the public dataset before defining the analysis. The split provides
+an internal check and is not a prospectively blinded replication.
+
+\begin{center}\small
+\captionof{table}{Rejection rates in percent. Parentheses give simultaneous
+95\% bounds on the underlying independent-shot rates, conditional on the
+chosen rules, using a new set of twelve binomial intervals from the
+remaining records. The point estimates average draws without replacement.}
+\begin{tabular}{@{}llrr@{}}\toprule
+Sites & Axis & Correct label & 15\% mixture\\\midrule
+12,18 & $XX$ & 4.43 (1.99--9.19) & 93.47 (91.31--95.27)\\
+80,92 & $ZZ$ & 2.45 (0.98--5.24) & 92.04 (89.62--94.12)\\
+87,88 & $XX$ & 1.30 (0.30--5.31) & 93.88 (87.50--97.31)\\\bottomrule
+\end{tabular}
+\end{center}
+For the interval calculation we inserted both lower, then both
+upper endpoint bounds into \eqref{eq:parity} and evaluated the
+monotone rejection probability with fixed threshold and coin.
+All three point estimates meet both design targets. Every upper
+false alarm bound exceeds 5\%, so these records alone cannot
+verify that requirement. The dates differ by twenty days.
+A change in preparation quality or detector response is confounded
+with the change of label. There is no independent calibration of
+the physical input states in these counts.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.99\linewidth]{figures/graph_repeats.pdf}
+\caption{Measured parity errors in the public IBM Torino records
+\cite{pal} on the selected axes. Each point is a fraction of 2,048
+shots. At left an unexpected result is disagreement, at right it
+is agreement. Shading marks repeats excluded from fitting. Lines
+connect repeat labels and do not imply a continuous time series.}
+\end{figure}
+
+\clearpage
+\subsection{A fresh reference and a check for instability}
+The budgets in Table~1 count candidate copies once the calibration
+is available. What if a trusted reference is measured alongside
+the candidate? Section~\ref{sec:matched} motivates a balanced
+design. Here we analyze its finite behavior directly, since the
+pure Bell endpoint lies outside that local theorem.
+
+Use $m$ reference and $m$ candidate shots on the selected axis.
+Under equality, assume independent trials with a common, unknown
+probability of disagreement. Conditional on $s$ total disagreements
+in the two samples, their number in the candidate has law
+$\operatorname{Hypergeom}(2m,s,m)$. Reject in the upper 5\% of
+this distribution, randomizing at the boundary. The conditional
+false alarm probability is exactly 5\% for every $s$. Hence the
+baseline need not be estimated to control false alarms under these
+assumptions.
+
+The probability of rejection increases with the candidate count
+and decreases with the reference count. To see this, add one
+marked position to a uniformly drawn set of $s$ marked positions.
+The candidate count increases by zero or one. Thus a randomized
+upper-tail value, using the same auxiliary uniform number, cannot
+increase when both $s$ and the candidate count rise by one, and
+cannot decrease when only $s$ rises. Consequently a conservative
+power bound follows by using disagreement probability $u_j$ for
+the reference and $l_j$ for the candidate, then summing the rule
+against the two binomial laws. At 300 shots per arm, the lower
+bounds are 99.97\%, 99.97\% and 91.67\% in the order of Table~1.
+
+\begin{center}\small
+\captionof{table}{Separate repeats of the same nominal $\Phi^+$
+preparation. Each repeat has 2,048 shots. Replay uses 300 distinct
+records from each repeat. The last column compares the two entire
+counts by a two-sided Fisher exact test.}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Sites & Repeat 3 & Repeat 4 & Null replay & $p$ value\\\midrule
+12,18 & 72 & 94 & 14.29\% & .096\\
+80,92 & 82 & 74 & 2.07\% & .568\\
+87,88 & 213 & 249 & 14.76\% & .084\\\bottomrule
+\end{tabular}
+\end{center}
+
+These estimates condition on the actual two banks. They differ
+from the unconditional 5\% even under sampling variation. Resampling
+cannot turn these two repeats into independent replications. The
+differences warrant checking stability in a new experiment, and do
+not establish drift. This comparison uses the same records as
+Table~2 with a different rule and allocation.
+
+\subsection{A separate prospective protocol}
+The accompanying \texttt{ibm\_identity.py} compiles both preparations
+on specified physical edges with routing disabled. It randomizes
+the submitted circuit order within blocks. A second job uses the
+frozen test in fresh trials. For each trial it draws the number of
+alternate labels from a binomial law, groups identical circuits,
+then hides the labels and scores the pooled disagreements. This
+requires stability within the grouped execution. A real replication
+should record job times, check drift by block and repeat across
+calibration cycles \cite{pal,sampler}. We exercised the protocol
+locally as described next.
+
+\clearpage
+\subsection{A controlled run with noise in the preparation circuit}
+To check the complete two-stage procedure, we ran Qiskit Aer
+with the FakeTorino backend dated 26 February 2025 \cite{ibm}.
+The simulator includes the noisy preparation instructions, basis
+rotations and readout. A barrier separates preparation from analysis.
+The first stage executes 60 circuits with 2,048 shots each.
+Each axis and label receives the same allocation. Three repeats
+set the test as above. The other two are reserved for diagnostics.
+
+\begin{figure}[htbp]\centering
+\begin{minipage}{.50\linewidth}
+\[
+\Qcircuit @C=.85em @R=1em {
+ \lstick{\ket0}&\gate H&\ctrl{1}&\gate{Z^b}&\gate{R_j}&\meter\\
+ \lstick{\ket0}&\qw&\targ&\gate{X^b}&\gate{R_j}&\meter
+}
+\]
+\end{minipage}\hfill
+\begin{minipage}{.47\linewidth}\small
+The command $b=0$ prepares $\Phi^+$ and $b=1$ prepares $\Psi^-$
+up to phase in the ideal circuit. Use $R_X=H$ or $R_Z=I$.
+The score keeps the exclusive OR of the two measured bits.
+\end{minipage}
+\caption{Circuit for the new protocol. The label controls preparation
+only. This circuit specifies our simulation and planned hardware
+test. It does not reconstruct the original authors' compilation.}
+\end{figure}
+
+The second stage uses 512 independent trials for each pair at
+each of $t=0,.15$, totaling 336,896 new shots. Each trial has a
+fresh draw of labels and an independent threshold coin. No shot
+from the first stage enters the decisions. The table gives intervals
+from exact binomial inversion with error probability $.05/6$ per
+rate, covering the six validation rates simultaneously.
+
+\begin{center}\small
+\captionof{table}{Complete circuit simulation. The bracket on $N$ gives
+the necessary and sufficient budgets from Section~\ref{sec:parity}.
+We ran the upper budget with $XX$ on each pair. Rates are percentages.}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Sites & Budget bracket & False alarm & Detection\\\midrule
+12,18 & 206--222 & 1.95 (0.71--4.19) & 96.48 (93.75--98.27)\\
+80,92 & 44--45 & 2.73 (1.20--5.24) & 92.58 (88.99--95.31)\\
+87,88 & 62--62 & 1.76 (0.60--3.92) & 91.41 (87.62--94.36)\\\bottomrule
+\end{tabular}
+\end{center}
+
+The simulator assigns its largest sufficient budget to sites
+12,18, the pair with the smallest one in the processor records.
+The ranking matters if a user is free to choose where to prepare
+a state. It gives no permission to move an existing unknown
+register for free. The older snapshot, the physical dates and the
+compilations are different. We cannot attribute the reversal to
+a particular gate. A new experiment needs its own calibration.
+
+In the February model the readout error probabilities on sites
+12 and 18 were .1458 and .0083. On 80 and 92 they were .0229 and
+.0090, and on 87 and 88 they were .0063 and .0464. The reported
+CZ error on each of these edges was below .0033. A good connection
+alone does not ensure a reliable parity measurement.
+
+These tests concern a single mixture parameter. Even perfect
+$XX$ and $ZZ$ parities can miss changes between general mixed
+states. We now return to unknown directions, where every Pauli
+product may matter.

@@ -63,9 +63,9 @@ of $\rho-\sigma$. Every state at distance at least $\delta$ contributes
 at least $4\delta^2$ to $x$. The quantity $x$ can be useful for testing
 without being a precise measure of trace distance.
 
-A setting $b$ lists one axis per qubit. Write $P\preceq b$ when the
+One measurement setting $b$ lists one axis per qubit. Write $P\preceq b$ when the
 axes match wherever $P$ acts. Let $m_P$ be the number of independent
-runs compatible with $P$. Assume the measured product $Y_{iP}=\pm1$
+runs compatible with $P$. Assume the measured product $Y_{jP}=\pm1$
 has mean $g_P r_P$, with known positive attenuation $g_P$ independent
 of which compatible setting was used. For independent symmetric sign
 errors of probability $e_{ia}$ at site $i$ on axis $a$, the local
@@ -77,14 +77,14 @@ This assumption concerns the detector. The state can be entangled.
 Section~\ref{sec:paths} explains how we handle asymmetric readout.
 
 \subsection{Why multiply different runs?}
-For a compatible shot define $Z_{iP}=Y_{iP}/g_P-s_P$. Its mean is the
+For a compatible shot define $Z_{jP}=Y_{jP}/g_P-s_P$. Its mean is the
 change we seek. Squaring its sample average adds a positive contribution
 from ordinary fluctuations, even for a correct source. Multiplying
 different runs removes that contribution because fresh copies are
 independent. The statistic we use is
 \begin{equation}\label{eq:U}
  U=\sum_{P\in\pa}
- \frac{\left(\sum_i Z_{iP}\right)^2-\sum_i Z_{iP}^2}{m_P(m_P-1)},
+ \frac{\left(\sum_j Z_{jP}\right)^2-\sum_j Z_{jP}^2}{m_P(m_P-1)},
  \qquad \E U=x .
 \end{equation}
 Each sum uses the compatible shots for that product, with $m_P\ge2$.
@@ -105,3 +105,13 @@ a second rule that reserves half of the false alarm allowance for the
 largest standardized discrepancy and half for $U$. This costs some
 sensitivity when all the evidence is weak. Section~\ref{sec:ideal}
 measures the tradeoff on the same records.
+
+\subsection{What this costs in practice}
+For each setting we can store the counts of $2^n$ possible outcomes.
+Their signed sums for all subsets of sites can be computed by
+successive pairwise additions and subtractions, one pass per qubit
+(the Walsh--Hadamard transform). For $3^n$ settings this takes
+$O(n6^n)$ arithmetic operations after counting. One can stream the
+settings and keep $O(4^n)$ running totals. Equation~\eqref{eq:U}
+therefore avoids a loop over every pair of shots. Exponential
+storage still limits the register sizes for a complete scan.

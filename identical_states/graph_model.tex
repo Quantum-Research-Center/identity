@@ -1,0 +1,125 @@
+\clearpage
+\section{A copy budget determined by the chip graph}\label{sec:graph}
+\subsection{A precise meaning for one layer}
+A chip is a graph $G$ with physical qubits as vertices and available
+two-qubit gates as edges. A \emph{matching} $M$ is a set of edges
+with no shared endpoint. Each copy permits one matching and separate
+readout of the remaining sites. Moving a state through an intermediate
+site would require additional layers. Placement determines both the
+available edges and the noise parameters \cite{mapping}.
+
+
+We model detector quality by positive gains at most one. At site $i$
+a depolarizing channel preserves the identity and multiplies $X,Y,Z$
+by $\eta_i$. On a measured edge $e$ an additional two-site
+depolarizing channel multiplies every nonidentity two-site Pauli by
+$\gamma_e$. It has no effect when the edge is unused. The channels
+act immediately before ideal readout, with the same parameters in
+all runs. This model is analytically tractable. In Section~\ref{sec:aer}
+we also evaluate circuits with asymmetric readout and imperfect basis
+rotations.
+
+Here is the full class of competitors in the lower bound. A
+measurement is a list of positive matrices $E_y$ summing to $I$,
+with outcome probabilities $\Tr(E_y\rho)$. For each nonzero effect
+require that $E_y/\Tr E_y$ belongs to the convex hull of
+\begin{equation}\label{eq:effects}
+ \left(\bigotimes_i\mathcal D_{\eta_i}\right)
+ \left(\bigotimes_{e\in M}\mathcal D_{\gamma_e}(\omega_e)
+ \otimes\bigotimes_{i\ \mathrm{unpaired}}\omega_i\right).
+\end{equation}
+Here $M$ ranges over matchings of $G$, the $\omega$ are arbitrary
+states on the indicated blocks, and a depolarizing map on dimension
+$b$ is $\mathcal D_u(A)=uA+(1-u)I\Tr A/b$. This class includes
+arbitrary product measurements over a chosen matching followed by
+classical processing, since the channels are self-adjoint. It even
+permits different decompositions for different outcomes. The
+achieving circuits use just one predetermined matching per copy.
+
+\subsection{What is a reading worth?}
+Draw a matching from fractions $w_M$ for the purpose of designing a
+list. On each single site use the three axes equally. On each pair use
+the Bell basis and two variants obtained by cycling the axes on the
+second qubit. The three variants partition the nine full two-site
+products into triples. Every compatible product has a recorded sign
+with mean equal to its true mean times a known gain.
+
+Let $\eta_S=\prod_{i\in S}\eta_i$. For matching $M$ define the mean
+squared gain of an answer about any product of support $S$, counting
+an unavailable answer as zero, by
+\begin{equation}\label{eq:columns}
+ v_M(S)=
+ \begin{cases}
+ 0,&\text{if a pair has exactly one endpoint in }S,\\
+ \eta_S^2\,3^{-|S|}\displaystyle\prod_{e\in M,\ e\subseteq S}3\gamma_e^2,
+ &\text{otherwise}.
+ \end{cases}
+\end{equation}
+One specified single-site product is available one time in three.
+Two specified axes on two separate sites occur one time in nine.
+When the sites are paired the corresponding product occurs one time
+in three. The price is losing the two individual readings. To remove attenuation $g$ we divide a measured mean by $g$, which
+multiplies its variance by $1/g^2$.
+
+\clearpage
+\subsection{From coverage to a guarantee}
+Let $h_S=\sum_M w_M v_M(S)$. There are $3^{|S|}$ Pauli products on
+support $S$. Define
+\begin{equation}\label{eq:design}
+ W_G^2=\min_{\substack{w_M\ge0\\\sum_M w_M=1}}
+        \sum_{\varnothing\ne S\subseteq[n]}\frac{3^{|S|}}{h_S^2}.
+\end{equation}
+A missing support costs infinity. Single-site settings give a finite
+feasible point. The objective is convex because each $h_S$ is linear
+and $u^{-2}$ is convex for $u>0$. There may be several optimal lists.
+Their information values $h_S$ agree by strict convexity.
+
+\begin{theorem}[One layer on an arbitrary graph]\label{thm:graph}
+For independent copies, fixed schedules from \eqref{eq:effects}, and
+$0<\delta\le .15$, the number of copies required to test $\sigma=I/d$
+at the errors in Section~\ref{sec:scope} is
+\[
+                          \Theta(W_G/\delta^2).
+\]
+The constants are independent of the graph and positive gains for
+all sufficiently large $n$. More generally put
+$B_\sigma=\sqrt{d\Tr(\sigma^2)}$. For any known target the upper bound
+is $O(B_\sigma W_G/\delta^2)$. If $\sigma\succeq aI/d$ with $0<a\le1$
+and $\delta\le .15a$, a lower bound is $\Omega(aW_G/\delta^2)$.
+\end{theorem}
+
+Appendices~\ref{app:upper} and \ref{app:lower} give the proofs.
+For example, if every eigenvalue stays between $a/d$ and $b/d$ with
+fixed positive $a,b$, then $B_\sigma\le\sqrt b$. The bounds therefore
+match for these nonuniform targets too, within the stated gap range.
+For a nearly pure target the theorem gives no such match.
+
+\subsection{Why an inverse square?}
+Repeat one fixed measurement list on two independent groups of copies.
+For each $P$, pool all its compatible readings, giving a reading with
+gain $g$ weight proportional to $g$ before normalizing. Denote the two
+corrected estimates by $\widehat r_P$ and $\widehat r'_P$. Use
+\begin{equation}\label{eq:split}
+ U=\sum_{P\ne I}(\widehat r_P-s_P)(\widehat r'_P-s_P).
+\end{equation}
+At the uniform target the variance of a corrected mean is the reciprocal
+of the total squared gain. Each term in $U$ multiplies two independent
+estimates, squaring this variance. Products from one bit string can
+be dependent, but at uniform mixing distinct signs are uncorrelated.
+With $m$ runs per group and exact fractions this gives
+$\Var U=W_G^2/m^2$ at the optimum.
+
+For comparison, Section 4.1 of \cite{adly} forms products of
+half-sample means within each basis before averaging over bases.
+Our test first pools compatible readings across bases in each half.
+It thus keeps cross-basis pairs. This is the change that reduces
+the ideal separate-site variance factor from $30^n-3^n$ to $28^n-1$
+at equal allocation. Appendix~\ref{app:upper} gives the count.
+
+A small variance under equality alone would say very little about the
+risk of missing a change. Appendix~\ref{app:upper} controls the variance
+for every state. Appendix~\ref{app:lower} shows that another statistic
+or a more general measurement on each pair cannot beat the order of
+this budget. The upper bound fixes a list before any data arrive.
+Its existence proof does not require hiding a random seed from the
+source.

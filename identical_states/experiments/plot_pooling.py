@@ -47,15 +47,18 @@ def comparisons():
     def pick(j,c):
         x,=[x for x in data if int(x["job"])==j and x["case"]==c]
         return x
-    fig,a=plt.subplots(figsize=(6.45,2.74))
-    fig.subplots_adjust(left=.105,right=.97,bottom=.19,top=.81)
-    for name,label,color,marker in [("peak","Largest signal",RUST,"D"),("within","Within bases",BLUE,"s"),
-                                    ("split","Across bases",DARK,"^"),("all_pairs","All pairs",TEAL,"o")]:
+    fig,a=plt.subplots(figsize=(6.45,2.89))
+    fig.subplots_adjust(left=.105,right=.97,bottom=.18,top=.765)
+    for name,label,color,marker in [("within","Within bases, halves",BLUE,"s"),
+                                    ("split","Across bases, halves",DARK,"^"),
+                                    ("within_pairs","Within bases, all pairs","#795581","v"),
+                                    ("all_pairs","Across bases, all pairs",TEAL,"o"),
+                                    ("peak","Largest signal",RUST,"D")]:
         a.plot(range(6),[100*float(pick(9,"tilt"+str(i))[name]) for i in range(6)],
                marker=marker,label=label,color=color,lw=1.7,ms=4)
     frame(a)
     a.set(xlabel="Correlations that change on five qubits",xticks=range(6),xticklabels=3**np.arange(6))
-    fig.legend(*a.get_legend_handles_labels(),loc="upper center",ncol=4,fontsize=8,
+    fig.legend(*a.get_legend_handles_labels(),loc="upper center",ncol=3,fontsize=8,
                frameon=False,columnspacing=1.4,handlelength=1.35)
     save(fig,"pooled_comparison")
 

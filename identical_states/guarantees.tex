@@ -51,6 +51,13 @@ shows that the same balance works when each run serves many questions.
 The earlier inverse-square allocation protected the weakest single
 signal. These two objectives can recommend different schedules.
 
+For scale, at five ideal qubits and $\delta=.15$, this proof asks
+for about 18.4 million copies. The power study in Section~\ref{sec:ideal}
+uses about a quarter of a million. Its threshold is chosen by sampling
+the null distribution and its reported detection rates apply to
+specified alternatives. The proof pays for a uniform guarantee by
+using a conservative tail inequality.
+
 \clearpage
 \subsection{Can another decision rule use substantially fewer copies?}
 For a uniformly mixed target with perfect detectors, $z_i=3$ and
@@ -94,8 +101,18 @@ For the two-half estimates the squared spreads, after removing the
 common factor $4/N^2$, are $(4^n-1)^3$ for one separately measured
 product per run, $30^n-3^n$ for combining squares within bases
 \cite{adly}, and $28^n-1$ for pooling before multiplication.
+There is a subtle point about the examples in \eqref{eq:tilt}.
+Every changed product acts on \emph{all} qubits. Each appears in
+just one basis, so pooling cannot add a single observation to a
+changed product. Where can the gain come from? At five ideal qubits
+the full products contribute $27^5$ to both variance factors.
+For the remaining products, which are unchanged in these examples,
+pooling reduces the contribution from $30^5-3^5-27^5$ to
+$28^5-1-27^5$, a 71.2\% reduction. The test becomes more sensitive
+by quieting the fluctuations of the other quantities it must check.
+
 This comparison isolates the improvement due to pooling. Using all
-distinct pairs improves a constant further. None of these fixed
-designs competes in copy scaling with the best randomized schedule
-in \cite{adly}. Their appeal is that a laboratory can specify the exact
-list of settings and tolerate any state chosen in response to that list.
+distinct pairs improves a constant further. The randomized schedule
+in \cite{adly} scales better in copy count. A fixed design allows a
+laboratory to specify the exact list of settings and tolerate any
+state chosen in response to that list.

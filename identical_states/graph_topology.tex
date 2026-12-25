@@ -1,0 +1,146 @@
+\clearpage
+\section{Proof of Theorem~\ref{thm:rates}}\label{sec:complete}
+\subsection{A lower bound that prices high-weight products}
+On the complete graph with common gain $\gamma$ and ideal sites, set
+$a_k=\sum_{|S|=k}3^k h_S$ and $C_k=\binom nk3^k$, including $a_0=1$.
+We can average a design over permutations of vertices. This leaves
+$a_k$ unchanged and can only decrease the convex cost. For such a
+symmetric design
+\begin{equation}\label{eq:polynomial}
+ W(w)^2+1=\sum_{k=0}^n C_k^3/a_k^2,\qquad
+ A(z)=\sum_k a_k z^k=\sum_j w_j(1+z)^{n-2j}(1+3\gamma^2 z^2)^j .
+\end{equation}
+Here $w_j$ is the total fraction of runs using $j$ edges. A single
+site contributes one identity and one measured sign. A pair
+contributes one identity and three joint signs of gain $\gamma$.
+
+For any $t>0$ H\"older gives
+\[
+ \sqrt{W(w)^2+1}\ \ge
+ \frac{(\sum_k C_k t^{2k/3})^{3/2}}{A(t)}
+ \ge\left[\frac{(1+3t^{2/3})^{3/2}}
+                  {\max\{1+t,\sqrt{1+3\gamma^2t^2}\}}\right]^n .
+\]
+Take the $t$ of \eqref{eq:base}. The maximum in the denominator is
+$1+t$. If $t=27$ the bound equals $28^{n/2}$ and separate sites
+already attain it. Otherwise $1\le t<27$ and
+$(1+t)^2=1+3\gamma^2t^2$. We now construct a matching upper bound
+with a universal constant. A bound only on the most probable weights
+would leave the poorly covered tails uncontrolled.
+
+\subsection{Choosing how many sites to leave unpaired}
+For even $n=2m$, reserve two sites for separate readings. In each
+of the other $m-1$ groups of two choose a Bell reading with fraction
+$p$, otherwise use singles. Permute the sites uniformly in the design.
+Equivalently its polynomial is
+\[
+ A(z)=(1+z)^2\big[(1-p)(1+z)^2+p(1+3\gamma^2z^2)\big]^{m-1}.
+\]
+The probabilities $\mu_t(k)=a_k t^k/A(t)$ describe a sum of
+independent counts. At the selected $t$ both group options have the
+same normalizing constant. For a single site the inclusion probability
+is $s=t/(1+t)$. For a Bell pair both sites appear together with
+probability $r=3\gamma^2t^2/(1+3\gamma^2t^2)$. Choose $p=(x-s)/(r-s)$,
+where $x=3t^{2/3}/(1+3t^{2/3})$. Indeed $s\le x$ because $t\le27$,
+and $x\le r$ because $3\gamma^2 t^{4/3}=t^{4/3}+2t^{1/3}\ge3$.
+Each nonreserved site now has inclusion probability $x$ under
+$\mu_t$. At perfect gain $t=1$ and $p=1$.
+
+\clearpage
+\subsection{Why the tails are covered as well}
+In each nonreserved group, the two inclusion indicators have
+nonnegative covariance. Conditional on the group type this follows
+by inspection, and the two conditional means coincide. A binary
+pair with common marginal $x$ and nonnegative covariance is a mixture
+of two independent Bernoulli$(x)$ bits and one Bernoulli$(x)$ bit
+repeated twice. The mixture weight of the repeated case is the
+covariance divided by $x(1-x)$. The two reserved bits have law
+Bernoulli$(s)$ independently. Replacing both by Bernoulli$(x)$ changes
+any lower bound on probabilities by at most a constant factor since
+$s,x\in[1/2,27/28]$.
+
+Condition on the choices in the new mixture. Suppose there are
+$\ell$ repeated pairs. Group them with the two reserved independent
+bits, now of mean $x$. For $p_j=\Pr\{\mathrm{Bin}(\ell,x)=j\}$,
+extended by zero, this grouped sum has probabilities
+\[
+ \Pr(2j)=(1-x)^2p_j+x^2p_{j-1},\qquad
+ \Pr(2j+1)=2x(1-x)p_j .
+\]
+Compare with $\mathrm{Bin}(2\ell+2,x)$, the convolution of two
+copies of $q_j=(1-x)p_j+xp_{j-1}$. For even $2j$ the convolution
+is at most $2q_j$, and for odd $2j+1$ at most $2\min(q_j,q_{j+1})$.
+Indeed each product $q_i q_{k-i}$ has its smaller factor bounded by
+the value at any intervening index by unimodality. Sum the two
+possible larger factors over $i$. For odd $k$, both central
+indices lie between $i$ and $k-i$. Also $\min(q_j,q_{j+1})\le p_j$
+by unimodality of $p$. Thus the grouped law dominates a fixed
+positive multiple of the binomial law for every count, uniformly
+over $\ell$ and $x$ in the stated range.
+
+Convolution with the remaining independent bits and averaging
+preserve this comparison. For some absolute $c_0>0$,
+\[
+ \mu_t(k)\ge c_0\,\nu_t(k),\qquad
+ \nu_t(k)=\frac{C_k t^{2k/3}}{(1+3t^{2/3})^n}.
+\]
+Using $A(t)=(1+t)^n$ gives
+\[
+ W(w)^2+1=b(\gamma)^{2n}
+ \sum_k\frac{\nu_t(k)^3}{\mu_t(k)^2}\le c_0^{-2} b(\gamma)^{2n}.
+\]
+For odd $n$ leave one additional site separate, multiplying the cost
+including identity by 28 before taking the square root. This proves
+the first part of Theorem~\ref{thm:rates}. In particular, the procedure
+avoids the blind odd supports of an exclusively paired schedule.
+The fractions describe a design. Appendix~\ref{app:upper} gives the
+step from an optimal design to a fixed list with the same order of cost.
+
+\clearpage
+\subsection{A graph statistic that exposes sparse wiring}
+Set all gains to one. Decreasing any gain can only decrease the
+columns \eqref{eq:columns}. Work with the support laws $\nu,\mu$
+of \eqref{eq:mass}. Given a support $S$ put $X_i=\mathbf1\{i\in S\}$
+and consider
+\begin{equation}\label{eq:sparse}
+ F(S)=\sum_i X_i-\sum_{ij\in E(G)}(X_i-3/4)(X_j-3/4).
+\end{equation}
+The first term detects too many individual measurements. The second
+detects excess agreement between neighbors. Under the independent
+law $\nu$, $\E F=3n/4$. Under the support law for any one matching
+with $j$ pairs and $u=n-2j$ unpaired sites, the first sum loses $u/4$.
+Every matched edge contributes $3/16$ to the second sum. On other
+edges the endpoint indicators are independent with means at most
+$3/4$, so their expected centered product is nonnegative. Hence
+\[
+ \E_M F\le3n/4-u/4-3j/16\le 3n/4-3n/32 .
+\]
+This uniform gap prevents a mixture of matchings from repairing
+the dependence merely by changing the partners.
+
+Changing one bit alters $F$ by at most $L=1+3\Delta/4$ where
+$\Delta$ is maximum degree. Under a fixed matching the independent
+variables are blocks of one or two sites. The sum of their squared
+change bounds is at most $(u+4j)L^2\le2n L^2$. Set
+$A=\{F\ge3n/4-3n/64\}$. The bounded differences inequality applied
+to the two laws gives, with $v=9n/(4096 L^2)$,
+\[
+                \nu(A)\ge1-e^{-v},\qquad
+                \Pr_M(A)\le e^{-v}.
+\]
+The latter bound survives mixing. For $v\ge\log2$, H\"older restricted
+to $A$ yields
+\[
+       W(w)^2+1\ge d^4\frac{\nu(A)^3}{\mu(A)^2}
+                   \ge d^4 e^{2v}/8 .
+\]
+For smaller $v$, use $\sum_S\nu(S)^3/\mu(S)^2\ge1$ on the entire
+space, and absorb the bounded exponential in the constant.
+This proves the second part of Theorem~\ref{thm:rates}.
+
+\textbf{Interpretation.} If the degree is fixed, the excess cost is
+exponential even with perfect native gates. More generally a family
+with $W_G=O(4^n)$ must have $\Delta=\Omega(\sqrt n)$. This necessary
+condition does not show that degree of that order suffices. It also
+depends on allowing only one layer. Moving a qubit along a path before
+measurement spends additional layers.

@@ -1,0 +1,313 @@
+\chapterstart{The first experiment}{What does a quantum device tell us?}{sec:pair}
+Imagine that a colleague changes the circuit that prepares a pair of
+qubits. The new circuit is shorter. Before using it in a longer computation,
+you want to check that it still produces the same state. Your colleague
+shows you a screen full of results like these.
+\begin{center}
+{\color{navy}\large\ttfamily 00\quad 11\quad 11\quad 00\quad 11\quad 00\quad 00\quad 11}
+\end{center}
+The two digits always agree. Each of the strings 00 and 11 occurs about
+half the time, just as you expected. Is this enough evidence to adopt
+the change?
+
+\subsection{What a row of two digits means}
+A classical bit stores a zero or a one. A quantum bit, or \emph{qubit},
+also gives us a zero or a one when we read it, but we have a choice of
+how to read it. The \emph{state} is a mathematical description that
+predicts the probabilities of the possible answers for every such choice.
+
+Call the part of the device that prepares the two qubits the \emph{source}.
+In each trial the source prepares a fresh pair and we read both qubits.
+This gives one entry on the screen. We start again because reading the
+qubits can change their state. A complete run of preparation and readout
+is often called a \emph{shot}.
+
+\subsection{Two ways to produce this screen}
+Our intended state is an entangled pair called a Bell state. Its name and
+its recipe in quantum notation are
+\[
+       \ket{\Phi^+}=\frac{\ket{00}+\ket{11}}{\sqrt{2}} .
+\]
+Here $\ket{00}$ means a preparation that gives two zeroes with
+certainty on ordinary readout. We use similar brackets for other
+state labels. The numbers multiplying the two
+terms are called amplitudes. For ordinary readout, squaring the size of
+each amplitude gives its probability. Here both give
+$(1/\sqrt{2})^2=1/2$.
+
+Now imagine a different source. It tosses a fair coin and prepares
+$\ket{00}$ for heads or $\ket{11}$ for tails. This is a \emph{mixture}.
+It produces the very same probabilities on the screen. Yet it supplies
+none of the entanglement a later step, such as teleporting a
+quantum state, might need. An entangled pair has relationships
+between its qubits that no random choice of separately prepared
+qubits can reproduce for every measurement.
+
+\point{The missing evidence}{Even a million entries of this kind cannot
+separate these two sources. To see what the plus sign contributes, we
+have to change the way we read the pair.}
+
+\clearpage
+\subsection{A different way to read the same preparation}
+The ordinary readout is called a $Z$ measurement. To measure along
+a different axis, called $X$, we insert an operation called a Hadamard
+gate, written $H$, just before ordinary readout. Read the diagrams from
+left to right. Each line carries one qubit. The meter at the end gives a bit.
+\begin{center}
+\begin{minipage}{.46\linewidth}\centering
+\textbf{Ordinary readout ($ZZ$)}
+\[
+\Qcircuit @C=1.4em @R=1.1em {
+\lstick{1}&\qw&\meter&\cw\\
+\lstick{2}&\qw&\meter&\cw
+}
+\]
+\end{minipage}\hfill
+\begin{minipage}{.49\linewidth}\centering
+\textbf{Changed readout ($XX$)}
+\[
+\Qcircuit @C=1.4em @R=1.1em {
+\lstick{1}&\gate H&\meter&\cw\\
+\lstick{2}&\gate H&\meter&\cw
+}
+\]
+\end{minipage}
+\end{center}
+With $X$ readout the coin source gives independent fair bits. They
+disagree half the time. The Bell pair still gives matching bits every
+time. This is one way to see the effect of combining amplitudes.
+
+To see why, follow the gate on a single qubit. It takes $\ket0$ to
+$(\ket0+\ket1)/\sqrt{2}$ and $\ket1$ to $(\ket0-\ket1)/\sqrt{2}$.
+On two qubits the two terms in the Bell state therefore change as follows.
+\[
+\begin{aligned}
+ \ket{00}&\longrightarrow
+ (\ket{00}+\ket{01}+\ket{10}+\ket{11})/2 ,\\
+ \ket{11}&\longrightarrow
+ (\ket{00}-\ket{01}-\ket{10}+\ket{11})/2 .
+\end{aligned}
+\]
+Add the two lines and the terms for 01 and 10 cancel. This cancellation
+is called \emph{interference}. For the coin source we use one line
+or the other on each trial. There is no cancellation across trials.
+
+\subsection{A small collection of possible faults}
+Changing the plus sign in $\Phi^+$ to a minus gives $\Phi^-$.
+Subtracting the lines above cancels 00 and 11 instead. A third state,
+$\ket{\Psi^-}=(\ket{01}-\ket{10})/\sqrt{2}$, will be our example on
+a real processor. Here are their predictions with ideal measurements.
+
+\begin{center}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Source & Disagree in $ZZ$ & Disagree in $XX$\\
+\midrule
+Intended pair $\Phi^+$ & 0\% & 0\%\\
+Coin mixture & 0\% & 50\%\\
+Changed sign $\Phi^-$ & 0\% & 100\%\\
+Other Bell pair $\Psi^-$ & 100\% & 100\%\\
+\bottomrule
+\end{tabular*}
+\end{center}
+A $ZZ$ test alone works perfectly for the last row. It completely
+misses the two rows above it. This is why we must say which faults
+we want our test to catch.
+
+\chapterstart{Making a decision}{How much evidence is enough?}{sec:scope}
+Suppose we could try every possible measurement. For each measurement
+we choose an event, such as a disagreement between two bits, and compare
+its probability for the intended source and the actual source. How large
+could the difference be?
+
+\subsection{Measuring the size of a change}
+Call the intended state $\sigma$ (sigma) and the actual state $\rho$
+(rho). The largest possible difference in the probability of any yes
+or no event is their \emph{trace distance}, written $D(\rho,\sigma)$.
+It ranges from zero for identical states to one for states that an
+ideal measurement can separate perfectly. It tells us how much the
+change could matter to someone using the state.
+
+For example, suppose a source produces $\Phi^+$ on 85\% of trials and
+$\Psi^-$ on the other 15\%, independently each time. The chance of
+a $ZZ$ disagreement increases from zero to 15\%. No event can change
+by more than 15 percentage points because the source behaves exactly
+as intended on the other 85\% of trials. So the distance is exactly
+$.15$. The same argument works for any replacement probability $t$.
+
+\subsection{The promise we can reasonably ask for}
+A change of one part in a billion can be practically invisible in a
+short experiment. We therefore choose a minimum distance $\delta$
+worth detecting. Throughout the report our general question is
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Possibility & Required behavior of the test\\
+\midrule
+$\rho=\sigma$ & Rarely reject a correct source.\\
+$D(\rho,\sigma)\ge\delta$ & Usually reject every such changed source.\\
+\bottomrule
+\end{tabular}
+\end{center}
+We assume that the source supplies independent copies of one state
+throughout an experiment. A faulty state can itself be a mixture,
+as in our 15\% example. We count the noise that occurs after the
+source hands over the state as part of the measuring instrument.
+
+A rejection in the first row is a \emph{false alarm}. A failure to reject
+in the second is a \emph{miss}. We often allow at most 5\% false alarms
+and at most 10\% misses. The latter means at least 90\% detection,
+also called \emph{power}. In the gap between equality and $\delta$,
+we allow either decision. Passing a finite test cannot prove equality.
+
+\point{Two different promises}{Detecting a 15\% replacement of $\Phi^+$
+by $\Psi^-$ is a useful, narrower task. Detecting \emph{every} change
+at distance $.15$ also requires protection against faults we have
+never named. We keep the two tasks separate.}
+
+\clearpage
+\subsection{A complete test in 50 trials}\phantomsection\label{sec:count}
+Stay with the replacement fault. With perfect readout we could reject
+on the very first disagreement. After 15 trials this catches a 15\%
+fault with probability $1-.85^{15}=91.26\%$. A correct source would
+never trigger an alarm.
+
+Now suppose that our instrument records a disagreement 4\% of the time
+on a correct pair and 94\% of the time on a replacement. These are
+illustrative rates. The old rule now raises a false alarm
+within 15 trials with probability $1-.96^{15}=45.79\%$.
+
+\subsection{Let the count decide}
+With the replacement fault, the probability of a recorded disagreement
+in any one trial is
+\[
+ \underbrace{.85\times .04}_{\text{correct pair}}
+ +\underbrace{.15\times .94}_{\text{replacement}}=.175 .
+\]
+In 50 trials we expect 2 disagreements for a correct source and 8.75
+for a faulty one. Actual counts vary. How often do they overlap?
+\begin{center}
+\includegraphics[width=.99\linewidth]{figures/graph_counting.pdf}
+\end{center}
+Each bar gives the chance of one particular count. For example, the
+first teal bar has height $.96^{50}$, the probability of no disagreements.
+The full calculation uses the binomial distribution for 50 independent
+trials with a constant probability of disagreement. The tiny tail beyond
+17 is included in the totals below.
+
+\begin{center}
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Reject the source if we count & False alarms & Detection\\
+\midrule
+Five or more disagreements & 4.90\% & 95.21\%\\
+Six or more disagreements & 1.44\% & 89.16\%\\
+\bottomrule
+\end{tabular*}
+\end{center}
+Add up the bars in the shaded region to get the first row. Five is a
+workable cutoff. Moving to six makes false alarms rarer but misses our
+90\% detection goal. We have found a test that works under our assumptions.
+We have yet to show whether we could use fewer trials.
+
+\chapterstart{Limits of detection}{What can noise hide?}{sec:hidden}
+The counting example relied on two facts. The sources gave different
+probabilities and we knew how the detector behaved. Losing either
+advantage changes what an experiment can establish.
+
+\subsection{When the instrument destroys a difference}
+Return to $\Phi^+$ and $\Phi^-$. A phase flip on the first qubit swaps
+the two states. Suppose it happens with probability $q$ between
+preparation and measurement, and no one tells us when it happened.
+
+For a $\Phi^+$ input we now see an $XX$ disagreement with probability
+$q$. For a $\Phi^-$ input the probability is $1-q$. The difference is
+$|1-2q|$. This is also the trace distance after the noise, since the
+only difference between the outputs is the proportion of the same
+two perfectly distinguishable states.
+
+\begin{center}
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Phase flip probability & Input $\Phi^+$ & Input $\Phi^-$ & Difference\\
+\midrule
+0\% & 0\% disagree & 100\% disagree & 100 points\\
+49\% & 49\% disagree & 51\% disagree & 2 points\\
+50\% & 50\% disagree & 50\% disagree & 0 points\\
+\bottomrule
+\end{tabular*}
+\end{center}
+At 49\% we can still collect evidence by repetition. At 50\% both
+inputs have become the same mixture. Even an ideal instrument placed
+after the noise has nothing left to distinguish.
+
+\subsection{When two explanations fit the same observations}
+Suppose we observe a disagreement rate of 4\%. One explanation is a
+correct source and the detector on the preceding page. Another is a
+2.5\% replacement fault with a detector that reports disagreements
+on 2\% of correct pairs and 82\% of replacements. The second prediction is
+\[
+       .975\times .02+.025\times .82=.04 .
+\]
+Repeating this particular reading cannot resolve the ambiguity.
+Measuring a trusted source on the same instrument, a step called
+\emph{calibration}, could tell us which detector we have.
+
+\point{The first limit to calculate}{How far from the target can a state
+be and still reproduce \emph{all} the available observations? We call
+this largest hidden distance $R_\sigma$. If it reaches our tolerance,
+some fault defeats every test. Appendix~\ref{sec:limits} gives the
+precise conditions for this conclusion and its converse.}
+
+\clearpage
+\subsection{How earlier approaches choose what to measure}
+If we know both possible states, we can choose the measurement
+giving the largest probability difference for that pair. For equally
+likely states at distance $D$, the best chance of a correct guess
+in one ideal trial is $(1+D)/2$. Indeed, if a yes answer has
+probability $p$ for the first state and $q$ for the second, with
+$p\ge q$, guessing the first on yes succeeds with probability
+$[p+(1-q)]/2$. The problem changes when we know only the target.
+Which measurement should we choose before we know the fault?
+
+\stephead{We know exactly what success looks like}
+A pure state has a single list of amplitudes. For some
+such states, including $\Phi^+$, we can write down a short
+list of predictions that together identify the state. Only $\Phi^+$
+makes both $XX$ and $ZZ$ agree with certainty. Verification protocols
+choose how often to check each prediction so that any sufficiently
+different state fails often enough \cite{verify,noisy}. With imperfect
+readout even a correct state can fail. Our counting example shows why
+the rule for declaring failure must then change.
+
+\stephead{We have a second source to compare with}
+A SWAP test compares two states by measuring what happens when
+we exchange their registers. It uses a reference copy to estimate a
+similarity called the overlap \cite{controlled,destructive}. For a
+pure target the overlap is the probability of passing an ideal check that accepts precisely the component along that state. Appendix~\ref{app:earlier} retains our
+original experiment with this idea.
+
+Now take a target that is equally random in every measurement basis.
+This is the \emph{maximally mixed state}, written $I/d$, where $d$
+is the number of possible bit strings. Its overlap with \emph{every}
+state is $1/d$. Measuring this single overlap with unlimited precision
+would tell us nothing about equality. This target will give us a
+particularly demanding test of a general strategy.
+
+\stephead{We want to be prepared for many possible errors}
+Tomography estimates the state itself \cite{tomo,yu}. A related idea,
+classical shadows, saves randomized measurement records so that many
+properties can be estimated later \cite{shadows}. Both approaches
+make it possible to ask several questions of the same data. Reconstructing
+a large state can be expensive when our only decision is whether to
+reject it.
+
+\stephead{We only need a decision}
+State certification asks how much evidence suffices for that one
+decision \cite{membership,cert}. With restricted measurements, the
+answer depends on which properties can be read together and how
+settings are chosen \cite{restricted,fixed,adly}. We bring two features
+of a processor into that question. Only certain qubits can interact
+directly, and the reliability of a reading changes with its location.
+Before considering either feature, we need to define what it means for
+one testing strategy to be better than another.

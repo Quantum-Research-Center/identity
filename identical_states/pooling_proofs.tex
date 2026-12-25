@@ -1,0 +1,286 @@
+\section{Variance and choice of settings}\label{app:upper}
+\subsection{Dependence within one record}
+Use the notation of \eqref{eq:U}. Put $\theta_P=r_P-s_P$,
+$x=\|\theta\|_2^2$ and $r_I=1$. Index independent shots by $j$.
+Form a vector $A_j$ with entry $Y_{jP}/(m_Pg_P)$ if the shot covers
+$P$ and zero otherwise. Write $\xi_j=A_j-\E A_j$,
+$C_j=\Cov(A_j)$, $C=\sum_j C_j$ and $M=\sum_j\E A_j A_j^\top$.
+Then $0\preceq C\preceq M$ in positive semidefinite order.
+
+For products $P,Q$ covered by the same basis, $Y_{jP}Y_{jQ}$ is
+the sign of their product $R$ because repeated bits square to one.
+The product has no complex phase. For incompatible strings the
+corresponding entry of $M$ is zero. With $m_{PQ}$ common shots and
+$u_P=1/(m_Pg_P^2)$, we have
+\[
+ |M_{PQ}|=\frac{m_{PQ}|g_R r_R|}{m_P m_Q g_P g_Q}
+       \le \sqrt{u_Pu_Q}\,|r_R|.
+\]
+We used $m_{PQ}\le\sqrt{m_Pm_Q}$, $g_R\le1$ and $g_I=1$.
+For each fixed $R$, given $P$ there is at most one compatible $Q$
+with product $R$, and conversely. Cauchy--Schwarz on this partial
+matching bounds $\sum_{P,Q:PQ=R}u_Pu_Q$ over compatible pairs
+by $\sum_P u_P^2$. Hence, using the Frobenius norm,
+\begin{equation}\label{eq:cov}
+ \|C\|_F\le\|M\|_F\le V\sqrt{\sum_R r_R^2}
+ = V\sqrt{d\Tr(\rho^2)}\le V(B_\sigma+\sqrt x).
+\end{equation}
+The first inequality follows from eigenvalue monotonicity. For the last,
+apply the triangle inequality to the vectors of Pauli coefficients
+including the identity. Summing after grouping by $R$ avoids an
+extra factor for the number of products in a single run.
+
+\subsection{Proof of Theorem~\ref{thm:upper}}
+Set $D_m=\operatorname{diag}(m_P/(m_P-1))$. Expanding the distinct
+pairs in \eqref{eq:U} yields
+\[
+ U-x=2\theta^\top\sum_j\xi_j+\sum_{j\ne k}\xi_j^\top D_m\xi_k .
+\]
+The two terms are uncorrelated. In the second moment of the pair sum
+only identical or reversed pairs survive. Indeed an index appearing
+once has zero mean and is independent of the other shots. Therefore
+\[
+ \Var U=4\theta^\top C\theta+
+  2\sum_{j\ne k}\Tr(D_m C_jD_m C_k)
+ \le 4x\|C\|_F+8\|C\|_F^2 .
+\]
+For the bound include the nonnegative diagonal terms and use
+$\|D_m\|_{\op}\le2$. At $\rho=\sigma=I/d$ all distinct products on
+a shot are uncorrelated. Keeping the diagonal subtraction gives
+$\Var U=2\sum_P[g_P^4 m_P(m_P-1)]^{-1}$ exactly.
+
+At equality, Chebyshev's inequality limits false alarms to
+$8(VB_\sigma)^2/(2\delta^2)^2\le .0002$. For $x\ge4\delta^2$,
+$z=\|C\|_F/x\le V[B_\sigma/(4\delta^2)+1/(2\delta)]\le1/200$.
+Missing the change requires a deviation at least $x/2$ and has
+probability at most $16z+32z^2\le.0808$. This proves the claim.
+
+\clearpage
+\subsection{Proof of Theorem~\ref{thm:design}}\label{app:design}
+The convex function to minimize is $F(w)=\sum_P g_P^{-4}c_P^{-2}$,
+where $c_P=\sum_{b\succeq P}w_b$. Terms with $c_P=0$ cost infinity.
+At the proposed schedule $c_P^*=\prod_{i:P_i\ne I}(\eta_{iP_i}^{-4/3}/z_i)$.
+For a full setting $b$,
+\[
+ -\tfrac12\partial_{w_b}F(w^*)
+ =\sum_{P\preceq b,\ P\ne I}\frac{g_P^{-4}}{(c_P^*)^3}
+ =\sum_{\varnothing\ne S\subseteq[n]}\prod_{i\in S}z_i^3
+ =\prod_i(1+z_i^3)-1.
+\]
+The derivative is independent of $b$. Every feasible displacement has
+zero sum, so the tangent plane certifies global minimality on the entire
+simplex. Multiplying by $w_b^*$ and summing evaluates $F(w^*)=W_*^2$.
+The full-weight terms are strictly convex in their respective $w_b$,
+so the minimizing fractions are unique. In particular, with
+$h_P^*=g_P^2 c_P^*$ and $h_P=g_P^2 c_P$ for any competing schedule,
+\begin{equation}\label{eq:equalizer}
+ q_P=(h_P^*)^{-2}/W_*^2,\qquad \sum_P q_P=1,\qquad
+                       \sum_P q_P\,h_P/h_P^*=1.
+\end{equation}
+This identity will let us choose a difficult ensemble even for a
+schedule far from $w^*$.
+
+\subsection{Variance of the comparison rules}\label{app:rules}
+Let $K_P=3^{n-|P|}$ be the number of bases covering $P$, where $|P|$
+counts nonidentity sites. Give every basis $m=N/(2\cdot3^n)$ shots
+per half and write $\bar Y_{bP},\bar Y'_{bP}$ for the two means.
+At the uniform null each mean has variance $1/m$. Within each basis
+distinct parity functions have zero covariance, even when their
+supports overlap. The same is true for their products across independent
+halves. Thus the within-basis statistic of \cite[Sec.~4.1]{adly} and
+the pooled two-half statistic have variances
+\[
+\begin{aligned}
+ \Var\!\left(\sum_P K_P^{-1}\sum_{b\succeq P}\bar Y_{bP}\bar Y'_{bP}\right)
+  &=m^{-2}\sum_P K_P^{-1}=4(30^n-3^n)/N^2,\\
+ \Var\!\left(\sum_P K_P^{-2}
+  \left(\sum_{b\succeq P}\bar Y_{bP}\right)
+  \left(\sum_{b\succeq P}\bar Y'_{bP}\right)\right)
+  &=m^{-2}\sum_P K_P^{-2}=4(28^n-1)/N^2 .
+\end{aligned}
+\]
+Both identities count $\binom nj3^j$ products of weight $j$.
+Separately allocating $N/(2L)$ shots per half to each single product
+gives $L(2L/N)^2$. These are exact when the indicated counts are integers.
+The experimental within-basis rule divides each group's mean by
+$g_P$ and subtracts $s_P$ before multiplication. The pooled version
+averages all compatible shots in each half, weighting settings by
+their actual shot counts. These adjustments allow unequal allocations.
+
+\textbf{Control using all pairs within a basis.}
+Let $U_{bP}$ denote the summand of \eqref{eq:U} computed using only
+shots in basis $b$. For the additional control we use
+$\sum_P K_P^{-1}\sum_{b\succeq P} U_{bP}$. If each ideal basis has
+$2m$ shots, its variance at equality with $I/d$ is
+$\sum_P 2/[K_P\,2m(2m-1)]$. In contrast, the corresponding term
+in the variance of $U$ is $2/[2mK_P(2mK_P-1)]$. The expressions agree
+at $K_P=1$. For a product that is measured in more than one basis,
+pooling reduces the variance even when both rules use all
+available pairs within each basis.
+
+\clearpage
+\section{Difficult physical alternatives for every schedule}\label{app:lower}
+\subsection{A lower bound with nonuniform noise}
+Suppose $\sigma\succeq aI/d$ for $0<a\le1$, so every measurement outcome
+has at least a fraction $a$ of its probability under uniform mixing.
+Let $q_{\max}=\max_P q_P$ for the probabilities in \eqref{eq:equalizer}.
+All detector assumptions are as in Theorem~\ref{thm:upper}.
+
+\begin{theorem}\label{thm:lower}
+Along any sequence with $d\,q_{\max}(\log d)^3\to0$, for all sufficiently
+large $n$ and $0<\delta\le .15a$, no fixed schedule with
+$N\le a W_*/(100\delta^2)$ attains both error requirements of
+Section~\ref{sec:scope}. In particular, the necessary and sufficient
+budgets have the same order $W_*/\delta^2$ when $a$ stays bounded
+away from zero and $B_\sigma$ stays bounded above.
+\end{theorem}
+
+\textbf{Choosing directions the schedule measures poorly.}
+Fix the proposed schedule, even one with some missing settings.
+Retain only $P$ with $h_P\le2h_P^*$. By \eqref{eq:equalizer} these
+carry at least half of the probability $q$. Renormalize on this set
+to obtain weights $\pi_P$. Since $\pi_P\le2q_P$ and
+$q_Ph_P^*=\sqrt{q_P}/W_*$, we have
+\begin{equation}\label{eq:poor}
+       \left(\sum_P\pi_P^2h_P^2\right)^{1/2}\le4/W_* .
+\end{equation}
+This step allows the source to depend on the announced list of bases.
+The state will be drawn once and then held fixed across all runs.
+
+\textbf{Keeping a perturbation physical.}
+Let $G_P$ be independent real standard Gaussians,
+$H=\sum_P\sqrt{\pi_P}G_P P$ and $\tau(A)=\Tr(A)/d$.
+We show that the following event has probability $p=1-o(1)$,
+uniformly over the schedule,
+\begin{equation}\label{eq:good}
+       \|H\|_{\op}\le 2.1,\qquad \tau(|H|)\ge 2/3 .
+\end{equation}
+For the first inequality, $\E H^2=I$ and the largest variance of a
+linear functional of unit Frobenius norm is
+\[
+ v^2=\sup_{\Tr(A^*A)\le1}\sum_P\pi_P|\Tr(A^*P)|^2
+          = d\max_P\pi_P\le2d q_{\max}.
+\]
+This follows by orthogonality. The variance parameter for rank-one
+functionals is at most $v^2$ as well. Corollary~2.2 and Lemma~2.5 of
+Bandeira, Boedihardjo and van Handel \cite{bbvh}, applied to this
+centered Hermitian Gaussian sum, give for a universal $C$
+\[
+ \|H\|_{\op}\le 2+C\big[v^{1/2}(\log d)^{3/4}+v\sqrt{\log d}\big]
+ \quad\text{with probability at least }1-d^{-1/2}.
+\]
+Here the free comparison norm is bounded by
+$2\|\E H^2\|_{\op}^{1/2}=2$. The correction tends to zero by hypothesis.
+This is where we need the weights to be spread across many products.
+
+\clearpage
+\textbf{Keeping the distance large.}
+Write $\epsilon_{PQ}=1$ if $P,Q$ commute and $-1$ otherwise.
+The three Gaussian pairings give
+\[
+ \E\tau(H^2)=1,\qquad
+ \E\tau(H^4)=2+\sum_{P,Q}\pi_P\pi_Q\epsilon_{PQ}
+                \le 2+d\max_P\pi_P .
+\]
+Indeed the two noncrossing pairings each give one. The crossing pairing
+involves $PQPQ=\epsilon_{PQ} I$. The full sign matrix, including
+the identity with weight zero, has orthogonal rows of length $d$.
+For two distinct rows, multiplication of the column label by any
+Pauli anticommuting with their product flips the sign of the summand
+in their inner product. Thus the matrix norm is $d$ and
+$\sum_P\pi_P^2\le\max_P\pi_P$.
+
+Apply H\"older's inequality to the absolute value of a uniformly
+chosen eigenvalue of the random matrix. It gives
+\[
+ \E\tau(|H|)\ge
+ \frac{(\E\tau(H^2))^{3/2}}{\sqrt{\E\tau(H^4)}}\ge1/\sqrt{2+o(1)}.
+\]
+For two coefficient vectors, the difference in $\tau(|H|)$ is at
+most the normalized Frobenius distance between their matrices. This
+makes the function $\sqrt{\max_P\pi_P}$-Lipschitz in the Gaussian
+vector. The Gaussian Poincar\'e inequality bounds its variance by
+$\max_P\pi_P=o(1)$. The mean stays strictly above $2/3$, proving
+\eqref{eq:good}.
+
+Condition on \eqref{eq:good} and take
+$\rho_G=\sigma+tH/d$ with $t=3\delta$. Its trace is one since $H$ is
+traceless. Its minimum eigenvalue is at least $(a-2.1t)/d\ge0$, and
+$D(\rho_G,\sigma)=t\tau(|H|)/2\ge\delta$. Thus the prior puts all
+its mass on genuine alternatives.
+
+\subsection{How little information reaches the detector}
+In basis $b$, let $p_b(y)$ be the target law of the complete outcome
+$y\in\{-1,1\}^n$. Write $\chi_P(y)$ for the product of the signs
+on the support of $P$. The law changes by $t F_b L G$, where
+$L=\operatorname{diag}(\sqrt{\pi_P})$ and
+\[
+     F_b(y,P)=d^{-1}\mathbf1\{P\preceq b\}\,g_P\chi_P(y).
+\]
+This is the expansion of the outcome projectors in Pauli products,
+followed by independent sign errors. Symmetric errors preserve the
+uniform law, so $p_b(y)\ge a/d$. For a given setting all compatible
+products have distinct supports. Hence by orthogonality of the signs,
+\[
+ C_b=F_b^\top\operatorname{diag}(1/p_b) F_b
+ \preceq a^{-1}\operatorname{diag}
+          \big(\mathbf1\{P\preceq b\}g_P^2\big).
+\]
+Define $A=t^2L(\sum_{j=1}^N C_{b_j})L$. By positive semidefinite
+order and \eqref{eq:poor},
+\[
+ \|A\|_F\le \frac{t^2N}{a}\left(\sum_P\pi_P^2h_P^2\right)^{1/2}
+ \le\frac{4t^2N}{aW_*}\le .36 .
+\]
+
+\clearpage
+Let $P_0$ be the law of all records under the target, and $\bar P$
+the mixture over the conditioned alternatives. Multiply likelihood
+ratios for independent draws $G,G'$ of the perturbation. Independence
+of the shots for a fixed state gives
+\begin{align*}
+ 1+\chi^2(\bar P,P_0)
+ &= \E_{G,G'\mid\mathrm{good}}
+    \prod_{j=1}^N(1+t^2G^\top L C_{b_j}L G')\\
+ &\le p^{-2}\E_{G,G'}\exp(G^\top A G')\\
+ &= p^{-2}\prod_\ell(1-\lambda_\ell(A)^2)^{-1/2}\\
+ &\le p^{-2}\exp\!\left(\frac{\|A\|_F^2}{2(1-\|A\|_F^2)}\right)<1.34
+\end{align*}
+for $p\ge .90$. Each factor in the first line is nonnegative on the
+conditioning event. We bound each by its exponential before removing
+the conditioning. The Gaussian integral follows by diagonalizing
+$A$ and integrating first over $G'$ and then over $G$. The last
+line uses $-\log(1-u)\le u/(1-u)$.
+
+The total variation distance is at most
+$\tfrac12\sqrt{\chi^2(\bar P,P_0)}<.30$ by Cauchy--Schwarz.
+A test with the stated guarantees would give a difference of at
+least $.90-.05=.85$ in rejection probabilities, even after averaging
+over the alternatives. This contradiction proves Theorem~\ref{thm:lower}.
+
+\textbf{Proof of Theorem~\ref{thm:main}.}
+For the uniform ideal case $a=B_\sigma=1$ and
+$q_P=9^{|P|}/(28^n-1)$. In particular $d q_{\max}(\log d)^3\to0$.
+Apply Theorem~\ref{thm:lower} and the rounded schedule of
+Theorem~\ref{thm:design} with Theorem~\ref{thm:upper}. Even with noise,
+$W_*\ge\sqrt{28^n-1}$ absorbs the rounding cost $2\cdot3^n$.
+
+\subsection{A finite bound even when noise concentrates the weights}
+For any $n\ge1$ take $k=\lceil\log(8d)\rceil$. If
+$\delta\le a/(2\sqrt{12}\sqrt{2e k})$, the same impossibility holds
+for $N\le aW_*/(1000\delta^2)$ without a condition on $q_{\max}$.
+To see this, replace $G_P$ by independent fair signs. Now
+$\tau(H^2)=1$ exactly and $\E\tau(H^{2j})\le(2j-1)!!$. Only words with
+even multiplicities survive. Each such word admits a pairing of
+equal labels. For each pairing the weights sum to one and each
+normalized trace has magnitude at most one.
+
+By Markov's inequality, $\tau(H^4)\le12$ and
+$\|H\|_{\op}\le\sqrt{2e k}$ jointly with probability at least
+$1-3/12-d e^{-k}\ge5/8$. On this event $\tau(|H|)\ge1/\sqrt{12}$
+by the same moment inequality. Set $t=2\sqrt{12}\delta$. Positivity
+and the distance promise hold, and $\|A\|_F\le .192$. The exponential
+moment of the two sign vectors is bounded by the Gaussian one above.
+Replace one vector at a time, conditioning on the other and using
+$\cosh u\le e^{u^2/2}$. Thus $1+\chi^2\le(8/5)^2 e^{.020}<2.62$,
+giving total variation below $.64$, again insufficient.

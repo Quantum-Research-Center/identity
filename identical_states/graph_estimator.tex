@@ -1,0 +1,52 @@
+\clearpage
+\section{Scoring a calibrated circuit without a scalar gain}\label{app:estimator}
+For the numerical comparison the target is $I/d$. For setting $b$
+write the law of its full outcome as $p_b(y)+f_b(y)^\top r$,
+where $p_b$ is the uniform-target law and $r$ lists the nonidentity
+Pauli means. We fit this linear map from the probes in
+Section~\ref{sec:aer}. As $p_b(y)>0$ in all the designs, define
+\[
+ x_b(y)=f_b(y)/p_b(y),\quad
+ T_b=\sum_y p_b(y)x_b(y)x_b(y)^\top,\quad
+ J=\sum_b m_b T_b .
+\]
+Here $m_b$ counts both halves and $m_b\ge2$.
+We checked positive definiteness of $J$ numerically. For the $i$th
+outcome of setting $b$ put $z_{bi}=J^{-1} x_b(y_{bi})$.
+Since $\sum_y f_b(y)=0$, $\E x_b=T_b r$ and thus
+$\widehat r=\sum_{b,i} z_{bi}$ is unbiased. At equality,
+$\Cov(\widehat r)=J^{-1}$. This calculation accounts for all
+off-axis components of the detector. In the ideal model $J$ is
+diagonal, with entries equal to the number of compatible readings.
+
+Write $s_b=\sum_i z_{bi}$. Our primary statistic is
+\begin{equation}\label{eq:fullscore}
+ U_{\rm all}=\|\widehat r\|^2-
+ \sum_b\frac{m_b\sum_i\|z_{bi}\|^2-\|s_b\|^2}{m_b-1}.
+\end{equation}
+Each subtraction estimates the trace of the covariance of $s_b$ by
+the unbiased sample variance within that setting. Hence
+$\E U_{\rm all}=\|r\|^2$. Equivalently expand the square into ordered
+pairs, omit every self-pair, and give distinct pairs from the same
+setting weight $m_b/(m_b-1)$. Pairs from different settings have
+weight one. The calculation can use counts alone.
+
+\subsection{Two exact checks at equality}
+At the uniform target let $C_b=J^{-1}T_b J^{-1}$ be the covariance
+of one $z_{bi}$. The mean is zero, so only identical or reversed
+pairs contribute to the variance. The unrestricted sum over all
+two-index covariance products gives $2\Tr(J^{-2})$. Removing
+self-pairs and squaring the weight for the remaining within-setting
+pairs replaces $m_b^2$ by $m_b^3/(m_b-1)$. Therefore
+\[
+ \Var U_{\rm all}=2\Tr(J^{-2})+
+  2\sum_b\frac{m_b^2}{m_b-1}\Tr(C_b^2).
+\]
+The control estimates each half separately, using $J/2$. Its
+independent estimates have covariance $2J^{-1}$, so their inner
+product has variance $4\Tr(J^{-2})$. We compare these predictions
+with fresh null trials. In particular a better score can improve the
+same measurement records without any change of hardware.
+Theorem~\ref{thm:graph} uses the two-half rule under the specified
+depolarization model. The empirical advantage of \eqref{eq:fullscore}
+under a more general channel is a separate observation.

@@ -1,0 +1,426 @@
+\chapterstart{Choosing a strategy}{What makes a strategy optimal?}{sec:design}
+Suppose you have enough time for 120 preparations. Before you begin,
+you must decide which measurements to make and how often. Afterwards
+you must decide what to do with the results. These two choices together
+make a testing strategy.
+
+For most of this report we plan all measurements in advance. We can
+combine their results on a classical computer. We never need to store
+one preparation on the chip while we wait for the next. We even
+allow the source to know our list in advance. A strategy that can
+keep its choices secret has a different advantage \cite{fixed}.
+
+\subsection{Let the hardest fault judge the plan}
+A plan that uses only $ZZ$ looks excellent if the only possible mistake
+is preparing $\Psi^-$. Its success disappears if the error changes the
+sign of $\Phi^+$. To judge a proposed plan, first find the allowed fault
+it is most likely to miss. Then choose the plan with the smallest such
+miss probability, keeping the false alarm probability under control.
+This way of protecting against the worst case is called \emph{minimax}
+testing. The fault stays the same throughout a run.
+
+\subsection{Two questions a laboratory might ask}
+\textbf{How many preparations do we need?} Suppose we require 5\% false
+alarms or less and at least 90\% detection. We want the least number
+of preparations that meets both requirements. For a simple family of
+faults we can sometimes find that exact number. For a large system we
+will bound how quickly it grows as we add qubits.
+
+\textbf{How much do further preparations buy us?} Keep the chip size
+and false alarm limit fixed. Imagine one plan eventually halves the miss
+probability with every 100 additional trials. A second plan halves it
+with every 50. The second has twice the long-run rate of improvement.
+This rate is called an \emph{error exponent}.
+
+A long-run rate alone cannot tell us which plan reaches 90\% detection
+first. In particular, a plan that looks attractive after many trials on
+a small chip can become expensive as the number of qubits increases.
+
+\point{Our contribution}{We relate both questions to the measurements
+the chip permits. We derive the fastest long-run improvement for a
+finite set of calibrated measurements, then bound the cost of reaching
+a fixed accuracy on a growing chip. The two calculations can recommend
+different uses of the same physical link.}
+
+\clearpage
+\subsection{How to measure the evidence in one reading}
+We can make the second question precise using only the probabilities
+in the 50-trial example. Recall that the correct source produces a
+disagreement with probability $.04$, and the specified fault raises
+this to $.175$.
+
+Suppose we see a disagreement. It is $.175/.04=4.375$ times as
+likely under the fault. If we see agreement it is more likely under
+the correct source by a factor of $.96/.825\approx1.16$.
+So several ordinary agreements can be outweighed by a single
+disagreement.
+
+\subsection{Combining evidence over many trials}
+For independent trials we multiply the probability ratios. It is
+easier to add scores, so we take the natural logarithm, written
+$\log$. It turns multiplication into addition. Use the probability
+under the correct source in the numerator every time. The two
+possible scores are then
+\[
+ \begin{aligned}
+ \text{agreement} &: \quad\log(.96/.825)\approx\phantom{-}0.152,\\
+ \text{disagreement} &: \quad\log(.04/.175)\approx-1.476 .
+ \end{aligned}
+\]
+For a correct source the average score per reading approaches
+\[
+  .96\log(.96/.825)+.04\log(.04/.175)\approx .0865 .
+\]
+This average is called the \emph{relative entropy} of the two outcome
+distributions. You can check that the two scores would both be zero
+if the two sources predicted the same probabilities. The larger it is, the
+harder it becomes for this fault to produce records typical of the
+correct source over many repetitions.
+
+\subsection{What if there are many measurements and faults?}
+For a given fault, take the average score for each setting and weight
+it by the fraction of trials using that setting. Find the pair of
+allowed explanations, one correct and one faulty, with the smallest
+weighted score. We want the fractions that make this minimum as
+large as possible.
+
+Appendix~\ref{sec:stein} proves that this best score is exactly the
+best long-run error exponent for a finite menu and independent trials
+scheduled in advance. The proof has two parts. A decision based on
+the observed frequencies attains the rate, and no decision using the
+same observations can do better. Next we work out a case in which
+the fractions themselves can be found by hand.
+
+\clearpage
+\subsection{A first optimal allocation, worked by hand}
+Start with one qubit. In addition to $X$ and $Z$ there is a third
+measurement called $Y$. Together these three \emph{Pauli measurements}
+describe a qubit completely. Give bit 0 the sign $+1$ and bit 1 the
+sign $-1$. A fair bit has mean sign zero. A bit that comes up 0 on
+60\% of trials has mean $.60-.40=.20$.
+
+Take the maximally mixed target $I/2$. Its mean is zero on all three
+axes. A change of state can affect just one mean. We want the best
+long-run protection against small changes in any direction.
+
+\subsection{How much information survives a noisy reading?}
+Suppose the detector flips the sign by mistake with probability $e$.
+It keeps the sign with probability $1-e$, so the recorded mean is
+the true mean multiplied by $g=(1-e)-e=1-2e$. We call $g$ the
+\emph{gain}. For $e=.25$ a true mean of $.20$ becomes $.10$.
+
+The random fluctuation of an average of $m$ independent fair signs has
+size $1/\sqrt{m}$. Halving the signal therefore requires four times
+as many trials for the same precision. Near a fair bit, $m$ noisy
+trials carry roughly the information of $mg^2$ ideal trials.
+
+\begin{center}
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+& $X$ & $Y$ & $Z$\\
+\midrule
+Gain & 1 & 1 & $1/2$\\
+\midrule
+Split evenly, trials & 40 & 40 & 40\\
+Equivalent ideal trials & 40 & 40 & 10\\
+\midrule
+Protect the weakest axis, trials & 20 & 20 & 80\\
+Equivalent ideal trials & 20 & 20 & 20\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The new plan doubles the information in the weakest direction. To
+beat 20 on every axis would require more than $20+20+80=120$
+trials. This proves the allocation is best for this criterion.
+Appendix~\ref{sec:local} shows why a change spread across axes cannot
+do worse than a change on the weakest one.
+
+\point{What the calculation promises}{The numbers illustrate the
+optimal proportions for small changes in the long run. They give
+no guarantee that 120 trials suffice to detect a specified change.}
+
+\clearpage
+\subsection{What if we have to learn the baseline too?}
+Suppose the same detector has a small, unknown bias in favor of bit 0.
+Even with a perfectly random source, the fraction of zeroes we record
+could exceed one half. We need a way to subtract this bias.
+
+If a trusted source is available, we can alternate between its output
+and the candidate's output, using exactly the same readout. Suppose
+the two measured fractions of zeroes are 54\% and 57\%. If the bias
+is the same for both, the three percentage point difference survives
+the subtraction. How precisely do we know that difference?
+
+\subsection{A price for measuring two things}
+Near a fair bit, a fraction estimated from $m$ trials has variance
+about $1/(4m)$. Variance measures the average squared fluctuation around
+the true answer. For independent samples the two variances add when
+we take a difference.
+
+If we spend $r$ of our 120 trials on the reference and $120-r$ on
+the candidate, our approximate variance is
+\[
+             \frac{1}{4r}+\frac{1}{4(120-r)} .
+\]
+The sum is smallest at $r=60$. Indeed, putting both fractions over
+a common denominator shows that we want the product $r(120-r)$ to
+be as large as possible. That product is $60^2-(r-60)^2$.
+
+\begin{center}
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+How we spend 120 trials & Variance & Typical fluctuation\\
+\midrule
+Known baseline, all 120 on candidate & $1/480$ & 4.6 points\\
+60 reference and 60 candidate & $1/120$ & 9.1 points\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The uncertainty measured by the standard deviation doubles. The
+observed three-point difference would be weak evidence in this example.
+
+Appendix~\ref{sec:matched} proves a corresponding result for many
+settings and a broad class of mixed targets. With equal trial costs,
+a known response to changes and an unknown stable additive bias,
+splitting each setting equally is optimal in the small-change limit.
+The best exponent per total trial falls to one quarter of the
+benchmark with a known baseline.
+
+\point{Why stability matters}{If the instrument changes between the
+reference and candidate runs, subtracting their results can introduce
+a spurious signal. We will revisit this assumption with the Torino data.}
+
+\chapterstart{Chip connectivity}{How does the wiring change the answer?}{sec:bell}
+A chip map draws each physical qubit as a dot and each available
+direct two-qubit gate as a link. A set of dots and links is called a
+\emph{graph}. We allow one layer of joint measurements. In a single
+layer, a qubit can participate in at most one pair. A selection of
+links with no shared endpoints is called a \emph{matching}.
+
+\subsection{What does a link let us learn?}
+Use the signs $+1$ and $-1$ from the last section. Multiplying two
+signs gives $+1$ when the bits agree and $-1$ when they disagree.
+This is their \emph{parity}. Write $XX$ for this product when both
+measurements are along $X$. The letter $I$ means ignore a qubit, so
+$XI$ keeps just the first sign.
+\begin{center}\centering
+\begin{minipage}{.45\linewidth}\centering
+\textbf{Separate axes}
+\[
+\Qcircuit @C=.9em @R=1em {
+ \lstick{1}&\gate H&\meter&\rstick{x_1}\cw\\
+ \lstick{2}&\gate H&\meter&\rstick{x_2}\cw
+}
+\]
+\small $XI=x_1,\quad IX=x_2,\quad XX=x_1x_2$
+\end{minipage}\hfill
+\begin{minipage}{.52\linewidth}\centering
+\textbf{Bell basis}
+\[
+\Qcircuit @C=.9em @R=1em {
+ \lstick{1}&\ctrl{1}&\gate H&\meter&\rstick{u}\cw\\
+ \lstick{2}&\targ&\qw&\meter&\rstick{v}\cw
+}
+\]
+\small $XX=u,\quad ZZ=v,\quad YY=-uv$
+\end{minipage}
+\captionof{figure}{At left a Hadamard gate before ordinary readout measures
+$X$ on each qubit. At right a controlled NOT followed by a Hadamard
+reads two joint signs. Both circuits give $XX$. Only the first
+also reports $XI$ and $IX$.}
+\end{center}
+
+The dot joined to a circled plus denotes a controlled NOT gate. It
+flips the second bit when the first is 1. With the following $H$ gate
+it implements a \emph{Bell measurement}. Here the word Bell describes
+how we read the qubits. The source could supply any state.
+
+Run the right circuit on our intended $\Phi^+$ pair. The controlled
+NOT changes its two terms from $00$ and $11$ to $00$ and $10$. The
+$H$ on the first wire then gives $00$ with certainty. Both output
+bits represent positive signs, so $u=v=+1$.
+
+The right circuit learns two parities at once, and a third, $YY$, from
+their product with a minus sign. The price is losing the two separate
+readings. To see why that matters, consider a fault that changes the
+first qubit's $X$ mean while the second stays independently random.
+Every joint sign stays fair. Only the left circuit sees this fault
+\cite{ippoliti}.
+
+\point{A reason to mix circuits}{Joint readings are useful for
+correlations. We still need some separate readings to protect against
+errors affecting just one member of a pair. A noisy joint gate adds
+a further cost each time we use the link.}
+
+\clearpage
+\subsection{How a four-qubit change can go entirely unseen}
+Imagine four qubits with a maximally mixed target $I/16$. A fault
+leaves each bit individually fair, but when we measure along $X$,
+qubits 1 and 3 now agree 65\% of the time. Their product $XIXI$
+has mean $.65-.35=.30$. Suppose this is the only changed product.
+Appendix~\ref{app:notation} gives the state and verifies its distance
+from the target is $.15$.
+\begin{center}\centering
+\includegraphics[width=.94\linewidth]{figures/graph_choices.pdf}
+\captionof{figure}{Each row is a fresh copy. A line joins two sites measured
+together. The center plan can omit a pair. The last plan can also
+change partners if the physical links allow it. The entire list
+can be compiled in advance.}\label{fig:graphs}
+\end{center}
+
+Try measuring $(1,2)$ and $(3,4)$ jointly on every trial. Each joint
+reading requires both members of its pair. The product we need uses
+just one member of each. No amount of repeating those pair measurements,
+even with different choices of local axes, will reveal it.
+
+If a link joins 1 to 3, a joint measurement on that link can expose
+the fault. Even without the link we can read both sites separately
+along $X$ and multiply their signs. A layout without a direct link
+can still support a good test. The link changes how much we can learn
+in a single trial.
+
+\subsection{How many products could change?}
+At each site we can choose $I$, $X$, $Y$ or $Z$. With $n$ qubits this
+makes $4^n$ strings. The all-$I$ string always gives 1, leaving
+$4^n-1$ potentially informative products. There are 15 for two qubits,
+255 for four, and 1,023 for five. A test designed for an unknown
+fault must also handle changes spread among many of them.
+
+\clearpage
+\subsection{What if no single change looks convincing?}
+Try testing the 1,023 products on five qubits one at a time. Give
+each product 240 independent preparations. Raise an alarm if any
+one of the sample means is unusually far from zero. To avoid a flood
+of false alarms, give each check only a tiny share of the 5\% allowance.
+
+Every changed state below is at distance $.15$ from the target.
+The left panel shows how each signal shrinks as more products change.
+The right panel compares detection as we add qubits. Read the rightmost
+points for the five-qubit example.
+\begin{center}
+\includegraphics[width=.94\linewidth]{figures/pooled_failure.pdf}
+\end{center}
+For one changed product, the test detects 74.18\% of faults. With
+243 small changes, it detects only 5.19\%, barely above its 4.33\%
+false alarm rate. The calculation uses exact binomial probabilities, with
+$.025/1023$ allowed in each tail of each check.
+
+\subsection{A way to collect weak evidence}
+In both examples the sum of the squared changes is $.09$. Squaring
+ensures that positive and negative changes count in the same direction.
+But simply squaring a noisy estimate overstates the evidence. A fair
+sign has mean zero, yet its square is always one.
+
+Instead, multiply results from two independent trials. If each has
+mean $c$, the average product has mean $c^2$. With many trials we
+can average over distinct pairs of trials and then add the estimates
+across all products. For a target with a nonzero mean, subtract the
+target mean from each reading first.
+
+A reading of $XX$ and one of $XZ$ both supply the first qubit's
+$X$ sign. Combining all such readings before estimating its squared
+change lets us use more pairs of observations. This builds on tests
+that combine evidence and estimators that reuse measurements
+\cite{restricted,shadows,yu}.
+
+\clearpage
+\subsection{How often should two neighbors be paired?}
+Start with ideal hardware. Let $p$ be the fraction of trials in which
+we measure two neighbors jointly. On the other trials choose the axes
+independently and equally often. Rotate the joint measurement among
+three versions, each covering three of the nine possible two-site
+products. For example, one version yields $XX,YY,ZZ$ and another
+yields $XY,YZ,ZX$. The third covers the remaining three products.
+
+\begin{center}
+\begin{tabular*}{.99\linewidth}{@{\extracolsep{\fill}}lccc@{}}
+\toprule
+Product wanted & Separate trial & Joint trial & All trials\\
+\midrule
+One site, such as $XI$ & $1/3$ & 0 & $(1-p)/3$\\
+Both sites, such as $XZ$ & $1/9$ & $1/3$ & $(1+2p)/9$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+These entries are the chances of learning that particular product.
+The first row decreases with $p$ and the second increases. The smaller
+of the two is largest where they meet. Solving $3(1-p)=1+2p$ gives
+$p=2/5$. Joint measurements on 40\% of trials and separate readings
+on 60\% give every product a one-in-five chance of being measured.
+
+\subsection{From a fraction of trials to a noisy chip}
+For any product $P$, count each available reading with weight equal
+to its squared gain, just as we did with one qubit. Give it zero
+weight when unavailable. Write $h_P$ for this average weight per trial.
+A value of $.2$ means that 100 trials give about 20 ideal trials'
+worth of information near the maximally mixed target.
+
+\textbf{Long-run protection.} On a fixed chip we maximize the smallest
+$h_P$. Call the resulting number $\Lambda$ (lambda). It determines the
+best error exponent for small changes around $I/d$. One product with
+the smallest weight can account for the entire fault.
+
+\textbf{A fixed accuracy as the register grows.} Now the combined
+noise in the many estimates of squared changes matters. With $N$
+trials the variance of each such estimate at the target scales like
+$1/(Nh_P)^2$. This leads to a different cost for a proposed plan,
+\[
+                  W=\sqrt{\sum_{P\ne I}\frac{1}{h_P^2}} .
+\]
+We want $W$ small. It penalizes weak coverage of a product more
+heavily when many other products suffer the same problem.
+Appendices~\ref{sec:graph} and \ref{sec:localgraph} prove both results
+for the stated model of noise.
+
+\clearpage
+\subsection{What the two calculations tell us about a chip}
+Consider the general test against all states at distance at least
+$\delta$ from $I/d$. With one layer of measurements per preparation
+and a schedule chosen in advance, the required number of copies grows
+in proportion to
+\[
+                        \frac{\text{smallest achievable }W}{\delta^2}.
+\]
+This is a bound up to constant factors for sufficiently large registers
+and $0<\delta\le .15$. A strategy based on the combined squared changes
+achieves this order. A lower bound shows that even more general detectors
+on the allowed pairs cannot improve the order. This second step is what
+makes the result a limit on measurement strategies.
+
+\begin{center}
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}lr@{}}
+\toprule
+Allowed measurements on ideal hardware & Growth of the best $W$\\
+\midrule
+Only separate sites & $(\sqrt{28})^n\approx 5.29^n$\\
+Fixed disjoint pairs, each optional, even $n$ & $376^{n/4}\approx 4.40^n$\\
+Any choice of disjoint pairs per trial & $4^n$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+For separate Pauli readings, earlier lower and upper bounds had
+bases $\sqrt{27}$ and $\sqrt{30}$ \cite[Theorem~1.5]{adly}. Our
+two bounds meet at $\sqrt{28}$. The last row reaches the growth
+rate for unrestricted measurements within each copy \cite{fixed}.
+If the number of neighbors per qubit stays bounded, there is an additional exponential cost
+as the register grows. Appendix~\ref{sec:consequences} gives the
+conditions and bounds. These factors describe growth. An exact trial count on a four-qubit
+chip needs a separate calculation.
+
+\subsection{A link worth using for just one goal}
+Suppose site readings are perfect and a joint gate keeps 59\% of a
+product's mean. The extra coverage improves the weakest direction
+because $.59>1/\sqrt{3}\approx .577$. But to reduce $W$ the gain
+must exceed $\sqrt{29}/9\approx .598$. For this link the cost of
+giving up individual readings outweighs the value of extra joint
+readings under the second criterion.
+
+On a path with uniform noise, the best small-change exponent needs
+only one largest set of disjoint links, using each on some fraction
+of trials. Allowing partners to change can still lower $W$. On a real
+chip even neighboring links can have different gains. We next ask what
+can actually be inferred from the counts on three such pairs.
+
+\point{Scope of the comparison}{These thresholds describe a model
+where noise shrinks the means by known factors. A manufacturer's gate
+error rate alone cannot tell us which side of the threshold a link lies on.}

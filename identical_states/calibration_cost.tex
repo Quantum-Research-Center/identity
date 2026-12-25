@@ -1,0 +1,61 @@
+\clearpage
+\subsection{What does a trusted reference cost?}\label{sec:matched}
+Suppose the laboratory can prepare a trusted copy of $\sigma$.
+It can then alternate between a reference and a candidate on the
+same detector. Which should receive more of a fixed budget?
+
+Keep the full-rank target of Appendix~\ref{sec:local}. Assume the
+detector's response to a change is known but its baseline is not.
+For setting $b$ let the reference law be $p_b$ and the candidate
+law be $p_b+F_b(\rho-\sigma)$, where $F_b$ is linear. The stacked
+baseline $p$ belongs to a compact convex set $\mathcal P$ of
+strictly positive probabilities with nonempty interior relative
+to the product of the probability simplices. All these models must
+give valid probabilities for every state. For example, adding a
+small multiple of the identity to each strictly positive effect,
+with the multiples summing to zero, changes the baseline but leaves
+the response to traceless changes unchanged. Assume no drift between
+the reference and candidate trials.
+
+\begin{limitresult}[Cost of unknown offsets]
+For a fixed finite menu with equal costs per shot, define
+\[
+ I_b(H;p_b)=\sum_y\frac{[F_b(H)]_y^2}{p_b(y)},\qquad
+ L=\max_{w}\min_{p\in\mathcal P,H\in\mathcal H}
+             \sum_b w_b I_b(H;p_b).
+\]
+Counting both kinds of shots, the optimal small-gap coefficient
+$\lim_{\delta\downarrow0}\mathcal E_\delta/(2\delta^2)$ equals
+$L/4$. Use a maximizing $w$ and split each setting equally between
+reference and candidate. Here $L$ is the benchmark with a common
+known baseline in the two hypotheses, using a design fixed before
+that baseline is specified.
+\end{limitresult}
+
+\begin{proof}
+Write $r_b,c_b$ for the fractions assigned to reference and
+candidate, summing to one over both groups and settings.
+By convexity, a candidate beyond the boundary can be moved to
+distance $\delta$ while interpolating its baseline toward the null
+baseline by the same fraction. This cannot increase either divergence.
+
+For positive fractions the minimizing null and alternative baselines
+differ by $O(\delta)$ on each setting. Indeed equal baselines give
+cost $O(\delta^2)$ and the reference term bounds the squared
+difference by Pinsker's inequality. Write their difference as
+$2\delta z_b$. Expanding as in \eqref{eq:local}, the leading cost
+divided by $2\delta^2$ is
+\[
+ \sum_{b,y}\frac{r_b z_b(y)^2+c_b(z_b(y)-[F_b(H)]_y)^2}{p_b(y)}
+ \ \ge\ \sum_b\frac{r_bc_b}{r_b+c_b} I_b(H;p_b).
+\]
+Equality uses $z_b=c_b F_b(H)/(r_b+c_b)$. This shift is feasible
+at any interior $p$ for sufficiently small $\delta$. For the upper
+bound one may first mix every minimizing $p$ with a fixed interior
+point by a fixed small fraction, giving uniform room for these
+bounded shifts even as the design varies. Then let that fraction
+vanish. Zero weights follow by continuity, taking $0/0=0$ here.
+Finally $r_bc_b/(r_b+c_b)\le(r_b+c_b)/4$, with equality for a
+balanced split. Positive balanced designs approximate any maximizing
+$w$, proving both bounds.
+\end{proof}

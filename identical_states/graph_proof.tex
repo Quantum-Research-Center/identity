@@ -1,0 +1,312 @@
+\section{Achieving the budget with a fixed list}\label{app:upper}
+\subsection{Two consequences of optimality}
+Use $h_P=h_{S(P)}$ for the optimal values in \eqref{eq:design},
+$W=W_G$ and $D_0=\operatorname{diag}(1/h_P)$, so $\Tr D_0^2=W^2$.
+In this appendix coordinates exclude the identity. Differentiating
+the objective towards the column of any matching $M$ gives
+\begin{equation}\label{eq:dual}
+ \sum_{P\ne I} v_M(S(P))h_P^{-3}\le W^2 .
+\end{equation}
+Conversely, these inequalities certify optimality by convexity. For
+any positive feasible profile $u$, put
+$R(u)=\max_M\sum_P v_M(S(P))u_P^{-3}/\sum_P u_P^{-2}$
+and $W(u)^2=\sum_P u_P^{-2}$. Then
+\begin{equation}\label{eq:cert}
+ W(u)/R(u)\le W_G\le W(u).
+\end{equation}
+Indeed $W(u)^2=\sum_P(h_P/u_P^3)^{2/3}(h_P^{-2})^{1/3}$
+and H\"older gives $W(u)^6\le(\sum_P h_P/u_P^3)^2 W_G^2$.
+The sum in parentheses is at most $R(u)W(u)^2$ by feasibility of $h$.
+
+For the empty matching alone, \eqref{eq:dual} implies
+$\eta_S^2/h_S^3\le W^2$ for every nonempty support, since the $3^{|S|}$
+words cancel its frequency factor. Also, for the full support every
+matching has $v_M([n])\le \eta_{[n]}^2 3^{-n/2}$. Counting the
+$3^n$ full words shows $W\ge 3^n/\eta_{[n]}^2$. Consequently
+\begin{equation}\label{eq:diffuse}
+ W h_S\ge(W\eta_S^2)^{1/3}\ge3^{n/3},
+ \qquad d\max_P(h_P^{-2}/W^2)\le (2/3^{2/3})^n.
+\end{equation}
+The estimates are uniform even when the gains depend on $n$.
+
+\subsection{Replacing fractions with an actual list}
+Draw $m=\lceil100 B_\sigma W/\delta^2\rceil$ independent settings from
+the optimal mixture with the equal local basis choices described in
+Appendix~\ref{sec:graph}. For shot $j$ let $g_{jP}$ be the gain of
+$P$, zero if unavailable. A compatible product uses $\eta_{S(P)}$
+times the pair gains on its included edges. Put $H_P=\sum_j g_{jP}^2$.
+Then $\E H_P=mh_P$. The lower-tail Chernoff bound for independent
+$[0,1]$ variables and a union bound give
+\[
+ \Pr\{\exists P:H_P<mh_P/2\}\le 4^n\exp[-m\min_P h_P/8]<1
+\]
+by \eqref{eq:diffuse} for $0<\delta\le1/2$. Fix any successful list
+and repeat it twice. This is an existence proof with a verifiable
+criterion. Enumeration of all strings can be expensive. No outcome
+is used to choose the list.
+
+\clearpage
+\subsection{Controlling variance away from the target}
+When available, the observed sign $Y_{jP}$ has mean $g_{jP}r_P$.
+In either half estimate $r_P$ by summing $A_j(P)=g_{jP}Y_{jP}/H_P$,
+taking missing entries to be zero. The expectation of the sum is
+$r_P$. For $C=\sum_j\Cov(A_j)$ we have
+$0\preceq C\preceq L=\sum_j\E A_j A_j^\top$.
+
+If $P,Q$ are jointly available, the product of the signs equals,
+up to a known phase sign $\pm1$, the sign of the Pauli word $R$ in
+$PQ=\pm R$. This includes the Bell identity $XX\cdot ZZ=-YY$.
+The measured commuting subgroup contains that word. Use $r_I=g_{jI}=1$.
+Since $g_{jR}\le1$, Cauchy--Schwarz implies
+\[
+ |L_{PQ}|\le |r_R|\frac{\sum_j g_{jP}g_{jQ}}{H_P H_Q}
+       \le\frac{|r_R|}{\sqrt{H_P H_Q}} .
+\]
+If there is no shared setting, $L_{PQ}=0$. For fixed $R$ each row
+has at most one such column, and conversely, since multiplication
+by a fixed Pauli permutes Pauli labels up to phase. Summing
+$1/(H_P H_Q)$ over those pairs costs at most $\sum_P H_P^{-2}$.
+Eigenvalue monotonicity and the triangle inequality now give
+\begin{equation}\label{eq:cov}
+ \|C\|_F\le\|L\|_F\le
+ \sqrt{\sum_P H_P^{-2}}\sqrt{d\Tr(\rho^2)}
+ \le(2W/m)(B_\sigma+\sqrt x).
+\end{equation}
+At $I/d$ the off-diagonal terms vanish and $C_{PP}=1/H_P$.
+
+Let $\theta=r-s$. Subtract $x$ from \eqref{eq:split} and expand,
+writing $\xi,\xi'$ for the two independent centered errors. The
+three terms $\theta^\top\xi,\theta^\top\xi',\xi^\top\xi'$ are pairwise
+uncorrelated, so
+\[
+ \E U=x,\qquad
+ \Var U=2\theta^\top C\theta+\Tr C^2\le2x\|C\|_F+\|C\|_F^2.
+\]
+Reject for $U>2\delta^2$. At equality Chebyshev gives a false alarm
+bound of $10^{-4}$. For $x\ge4\delta^2$, \eqref{eq:cov} gives
+$z=\|C\|_F/x\le (2W/m)(B_\sigma/(4\delta^2)+1/(2\delta))\le .01$.
+Missing a change requires an error at least $x/2$, so its probability
+is at most $8z+4z^2\le.0804$. This proves the upper bound. The
+large constant is a consequence of using only second moments.
+The simulations use smaller budgets and calibrated thresholds.
+
+\subsection{A check on the separate-site limit}
+Give each of $3^n$ ideal settings $l$ runs in each half. A product
+of support size $k$ appears in $K=3^{n-k}$ settings. At $I/d$,
+multiplying two estimates within each setting and averaging the
+$K$ products gives variance $1/(K l^2)$. Pooling compatible shots
+before multiplication gives $1/(K^2 l^2)$. Distinct Pauli words
+have zero covariance at the uniform null, including when their
+supports overlap. Summing with multiplicity $\binom nk3^k$ yields
+$(30^n-3^n)/m^2$ and $(28^n-1)/m^2$, respectively, for $m=3^nl$.
+
+\clearpage
+\section{A lower bound for general measurements}\label{app:lower}
+\subsection{What limits a detector with many outcomes?}
+Take any announced list of $N$ measurements. For shot $j$ and
+nonzero effect $E_y$, suppress $j$ and write
+$p^0_y=\Tr E_y/d$, $a_y(P)=\Tr(PE_y)/\Tr E_y$. The outcome law
+is $p^0_y(1+a_y^\top r)$. Define the average information matrix
+\[
+ T=\frac1N\sum_j\sum_y p^0_y a_y a_y^\top .
+\]
+The proof needs only that $T$ is positive semidefinite and
+\begin{equation}\label{eq:trace}
+                        \Tr(D_0^3 T)\le W^2 .
+\end{equation}
+We verify this even for the enlarged class \eqref{eq:effects}.
+The contribution $a_y^\top D_0^3 a_y$ is convex in the normalized
+effect, so it suffices to consider a product of pure states on the
+blocks followed by the noise. On a single pure qubit the sum of
+squared Pauli means is one. On a two-qubit pure state the reduced
+states have the same spectrum. Their squared Bloch lengths are
+both $t\in[0,1]$. The nine joint means have squared sum $3-2t$,
+by orthogonality and purity. The sums on the four possible local
+supports, including the empty one, are therefore
+\[
+ (1,t,t,3-2t)=t(1,1,1,1)+(1-t)(1,0,0,3).
+\]
+The first vector on the right has the support totals of two single
+sites, the second those of a Bell pair. The edge depolarization
+multiplies every nonempty entry by $\gamma_e^2$. Dropping this
+penalty in the single-site component can only increase the sum.
+The site factors multiply both sides by the same $\eta_S^2$.
+
+Support totals multiply across blocks. Expanding the resulting
+mixture expresses an upper bound as a convex combination of totals
+$3^{|S|} v_{M'}(S)$ for submatchings $M'\subseteq M$. Since $D_0$
+is constant within each support, \eqref{eq:dual} proves
+\eqref{eq:trace} pointwise and hence after averaging. This argument
+does not assume that $T$ is diagonal. For continuous outcome spaces
+the same calculation integrates with respect to the trace measure.
+
+\subsection{Why a scalar constraint is insufficient by itself}
+The budget in \eqref{eq:trace} controls a weighted trace. A
+second-moment lower bound will instead require a sum of squared
+eigenvalues. Concentrating the information on a few linear combinations
+could make those squares large. We construct perturbations avoiding
+these directions while keeping their covariance close to a diffuse
+diagonal covariance. The next step handles off-diagonal entries
+between supports of very different costs.
+
+For contrast, if $T$ were diagonal we could discard all coordinates
+with $(D_0)_{ii} T_{ii}>2$. By \eqref{eq:trace} they have at most
+half the mass of $D_0^2/W^2$. For a general detector, two individually
+weak directions may form a linear combination that is very well
+measured. Simply discarding large diagonal entries would leave that
+combination in the prior.
+
+\clearpage
+\subsection{A matrix truncation lemma}\label{app:filter}
+\begin{proposition}\label{prop:filter}
+Let $D_0$ be a positive diagonal matrix, $W^2=\Tr D_0^2$ and
+$T\succeq0$ satisfy \eqref{eq:trace}. There exists $K\succeq0$ with
+\[
+ \Tr K=1,\qquad K\preceq D_0^2/(.98 W^2),\qquad
+            \|K^{1/2}T K^{1/2}\|_F\le40/W.
+\]
+\end{proposition}
+\begin{proof}
+Set $B=D_0 T D_0$, so $\Tr(D_0 B)\le W^2$. Split the coordinates
+into spaces $V_j$ according to $2^j\le (D_0)_{ii}<2^{j+1}$.
+Write $B_j$ for the compression to $V_j$. On each $V_j$ retain
+only eigenvectors of $B_j$ with eigenvalue at most $256\cdot2^j$.
+The discarded dimension is at most $\Tr B_j/(256\cdot2^j)$.
+The total loss of trace against $D_0^2$ is at most
+\[
+             \sum_j 4^ {j+1}\Tr B_j/(256\cdot2^j)
+             \le W^2/64 .
+\]
+
+Group the spaces by $j$ modulo five. In each retained space impose
+the additional linear equations $v^\top B u=0$ for all $u$ in
+higher original spaces of the same residue class. This takes at most
+$\sum_{\ell\ge1}\dim V_{j+5\ell}$ dimensions out of space $j$.
+Summing the trace loss in reverse order gives at most
+\[
+ \sum_k\dim V_k\sum_{\ell\ge1}4^{k-5\ell+1}
+ \le \frac4{4^5-1} W^2 .
+\]
+Together the two losses are below $.02W^2$. Let $\Pi_j$ be the
+remaining orthogonal projections, $P_c$ their sum for residue $c$,
+$\Pi=\sum_c P_c$, and $Z=\Tr(D_0^2\Pi)\ge.98W^2$. Take
+$K=D_0\Pi D_0/Z$. This gives the first two properties.
+
+Each $P_c B P_c$ is block diagonal by construction. Thus
+\[
+ \sum_c\|P_c B P_c\|_F^2
+ \le\sum_j 256\cdot2^j\Tr B_j\le256 W^2.
+\]
+Finally $K^{1/2}TK^{1/2}$ and $T^{1/2}KT^{1/2}$ have the same
+nonzero eigenvalues. For each $c$, the same identity equates
+$\|T^{1/2}D_0 P_c D_0 T^{1/2}\|_F$ with $\|P_c B P_c\|_F$.
+The triangle inequality followed by Cauchy--Schwarz over the five
+classes gives $\sqrt{5\cdot256}\,W/Z<40/W$.
+\end{proof}
+
+Why split into five classes? Removing a direction from a space with
+small diagonal entries costs little trace. A direction in a much
+more expensive space can therefore be protected by imposing one
+orthogonality constraint in each cheaper space. The geometric spacing
+makes their total cost small. Five is just a convenient choice that
+keeps the loss below two percent. This lemma concerns positive
+matrices alone and does not assume commuting measurements.
+
+\clearpage
+\subsection{Producing states with the promised distance}\label{app:hard}
+Let $Q=D_0^2/W^2$, $q_{\max}=\|Q\|_{\op}$, and $K$ be as in
+Proposition~\ref{prop:filter}. For independent real standard Gaussian
+coordinates $G$, form the traceless Hermitian perturbation
+$H=\sum_P (K^{1/2}G)_P P$, and write $\tau=\Tr/d$. We claim
+\begin{equation}\label{eq:good}
+      \Pr\{\|H\|_{\op}\le2.1,\quad \tau(|H|)\ge2/3\}=1-o(1).
+\end{equation}
+All estimates are uniform over the measurement schedule.
+
+First, $\E H^2\preceq I/.98$. Indeed one can add an independent
+Gaussian perturbation with covariance $Q/.98-K$ to obtain diagonal
+coefficient covariance $Q/.98$. Its second matrix moment is $I/.98$,
+and independent centered summands add positive second moments.
+Also $\E\tau(H^2)=\Tr K=1$. By Pauli orthogonality the maximum
+variance parameter of a unit Frobenius linear functional is
+$v^2=d\|K\|_{\op}\le d q_{\max}/.98$. Corollary 2.2 and Lemma 2.5 of
+\cite{bbvh} applied to this Gaussian matrix give, with probability at
+least $1-d^{-1/2}$,
+\[
+ \|H\|_{\op}\le 2/\sqrt{.98}
+ +C\left[v^{1/2}(\log d)^{3/4}+v\sqrt{\log d}\right].
+\]
+Here the free comparison norm is at most
+$2\|\E H^2\|_{\op}^{1/2}$ and the rank-one variance parameter is
+at most $v^2$. Equation~\eqref{eq:diffuse} makes the correction $o(1)$.
+
+Next, convexity of $\tau(|H|^4)$ and conditional Jensen allow us to
+add the same independent perturbation for an upper bound. For the
+diagonal covariance the three Gaussian pairings give
+\[
+ \E\tau(H^4)\le
+ \frac{2+\sum_{P,R}Q_{PP}Q_{RR}\epsilon_{PR}}{.98^2}
+ \le \frac{2+d q_{\max}}{.98^2},
+ \qquad PRPR=\epsilon_{PR} I .
+\]
+Two pairings give one each. The crossing gives the commutation sign.
+Including the identity at zero weight, the sign matrix has orthogonal
+rows of length $d$. For two distinct rows, multiplying the column
+label by a Pauli anticommuting with their product pairs opposite
+terms. Thus its operator norm is $d$ and $\sum_P Q_{PP}^2\le q_{\max}$.
+
+H\"older applied to a uniformly chosen absolute eigenvalue gives
+$\E\tau(|H|)\ge(\E\tau(H^2))^{3/2}/\sqrt{\E\tau(H^4)}
+\ge .98/\sqrt{2+o(1)}>2/3$ for large $n$.
+The reverse triangle inequality and normalized Frobenius bound on
+the normalized trace norm give a Lipschitz constant
+$\sqrt{\|K\|_{\op}}$ in $G$. The Gaussian Poincar\'e inequality
+therefore gives variance $o(1)$, proving \eqref{eq:good}.
+Condition on this event and take $\rho_G=\sigma+3\delta H/d$.
+Its trace is one, its least eigenvalue is at least
+$(a-6.3\delta)/d\ge0$, and $D(\rho_G,\sigma)\ge\delta$.
+
+\clearpage
+\subsection{The law of all records under a hidden change}
+For measurement $j$ let $p_y=\Tr(E_y\sigma)\ge a p^0_y$. Define
+$C_j=\sum_y (p^0_y)^2a_y a_y^\top/p_y$. The probability of outcome
+$y$ changes by $t p^0_y a_y^\top K^{1/2}G$ with $t=3\delta$.
+Consequently $\sum_j C_j\preceq NT/a$ and
+\[
+ A=t^2 K^{1/2}\Big(\sum_j C_j\Big)K^{1/2},
+ \qquad \|A\|_F\le40 t^2 N/(aW)\le.36
+\]
+if $N\le aW/(1000\delta^2)$. Draw $G$ once and hold the resulting
+state fixed for all copies. Let $\bar P$ be the mixture law of the
+records after conditioning on \eqref{eq:good}, let $P_0$ be their
+target law, and let $p$ denote the probability of that event.
+
+For two independent prior draws, multiplying their likelihood ratios
+and averaging over the null gives
+\begin{align*}
+ 1+\chi^2(\bar P,P_0)
+ &=\E_{G,G'\mid\mathrm{good}}\prod_j
+   (1+t^2G^\top K^{1/2}C_jK^{1/2}G')\\
+ &\le p^{-2}\E_{G,G'}\exp(G^\top A G')\\
+ &=p^{-2}\prod_\ell(1-\lambda_\ell(A)^2)^{-1/2}\\
+ &\le p^{-2}\exp\!\left[\frac{\|A\|_F^2}{2(1-\|A\|_F^2)}\right]<1.34
+\end{align*}
+for $p\ge.9$. The factors are nonnegative on the good event.
+We use $1+u\le e^u$ before dropping the conditioning. The Gaussian
+integral follows by diagonalizing $A$ and integrating one vector at a
+time. The last bound uses $-\log(1-u)\le u/(1-u)$.
+
+The total variation between the two laws is below
+$\sqrt{.34}/2<.30$. A successful test, even with a randomized final
+decision, would separate rejection probabilities by at least
+$.90-.05=.85$. This contradiction proves the lower bound of
+Theorem~\ref{thm:graph}. It applies to any processing of the records.
+
+\textbf{A check against the unrestricted benchmark.}
+For an arbitrary one-copy measurement $\Tr T\le d-1$ because
+$\sum_P a_y(P)^2=d\Tr[(E_y/\Tr E_y)^2]-1$.
+Taking $D_0=(d+1)I$ on the $d^2-1$ coordinates gives
+$\Tr(D_0^3T)\le(d+1)^2(d^2-1)=W^2$ and
+$q_{\max}=1/(d^2-1)$. The same proof thus recovers the fixed
+single-copy lower rate of \cite{fixed}. Appendix~\ref{sec:complete}
+gives an attaining construction using only a single layer of pairs.

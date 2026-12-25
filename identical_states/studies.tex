@@ -1,0 +1,377 @@
+\clearpage
+\section{Study I. Where does the gain come from?}\label{sec:ideal}
+\subsection{What stays the same in each comparison}
+We simulated independent copies of $I/d$ and the equally distant
+alternatives in \eqref{eq:tilt}. On each size from one to five qubits,
+the budget was $N=240(4^n-1)$. We divided it into two equal groups.
+Within each group we took the floor of each planned count and gave the
+remaining runs to the settings with the largest fractional remainders.
+At five qubits this gives 505 or 506 runs per setting in each group.
+
+For every setting $b$ we drew counts of \emph{whole} outcomes $y$ from
+one multinomial distribution. Its probabilities are
+\begin{equation}\label{eq:law}
+ p_b(y)=\frac1d\left[1+\sum_{P\preceq b,\ P\ne I}
+                  g_P r_P\chi_P(y)\right],
+ \qquad \chi_P(y)=\prod_{i:P_i\ne I} y_i .
+\end{equation}
+Here $y_i$ is the sign at site $i$. Expanding the product of the
+one-qubit measurement projectors gives the formula. In this first study
+all $g_P=1$. Sampling the products separately would break some of
+the correlations in the records.
+
+Each simulated experiment was scored in several ways. The largest
+signal rule takes the largest absolute difference between a product
+sum and its target mean, divided by its target standard deviation
+$\sqrt{m_P(1-g_P^2s_P^2)}$. The other rules estimate $x$. We vary
+whether they combine compatible settings before or after estimating
+a square, and whether they use two halves or every distinct pair.
+Appendix~\ref{app:rules} gives the formulas.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.97\linewidth]{figures/pooled_comparison.pdf}
+\caption{Each point represents 2,000 five-qubit trials with 245,520
+copies per trial. At a given spread all five rules use the same
+bit strings. Curves labeled halves multiply estimates from separate
+groups. The two all-pairs curves differ only in whether they include
+pairs from different bases.}
+\label{fig:trial}
+\end{figure}
+
+\subsection{How we set a fair rejection threshold}
+For each design we simulated 3,999 independent experiments under
+equality. For each statistic we reject strictly above its 200th
+largest reference value. Under equality the rank of a new experiment
+among 4,000 exchangeable experiments is uniform with random tie
+breaking. Strict comparison can only reduce rejection, so the false
+alarm probability is at most $200/4000=.05$, averaged over threshold
+generation. For the combined rule we use the 100th largest value
+for each of the largest signal and $U$, then reject if either exceeds
+its threshold. The union bound gives the same protection.
+
+\clearpage
+We froze each threshold and generated 2,000 new experiments per case,
+including a fresh null sample. Conditional on the threshold, each
+reported percentage has a standard error of at most 1.12 percentage
+points. The threshold itself has sampling uncertainty. For $U$, the
+observed null rates across 58 designs ranged from 3.80\% to 6.55\%
+and averaged 4.89\%. A fresh calibration on real equipment would also
+have to account for uncertainty in the detector model.
+
+\subsection{Separating three changes to the experiment}
+First keep one sign from each run, with a separate set of 240 runs
+per product. On five qubits the exact individual checks in
+\eqref{eq:peak} detect the fully spread change 5.19\% of the time.
+Combining squared changes in these one-sign records with $U$ gives
+12.55\% in simulation. The change of statistic alone leaves a large
+shortfall.
+
+Now spend the same copies measuring full settings and keep all the
+bits. The largest signal rule detects 10.00\% of the fully spread
+changes. Even when we use every available sign, requiring a single
+convincing discrepancy can miss most of the changes.
+
+\begin{center}\small
+\captionof{table}{Rejection percentages on the same five-qubit records.
+The first column is a false alarm check. The next three columns all
+have $D=.15$. The final row uses both the first and fifth statistics
+at stricter thresholds.}\label{tab:controls}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Rule & No change & One product & 243 products & Random rotation\\\midrule
+Largest signal & 3.75 & 100.00 & 10.00 & 100.00\\
+Within bases, two halves & 4.50 & 71.20 & 70.15 & 71.55\\
+Across bases, two halves & 4.60 & 81.05 & 80.10 & 83.50\\
+Within bases, all pairs & 4.40 & 90.00 & 88.95 & 92.10\\
+Across bases, all pairs ($U$) & 5.95 & 95.60 & 95.45 & 97.80\\
+Combined & 4.10 & 100.00 & 91.45 & 99.95\\\bottomrule
+\end{tabular}
+\end{center}
+Finally, separate the effect of pooling from the effect of using all
+pairs. For the spread case, pooling gains 9.95 percentage points
+with two halves and 6.50 points with all pairs. The latter
+difference has a paired standard error of .58 points at the chosen
+thresholds. With pooling already in place, using all pairs gains
+15.35 points. These comparisons share the data within each column.
+The exact one-sign calculation uses a different schedule and cutoff.
+
+\subsection{Could a lucky threshold explain the improvement?}
+The 5.95\% and 4.40\% false alarm rates in Table~\ref{tab:controls}
+could favor pooling. We repeated the comparison 20 times. Each time
+we drew a fresh set of 3,999 null calibration experiments, then 1,000
+new null experiments and 1,000 new spread alternatives. For the
+two all-pairs rules, mean false alarm rates were 4.925\% across
+bases and 5.055\% within bases. Detection averaged 95.165\% and
+89.610\%, respectively. The mean paired gain was 5.555 percentage
+points with an approximate 95\% interval of 5.14 to 5.97 points,
+using the sample standard deviation of the 20 differences divided by
+$\sqrt{20}$ and a $t$ multiplier with 19 degrees of freedom. For two
+halves the gain was 10.43 points (9.88 to 10.98).
+
+\subsection{Is the spread example typical?}
+For a separate check, we rotated the same spectrum by a unitary
+obtained from the QR decomposition of a complex Gaussian matrix.
+We used one fixed draw per size from two to five qubits, independently
+of calibration. This change can affect products of many different
+weights. The largest signal rule detected every trial for this
+five-qubit draw. A change in many products may still have one
+conspicuous feature. This example also explains why a conclusion
+about the hardest state requires a proof, even after many trials.
+\clearpage
+\section{Study II. Which physical qubit should we read?}\label{sec:paths}
+\subsection{A choice the chip layout makes possible}
+For a qubit whose detector often confuses zero and one, we can first
+rotate into the requested basis and transfer the resulting bit to a
+neighbor. A controlled NOT adds noise, so this helps only if the
+neighbor's detector is sufficiently better. This uses the idea of
+redundant readout \cite{active}. We keep just one reading.
+\begin{figure}[htbp]\centering
+\begin{minipage}{.45\linewidth}\centering
+\textbf{Direct readout}
+\[
+\Qcircuit @C=1.2em @R=1.1em {
+ \lstick{\rho_i}&\gate{R_a}&\meter&\cw\\
+ \lstick{\ket{0}}&\qw&\qw&\qw
+}
+\]
+\end{minipage}\hfill
+\begin{minipage}{.50\linewidth}\centering
+\textbf{Readout through a neighbor}
+\[
+\Qcircuit @C=1.2em @R=1.1em {
+ \lstick{\rho_i}&\gate{R_a}&\ctrl{1}&\qw&\qw\\
+ \lstick{\ket{0}}&\qw&\targ&\meter&\cw
+}
+\]
+\end{minipage}
+\caption{The rotation $R_a$ is $H$ for $X$, $S^\dagger$ followed by
+$H$ for $Y$, and the identity for $Z$. The upper wire can be part
+of an entangled input. Only the lower site is initialized by the analyzer.}
+\end{figure}
+
+We used the 26 February 2025 snapshots of IBM Sherbrooke (127 qubits,
+ECR gates) and Torino (133 qubits, CZ gates) \cite{ibm}. We screened
+out sites with readout error at least 25\% and links with gate error
+at least 15\%. As a reproducible way of sampling different regions
+\cite{mapping}, we ranked simple paths of ten sites by
+\begin{equation}\label{eq:path}
+ C(P)=\sum_{i\in P}r_i+\sum_{\{i,j\}\ {\rm along}\ P} e_{ij},
+\end{equation}
+where $r_i$ is the reported readout error and $e_{ij}$ the smaller
+available native gate error. Counting reversals once and starting
+at the lower numbered endpoint gives 921 paths on Sherbrooke and
+907 on Torino. We chose the minimum, median and 90th percentile
+scores. For $n$ qubits we used the first $2n$ sites in consecutive
+candidate and helper pairs. Appendix~\ref{app:graphs} gives both
+connectivity graphs and the physical qubit numbers. This score
+selects paths. The simulation uses the gates that actually run.
+
+\subsection{From a compiled circuit to a detector error}
+We compiled both circuits on each physical pair with Qiskit 2.6.3
+with basic routing and optimization level 1. We used Aer 0.18.4 and
+IBM Runtime 0.53.0. The state enters just
+before analysis. We applied the detector assignment errors once,
+in the final physical wire order. Four probes
+$\ket{0},\ket{1},\ket{+},(\ket{0}+i\ket{1})/\sqrt2$ recover the
+offset and three coefficients of each measured sign. All coefficients
+off the requested axis were below $10^{-11}$ in magnitude.
+
+Write the raw mean as $b+\lambda r$ where $r$ is the ideal mean.
+From each raw sign $Y$ we draw a fresh sign with conditional mean
+$(Y-b)/(1+|b|)$. This is feasible since the magnitude is at most
+one. It removes the offset, at the cost of lowering the gain to
+$\eta=\lambda/(1+|b|)$. For each site and axis the selected circuit
+uses the larger gain, breaking ties in favor of direct readout.
+
+\begin{center}\small
+\textbf{Example on the middle path of Torino}\\[5pt]
+$\underbrace{\boxed{50}\to\boxed{49}}_{\text{read 49}}\;-\;
+ \underbrace{\boxed{48}\to\boxed{47}}_{\text{read 47}}\;-\;
+ \underbrace{\boxed{46}\to\boxed{55}}_{\text{read 55}}\;-\;
+ \underbrace{\boxed{65}\to\boxed{66}}_{\text{read 66}}\;-\;
+ \underbrace{\boxed{67}\quad\boxed{74}}_{\text{read 67}}$\\[5pt]
+Arrows show where the analyzer transfers a bit before readout in the snapshot model.
+\end{center}
+
+\clearpage
+\subsection{How the chosen sites affect detection}
+We assume independent errors across disjoint pairs. This lets us
+use \eqref{eq:law} for entangled inputs too. For a check, we compared
+it with a joint four-wire Aer simulation on the middle path of each
+chip for both detector policies and all nine two-qubit settings.
+After normalization the largest probability difference was below
+$3.1\times10^{-11}$. The numerical trace loss was below $10^{-9}$.
+This checks our implementation against the simulator. Crosstalk,
+drift, leakage and idle-time errors on a running processor require
+separate measurements.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.97\linewidth]{figures/pooled_layout.pdf}
+\caption{Detection of $\rho_5$ using $U$ and 245,520 copies with
+snapshot noise. Each pair of bars uses the same physical sites but
+separate trials. Low, middle and high describe path scores. When the
+policies choose identical detectors, differences reflect simulation
+and threshold uncertainty.}\label{fig:layout}
+\end{figure}
+
+On Torino's middle path the first candidate, site 50, has a direct
+$Z$ gain of .792. Reading its neighbor 49 raises this to .955 even
+after the extra gate. The selected policy reads neighbors for all
+three axes at the first four pairs and reads the fifth directly.
+The resulting $V$ falls from .04773 to .02598. Detection rises from
+35.65\% to 72.65\%. The high-score path beats the middle path for
+direct readout. The sum of errors on the entire path misses which
+detectors are actually used.
+
+\begin{center}\small
+\captionof{table}{Torino middle path. Rejection percentages for
+$k=n$ under separate noise assumptions. At three qubits $N=15{,}120$.
+At five qubits $N=245{,}520$.}\label{tab:torino}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Model & Qubits & Direct & Selected\\\midrule
+Readout errors only & 3 & 75.65 & 97.75\\
+Two-qubit gate errors only & 3 & 99.40 & 99.60\\
+Snapshot & 3 & 74.05 & 96.45\\
+Snapshot & 5 & 35.65 & 72.65\\\bottomrule
+\end{tabular}
+\end{center}
+The gate-only model replaces the acted-on pair by $I/4$, uncorrelated
+with the rest, with probability .02 after each two-qubit gate.
+Both policies then choose direct measurement throughout. The readout
+control shows that detector differences alone can explain a large
+gain. The snapshot model also includes gate noise and relaxation
+during gates. Changing $n$ changes both the path prefix and the
+budget. These results describe that joint design.
+\clearpage
+\section{Study III. When does changing the schedule help?}
+The detectors on the selected IBM sites varied more from one site
+to another than from one axis to another on the same site. In all
+the one- through five-qubit layouts and four profiles we evaluated,
+the value of $NV$ for equal allocation after rounding was within
+.043\% of the continuous optimum $W_*$. This statement compares
+the variance criterion. It does not imply a specific difference in
+detection rates. The modest difference is understandable. When all
+three axes at each site have the same gain, \eqref{eq:w} assigns
+equal fractions even if one site is much worse than the others.
+
+To see where the allocation matters we separately modeled four sites
+with $\eta_X=\eta_Y=.95$ and $\eta_Z=.60$. This deliberate stress
+test has stronger axis dependence than the snapshots. We compared
+three plans assigning fractions proportional to
+$\prod_i\eta_{i b_i}^{-p}$, using the same 183,600-copy budget.
+
+\begin{center}\small
+\captionof{table}{The best plan depends on what must be detected.
+The second column gives the per-site fraction of $Z$ settings.
+The final two columns report detection percentages.}\label{tab:stress}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Allocation & $Z$ fraction & $V$ & $U$, spread & Largest signal, $ZZZZ$\\\midrule
+Equal ($p=0$) & .333 & .04666 & 31.75 & 7.90\\
+Equation~\eqref{eq:w} ($p=4/3$) & .480 & .02731 & 65.25 & 56.25\\
+Inverse square ($p=2$) & .556 & .03130 & 58.80 & 93.05\\\bottomrule
+\end{tabular}
+\end{center}
+
+The inverse-square plan makes $w_b g_b^2$ constant across full
+products. Spending extra copies on $ZZZZ$ has an obvious benefit
+when that is exactly the signal we seek. When no one discrepancy
+dominates, the uncertainty contributed by all the other products
+also matters. These are two different reasons for giving a noisy
+setting more runs.
+
+\subsection{A scaling prediction for detector quality}
+If every detector has gain $\eta$ for all three axes, then
+\[
+ W_*=\sqrt{(1+27\eta^{-4})^n-1}.
+\]
+The largest $q_P$ in Appendix~\ref{app:lower} is
+$(9\eta^{-4})^n/W_*^2$, which satisfies the spread condition there.
+For $I/d$ this gives matching rates even at a fixed error probability
+per bit. For example a 2\% symmetric readout error gives $\eta=.96$.
+At ten qubits $W_*$ is about 2.20 times its ideal value. Correcting
+the mean removes systematic attenuation while leaving a statistical
+cost that compounds with register size.
+
+This distinction is useful in planning an experiment. If a noisy site
+affects all settings similarly, changing the axis counts cannot rescue
+the lost information. A different detector or a better placement can.
+When a particular axis is weak, a reallocation is possible without
+changing the physical qubits.
+
+\begin{center}\small
+\captionof{table}{How the copy budget compares with the growing
+number of correlations. Detection percentages for the spread case,
+$k=n$, ideal detectors, with $U$ in both columns. Each row divides
+the listed budget between its settings. At one qubit the rules coincide
+and the trials were drawn independently.}\label{tab:size}
+\begin{tabular}{@{}rrrrr@{}}\toprule
+Qubits & Copies & Full settings & One sign per run & Full records\\\midrule
+1 & 720 & 3 & 98.05 & 97.75\\
+2 & 3,600 & 9 & 86.55 & 99.55\\
+3 & 15,120 & 27 & 53.70 & 99.55\\
+4 & 61,200 & 81 & 25.40 & 98.55\\
+5 & 245,520 & 243 & 12.55 & 95.45\\\bottomrule
+\end{tabular}
+\end{center}
+
+\clearpage
+\section{Study IV. Returning to a nonuniform target}\label{sec:bell}
+The target in the original mixed-state example chooses between the
+four Bell states with probabilities $q$. In the order
+$\Phi^\pm=(\ket{00}\pm\ket{11})/\sqrt2$ followed by
+$\Psi^\pm=(\ket{01}\pm\ket{10})/\sqrt2$, consider
+\[
+ q=(.55,.25,.15,.05),\qquad p=(.60,.10,.20,.10).
+\]
+Switching to $p$ moves probability between labels. The trace distance
+is half the sum of the absolute differences, .15. Yet
+$q^\top p=q^\top q=.39$. A perfect estimate of overlap would still
+miss the change. Counting the four labels separately can reveal it.
+
+A second change keeps those four probabilities exactly fixed. Add
+$.18(\ket{\Phi^+}\bra{\Phi^-}+\ket{\Phi^-}\bra{\Phi^+})$ to the target.
+The altered two-by-two block has positive determinant
+$.55\cdot.25-.18^2$ and positive diagonal entries. The difference
+has eigenvalues $\pm.18$ and two zeros, giving $D=.18$.
+This change in coherence increases both $ZI$ and $IZ$ by .36.
+These are single-site answers already present in suitable two-site
+measurements. The population change instead alters $XX,YY,ZZ$ by
+$+.20,-.20,-.20$, respectively.
+
+\begin{center}\small
+\captionof{table}{Two-qubit rejection percentages using 480 copies
+per trial. Both changes are tested against the same $q$. The two
+Torino rows use its middle path with snapshot noise.}
+\label{tab:bell}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+&\multicolumn{2}{c}{Population}&\multicolumn{2}{c}{Coherence}&No change\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Detector & Largest & $U$ & Largest & $U$ & $U$\\\midrule
+Ideal & 32.85 & 38.25 & 99.50 & 86.30 & 5.25\\
+Torino direct & 12.75 & 20.60 & 96.70 & 41.55 & 5.25\\
+Torino selected & 20.90 & 31.65 & 99.35 & 73.80 & 5.05\\\bottomrule
+\end{tabular}
+\end{center}
+
+At this small budget, the largest signal can outperform $U$ by a
+wide margin on the coherence change. Two effects favor it. A single
+site is measured in three times as many settings as a specified
+two-site product, and each of the two changing means is large.
+Moreover, $U$ includes several noisy products whose means did not
+change. Over the same trials a combined rule retains 98.70\% detection
+of the coherence change with selected detectors, but detects only
+24.55\% of the population changes.
+
+Increasing the budget to 3,600 raises detection of the population
+change by $U$ to 97.30\% with direct readout on Torino and 100\% in
+the 2,000 trials with selected detectors. The last observation gives
+no guarantee of perfect detection on a new trial. It illustrates how
+a large budget can make differences between methods difficult to see.
+
+\subsection{Why the two-qubit example also fits the theory}
+The target has minimum eigenvalue .05 and purity .39. Thus the
+parameters in Theorem~\ref{thm:upper} and Appendix~\ref{app:lower}
+are $B_\sigma=\sqrt{1.56}$ and $a=.20$. The lower bound for large
+registers requires $\delta\le .15a=.03$ and a sequence of targets.
+Neither change in this two-qubit example meets those conditions.
+The general upper bound applies, but its conservative sufficient
+budget is much larger than the budgets in Table~\ref{tab:bell}.

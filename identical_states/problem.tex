@@ -1,15 +1,16 @@
 \begin{abstract}
 How can we tell whether a quantum source has changed when no individual
-measurement looks unusual? On five qubits, a test that looks for one
-large discrepancy detects a change in 74.18\% of ideal experiments.
+measurement looks unusual? In an ideal five-qubit model, a test that looks for one
+large discrepancy detects a particular change with probability 74.18\%.
 Spreading the same change across 243 correlations drops detection to
 5.19\%, close to the 4.33\% false alarm rate. We use every measured
 bit string to estimate several correlations and combine observations
-of the same correlation across different measurement settings. At the
-same copy budget the resulting test detected the distributed change
-in 95.45\% of 2,000 simulated experiments. We derive a schedule for
+of the same correlation across different measurement settings. At the same budget of 245,520 copies, using all pairs of runs
+within each setting detected the spread change in 89.61\% of
+20,000 simulated experiments. Pooling across settings reached
+95.17\% on the same records across 20 independent calibrations. We derive a schedule for
 independent detector errors and give upper and lower bounds on the
-copies needed by any test with fixed local Pauli settings. For an ideal
+minimum copy budget for fixed local Pauli settings. For an ideal
 device and a uniformly mixed target the bounds give order
 $28^{n/2}/\delta^2$ copies at trace distance $\delta\le .15$.
 Tests with archived IBM device models show when changing the detector
@@ -40,7 +41,8 @@ We will see that this can happen even with perfect gates and detectors.
 
 \subsection{What counts as a correct decision?}
 Write $\sigma$ for the known target and $\rho$ for the state produced
-independently on each run. The trace distance
+independently on each run. A state is represented by a positive semidefinite matrix of trace one.
+For $n$ qubits its dimension is $d=2^n$. The trace distance
 \begin{equation}\label{eq:distance}
  D(\rho,\sigma)=\max_{0\le E\le I}|\Tr[E(\rho-\sigma)]|
               =\tfrac12\|\rho-\sigma\|_1
@@ -54,8 +56,11 @@ We test $H_0:\rho=\sigma$ against $H_1:D(\rho,\sigma)\ge\delta$.
 The gap $\delta$ matters because a finite sample cannot reliably
 separate equality from every arbitrarily small change. If the test
 does not reject, it may still be compatible with an unacceptable error.
-A claim of proximity requires an upper confidence bound on distance.
+For example, a test designed to detect a change of .15 can be almost
+blind to a change of .02. To report how close the source is, we
+would need an upper confidence bound on distance.
 
+\clearpage
 \subsection{What is fixed before data arrive?}\label{sec:scope}
 In our model a team books a list of local measurements on particular
 qubits. The list specifies the measurement axes and the number of runs
@@ -83,11 +88,27 @@ has been fixed changes the order of choices in \eqref{eq:minimax}.
 Such protocols can have lower copy cost \cite{fixed,adly}. We also
 exclude adapting future settings to the results of previous runs.
 
+\subsection{Why complete coverage can still fail}
+Suppose a laboratory measures each qubit along one of the three Pauli
+axes on each run. If it omits even one complete setting, say $XYZ$
+for three qubits, the state $(I+.30\,X\otimes Y\otimes Z)/8$ and
+$I/8$ produce exactly the same records on every remaining setting.
+The reason is simple. At a site where the chosen axis differs, the
+two axes are orthogonal, and the added term contributes zero to every
+outcome probability. The distance between the states is .15.
+
+This argument forces a fixed schedule to include all $3^n$ settings
+for this target. It says nothing about how many repetitions to buy.
+The hard question begins after every setting has been included. Now
+a change can leave a trace everywhere, yet each trace can be smaller
+than ordinary statistical fluctuations.
+
 \subsection{Contributions}
 \begin{enumerate}\setlength{\itemsep}{3pt}\setlength{\topsep}{2pt}
 \item We exhibit a family of equally distant states that separates the
 ability to see a change from the ability to detect it with finite data.
-It supplies a check on tests evaluated only on one large discrepancy.
+It reveals why an experiment built around one large discrepancy can
+give a misleading impression of reliability.
 \item We derive how to combine compatible observations before squaring
 their mean. We account for correlations between answers extracted
 from one shot and determine how to distribute runs using calibrated

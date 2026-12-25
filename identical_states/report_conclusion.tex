@@ -1,0 +1,87 @@
+\chapterstart{Conclusions}{What can we conclude?}{sec:outlook}
+Return to the shorter circuit at the beginning. We saw the expected
+strings 00 and 11. Should we adopt it? Those observations alone would
+also come from the coin source. We would first ask for an $XX$ check
+on fresh pairs. Then we would measure how often a trusted preparation
+fails each check on the same physical qubits. Only then could we
+interpret a count of disagreements.
+
+\subsection{What the mathematics settles}
+The first question is whether a sufficiently different state can
+give exactly the observations we expect from the target. If so, even
+unlimited repetitions of the available measurements can fail. If
+the possible observations are separated under the assumptions in
+Appendix~\ref{sec:limits}, a long enough experiment can make both
+kinds of error small.
+
+Once the states can be distinguished, an optimal strategy depends
+on what the laboratory needs. With a fixed chip and very small
+changes, protecting the least visible direction gives the fastest
+long-run improvement. When the register grows and the error limits
+stay fixed, the noise from many measurements accumulates. The
+difference is large enough that a link useful for the first goal
+can be left idle for the second.
+
+\subsection{What the experiments leave open}
+For three Torino pairs we could prove exact minimum trial counts
+under a model of two preparation commands and uncertain readout.
+The public records leave uncertainty about detector stability and
+false alarms. The four-qubit simulations show a substantial gain from
+using pairs for several faults. They give little evidence of a further
+gain from changing partners on those short paths.
+
+A fresh hardware test should interleave trusted and candidate
+preparations, fix the decision rule before validation and repeat
+the check after recalibration. It should include faults outside the
+two-command model and compare simultaneous gates with isolated ones.
+That would test whether errors on neighboring links act independently.
+
+\point{The open mathematical question}{For a given chip, fault size
+and acceptable risk, when should we switch from protecting the weakest
+direction to controlling uncertainty across many directions? The
+two limits in this report do not yet give a single optimal rule for
+all three quantities at once.}
+
+\clearpage
+\topic{Reader's reference}
+\phantomsection\pdfbookmark[1]{Terms and further reading}{terms}
+{\sffamily\bfseries\color{navy}\fontsize{21}{23}\selectfont Terms and further reading\par}
+\stephead{What we are trying to distinguish}
+\textbf{Target $\sigma$ and candidate $\rho$.} The state we asked for
+and the state the source supplies. Each trial starts with an independent
+preparation of the candidate unless we explicitly use a reference.
+
+\textbf{Trace distance $D$ and tolerance $\delta$.} The largest possible
+difference in an event's probability under an ideal measurement, and
+the smallest distance we commit to detecting.
+
+\textbf{Hidden distance $R_\sigma$.} The largest distance that can leave
+every available observation unchanged, allowing for uncertainty about
+the detector.
+
+\stephead{What we measure}
+\textbf{Setting.} The choice of physical qubits, operations and readout
+for one trial. A schedule says how often we use each setting.
+
+\textbf{Pauli product.} A choice of measurement axis on some qubits.
+Multiply the measured signs. For $XIZ$, read the first along $X$
+and the third along $Z$, ignoring the second.
+
+\textbf{Gain.} How much of a signal survives in a particular model
+of measurement noise. A gain of one half shrinks a change in the
+mean by a factor of two.
+
+\stephead{How we judge the test}
+\textbf{False alarm and miss.} Rejecting a correct source and failing
+to reject a sufficiently different source. Power is one minus the
+probability of a miss.
+
+\textbf{Cost $W$ and rate coefficient $\Lambda$.} We minimize $W$ to
+control the combined uncertainty as the system grows. We maximize
+the weakest information to obtain $\Lambda$ on a fixed chip. Both
+quantities depend on the available measurements.
+
+\stephead{Where to find the arguments}
+\jump{app:notation}{From matrices to the best possible test}{Definitions, distinguishability, long-run rates and the cost of calibration.}
+\jump{sec:graph}{Graph calculations and proofs}{The noise model, the two design objectives, achievable costs and lower bounds.}
+\jump{sec:parity}{Methods and records}{Integer budgets, the calibration split, simulations, maps and original results.}
