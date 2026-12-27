@@ -1,7 +1,7 @@
 \clearpage
 \section{Limits of distinguishability under noise}\label{sec:limits}
-\subsection{An exact obstruction for any target}
-A setting $b$ specifies a legal circuit, physical location and
+\subsection{Necessary and sufficient condition for identification}
+A setting $b$ specifies an allowed circuit, physical location and
 readout. The probability of record $y$ is
 \[
   p_b^\theta(y\mid\rho)=\Tr(E_{by}^\theta\rho),\qquad
@@ -15,9 +15,9 @@ to $\rho$. Moving the boundary changes the question being tested.
 
 Let $\theta$ range over a compact set of calibrations, fixed within
 an experiment. With known calibration the set has one member.
-Assume a finite menu and finite outcome sets with continuous
-probabilities. Write $p^\theta(\rho)$ for the vector of all setting
-laws. Define the largest error the apparatus can hide by
+Assume a finite set of settings and finite outcome sets with continuous
+probabilities. Write $p^\theta(\rho)$ for the vector of all outcome
+probabilities. Define the largest error the apparatus can hide by
 \begin{equation}\label{eq:radius}
  R_\sigma=\max_{\rho,\theta_0,\theta_1}
  \{D(\rho,\sigma):p^{\theta_0}(\sigma)=p^{\theta_1}(\rho)\}.
@@ -35,8 +35,9 @@ to zero uniformly.
 \end{result}
 \begin{proof}
 For an indistinguishable pair, conditional on any past record the
-next requested setting has the same outcome law in both worlds.
-Induction gives identical transcript laws. Conversely the two compact
+conditional distribution of the next outcome is identical under the
+two hypotheses. Induction gives equality of the distributions of
+complete records. Conversely the two compact
 sets of probability vectors are then disjoint, at some positive
 distance $s$ in maximum norm. Repeat every setting $m$ times and
 accept when the empirical vector is within $s/2$ of the null set.
@@ -44,7 +45,7 @@ With $L$ total coordinates, either error is bounded by
 $2L\exp(-ms^2/2)$ by Hoeffding's inequality \cite{hoeffding}.
 \end{proof}
 
-\textbf{A calibration limit with no sampling error.}
+\textbf{Calibration ambiguity.}
 A qubit with $Z$ mean $.6$ and detector gain $.8$ produces the
 same measured mean $.48$ as one with mean $.8$ and gain $.6$.
 Take both states diagonal, so the other two axes are fair.
@@ -62,7 +63,7 @@ of readouts has radius zero. Inverting a very small gain can still
 require many samples.
 
 \clearpage
-\subsection{The optimal decay of the miss probability}\label{sec:stein}
+\subsection{Asymptotic miss probability for fixed schedules}\label{sec:stein}
 Use the notation $p=(p_b)_b$ for an admissible null vector and
 $q=(q_b)_b$ for an admissible alternative. Denote their compact
 sets by $\mathcal P_0,\mathcal P_1$. Control false alarms uniformly
@@ -71,7 +72,7 @@ $K_b(p,q)=\sum_y p_b(y)\log[p_b(y)/q_b(y)]$, with zero terms
 omitted and a positive numerator over zero giving infinity.
 
 \begin{limitresult}[Fixed lists at fixed register size]
-For $0<\alpha<1$, independent observations and the finite menu above,
+For $0<\alpha<1$, independent observations and a finite set of settings above,
 \begin{equation}\label{eq:stein}
  \lim_{N\to\infty}-\frac1N\log\beta_N^*
  =\mathcal E_\delta
@@ -134,7 +135,7 @@ giving more weight to changes in rare outcomes. It is the classical
 Fisher information along this direction \cite{designopt}.
 
 \begin{localresult}[Local limit for a known mixed state]
-For fixed $n$ and the finite menu,
+For fixed $n$ and a finite set of settings,
 \begin{equation}\label{eq:local}
  \lim_{\delta\downarrow0}\frac{\mathcal E_\delta}{2\delta^2}
  =\max_{w_b\ge0,\ \sum w_b=1}
@@ -155,7 +156,7 @@ linear terms sum to zero. The remainder is uniform in $H$ and in
 the design, which proves the claim.
 \end{proof}
 
-\textbf{A first optimal strategy.}
+\textbf{Optimal allocation for one spin.}
 At $I/2$, suppose the three axis readings have positive gains $g_a$
 and no offsets. Write $H=(u_X X+u_Y Y+u_Z Z)/2$ for a real unit
 vector $u$. The objective is $\sum_a w_a g_a^2 u_a^2$. Its minimum

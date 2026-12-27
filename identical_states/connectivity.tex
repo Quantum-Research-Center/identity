@@ -2,14 +2,14 @@
 \section{Physical connectivity and selected paths}\label{app:graphs}
 \subsection{Sherbrooke}\label{sec:shergraph}
 The 127 circles are physical qubits in the IBM snapshot of 26 February 2025
-\cite{ibm}. Follow an arrow from the first ECR operand to the second. For example,
+\cite{ibm}. Arrows run from the first to the second operand of each echoed cross-resonance (ECR) gate. For example,
 qubit 1 can apply ECR with 0 or 2 in that order. The compiler can synthesize a
 controlled NOT in either direction by adding local gates.
 
 \smallskip
 \begin{minipage}{\linewidth}
 \centerline{\includegraphics[width=.905\linewidth]{figures/sherbrooke_connectivity.pdf}}
-\captionof{figure}{Sherbrooke. The screen in Section~\ref{sec:paths} keeps 134 of 144 links. Qubits 6, 56, 84
+\captionof{figure}{Sherbrooke. The selection in Sec.~\ref{sec:paths} retains 134 of 144 links. Qubits 6, 56, 84
 and 92 become isolated. Qubits 7 and 8 can still interact with each other, but cannot
 reach the other 121 connected sites. The dashed links remain part of the chip.}
 \end{minipage}
@@ -35,7 +35,7 @@ orders for every link, so 300 ordered entries give 150 physical links.
 \smallskip
 \begin{minipage}{\linewidth}
 \centerline{\includegraphics[width=.905\linewidth]{figures/torino_connectivity.pdf}}
-\captionof{figure}{Torino. The screen keeps 139 links. Qubits 19, 58, 86 and 97 become isolated.
+\captionof{figure}{Torino. The selection retains 139 links. Qubits 19, 58, 86 and 97 become isolated.
 Qubit 58 passes the readout cutoff, but both links to its neighbors fail the gate
 cutoff. The remaining 129 sites form a single connected component.}
 \end{minipage}

@@ -1,5 +1,5 @@
 \clearpage
-\section{A finite test with uncertain calibration}\label{sec:parity}
+\section{Finite tests with uncertain calibration}\label{sec:parity}
 \subsection{Tests of two preparation commands}
 We derive the minimum number of trials for a test of the two
 preparation commands in Section~\ref{sec:qpu}. The lower bound
@@ -43,13 +43,13 @@ Consequently the exact indistinguishable range is
 \end{equation}
 Indeed, throughout this range choose $t=\delta$ and the lower
 endpoints under the alternative. Its vector $(l_j)_j$ is also a
-legal null vector. Above this range some axis separates the two
+permitted null vector. Above this range some axis separates the two
 intervals and repeated trials suffice. This floor describes the
 specified uncertainty set with no new probes. A tighter calibration
 changes the floor.
 
 \clearpage
-\subsection{Certifying an optimal strategy, even against switching}
+\subsection{Optimality under adaptive choice of axis}
 Take an informative axis $j$ with $u_j<l_j$. On $N$ copies let
 $K$ be its disagreement count. For $u<l$, define $B_N(u,l)$ by
 choosing $k$ and $0\le r\le1$ such that
@@ -78,7 +78,7 @@ satisfying
   p_j=(1-u)c_j+u d_j,\qquad q_j=(1-l)c_j+l d_j .
 \end{equation}
 Then even an adaptive choice of the two axes gives worst-case
-power at most $B_N(u,l)$. If a legal axis attains .90 at $N$
+power at most $B_N(u,l)$. If an available axis attains .90 at $N$
 and $B_{N-1}(u,l)<.90$, its budget is minimal.
 \end{result}
 \begin{proof}
@@ -88,7 +88,7 @@ fresh instrument reading. Report disagreement with probability
 $c_j$ after zero and $d_j$ after one. Equation~\eqref{eq:garble}
 reproduces its exact law in both cases, including after any history.
 This is the simulation direction of Blackwell's comparison of
-experiments \cite{blackwell}. A test on the simulated transcript
+experiments \cite{blackwell}. A test on the simulated record
 cannot beat the optimal rule for the $N$ original instrument bits.
 An extra bit can always be ignored, which gives the budget claim.
 \end{proof}
@@ -100,7 +100,7 @@ is nonnegative at zero and at most one at one. A narrow gap
 between this upper bound and a feasible test can settle an integer
 budget even if neither axis simulates the other.
 
-\subsection*{Checking the 50-trial illustration}\phantomsection\label{app:count}
+\subsection*{Binomial probabilities for Fig.~\ref{fig:count}}\phantomsection\label{app:count}
 For a fixed disagreement probability $p$, each ordered record with
 $k$ disagreements has probability $p^k(1-p)^{N-k}$. There are
 $\binom Nk$ ways to place the disagreements, giving
@@ -115,7 +115,7 @@ ignored, 41 is minimal for this single binary measurement. The
 script \texttt{plot\_counting.py} reproduces both calculations.
 
 \clearpage
-\subsection{Fitting and checking the processor model}\label{app:replay}
+\subsection{Calibration and retrospective evaluation}\label{app:replay}
 For each combination, repeats 0--2 supply 6,144 calibration samples.
 We used two-sided exact binomial intervals with tail probability
 $.05/24$. Under stationary independent trials the twelve intervals
@@ -161,8 +161,7 @@ draws
 \]
 We evaluated the rejection probability exactly by summing over
 $J$ and both counts. This is a retrospective replay. We inspected
-the public dataset before defining the analysis. The split provides
-an internal check and is not a prospectively blinded replication.
+the public dataset before defining the analysis. The split therefore provides only an internal check.
 
 For the interval calculation we inserted both lower, then both
 upper endpoint bounds into \eqref{eq:parity} and evaluated the
@@ -283,7 +282,7 @@ on the rules selected in stage one. They do not include variation
 between calibration cycles of real hardware.
 
 \clearpage
-\section{Selecting regions and calibrating the simulations}\label{app:sim}
+\section{Physical placement and numerical methods}\label{app:sim}
 \subsection{Placement and the comparison plans}
 We used the archived IBM Sherbrooke and Torino models of 26 February
 2025 \cite{ibm}. The former has 127 physical sites with directed ECR
@@ -327,9 +326,9 @@ give average infidelity $e_{ij}$ on four dimensions. The reported
 errors need not arise from these channels. We therefore use the
 proxies only to choose the schedule and evaluate it separately below.
 
-\subsection{The same paths under the two criteria}
+\subsection{Optimization of the two design criteria}
 We solved \eqref{eq:lambda} on all 60 design instances with the
-same legal matchings as in the $W_G$ study. The primal weights are
+same allowed matchings as in the $W_G$ study. The primal weights are
 fractions of runs. The dual weights specify a distribution of
 difficult supports. The ratio of the upper and lower values was
 below 1.000001 throughout. The ideal paths with even $n$ give
@@ -468,7 +467,7 @@ pair-only rows also illustrates the variation due to independent
 thresholds and trials. We see no reliable evidence here for a large
 incremental benefit of changing partners on four sites.
 
-\subsection*{A direct check of the variance formula}
+\subsection*{Numerical check of the variance formula}
 Appendix~\ref{app:estimator} predicts how much each statistic
 fluctuates at equality, before any threshold is fitted.
 For each of the 54 designs we divided the standard deviation

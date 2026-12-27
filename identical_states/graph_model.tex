@@ -1,6 +1,6 @@
 \clearpage
 \section{Sample size as a function of chip connectivity}\label{sec:graph}
-\subsection{A precise meaning for one layer}
+\subsection{Class of allowed measurements}
 A chip is a graph $G$ with physical qubits as vertices and available
 two-qubit gates as edges. A \emph{matching} $M$ is a set of edges
 with no shared endpoint. Each copy permits one matching and separate
@@ -19,8 +19,7 @@ all runs. This model is analytically tractable. In Section~\ref{sec:aer}
 we also evaluate circuits with asymmetric readout and imperfect basis
 rotations.
 
-Here is the full class of competitors in the lower bound. A
-measurement is a list of positive matrices $E_y$ summing to $I$,
+For the lower bound we allow any measurement specified by positive matrices $E_y$ summing to $I$,
 with outcome probabilities $\Tr(E_y\rho)$. For each nonzero effect
 require that $E_y/\Tr E_y$ belongs to the convex hull of
 \begin{equation}\label{eq:effects}
@@ -45,8 +44,8 @@ products into triples. Every compatible product has a recorded sign
 with mean equal to its true mean times a known gain.
 
 Let $\eta_S=\prod_{i\in S}\eta_i$. For matching $M$ define the mean
-squared gain of an answer about any product of support $S$, counting
-an unavailable answer as zero, by
+squared gain for a product supported on $S$. An unmeasured
+product contributes zero. Thus
 \begin{equation}\label{eq:columns}
  v_M(S)=
  \begin{cases}
@@ -58,11 +57,11 @@ an unavailable answer as zero, by
 One specified single-site product is available one time in three.
 Two specified axes on two separate sites occur one time in nine.
 When the sites are paired the corresponding product occurs one time
-in three. The price is losing the two individual readings. To remove attenuation $g$ we divide a measured mean by $g$, which
+in three. The individual signs are then unavailable. To remove attenuation $g$ we divide a measured mean by $g$, which
 multiplies its variance by $1/g^2$.
 
 \clearpage
-\subsection{From coverage to a guarantee}
+\subsection{Minimum number of independent preparations}
 Let $h_S=\sum_M w_M v_M(S)$. There are $3^{|S|}$ Pauli products on
 support $S$. Define
 \begin{equation}\label{eq:design}
@@ -77,7 +76,7 @@ Their information values $h_S$ agree by strict convexity.
 \begin{theorem}[One layer on an arbitrary graph]\label{thm:graph}
 For independent copies, fixed schedules from \eqref{eq:effects}, and
 $0<\delta\le .15$, the number of copies required to test $\sigma=I/d$
-at the errors in Section~\ref{sec:scope} is
+at the error probabilities in Sec.~\ref{sec:hidden} is
 \[
                           \Theta(W_G/\delta^2).
 \]

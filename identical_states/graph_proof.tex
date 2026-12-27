@@ -1,4 +1,4 @@
-\section{Achieving the budget with a fixed list}\label{app:upper}
+\section{Construction of an optimal fixed schedule}\label{app:upper}
 \subsection{Two consequences of optimality}
 Use $h_P=h_{S(P)}$ for the optimal values in \eqref{eq:design},
 $W=W_G$ and $D_0=\operatorname{diag}(1/h_P)$, so $\Tr D_0^2=W^2$.
@@ -29,7 +29,7 @@ $3^n$ full words shows $W\ge 3^n/\eta_{[n]}^2$. Consequently
 \end{equation}
 The estimates are uniform even when the gains depend on $n$.
 
-\subsection{Replacing fractions with an actual list}
+\subsection{Integer numbers of trials}
 Draw $m=\lceil100 B_\sigma W/\delta^2\rceil$ independent settings from
 the optimal mixture with the equal local basis choices described in
 Appendix~\ref{sec:graph}. For shot $j$ let $g_{jP}$ be the gain of
@@ -90,7 +90,7 @@ is at most $8z+4z^2\le.0804$. This proves the upper bound. The
 large constant is a consequence of using only second moments.
 The simulations use smaller budgets and calibrated thresholds.
 
-\subsection{A check on the separate-site limit}
+\subsection{Variance for separate spin measurements}
 Give each of $3^n$ ideal settings $l$ runs in each half. A product
 of support size $k$ appears in $K=3^{n-k}$ settings. At $I/d$,
 multiplying two estimates within each setting and averaging the
@@ -101,7 +101,7 @@ supports overlap. Summing with multiplicity $\binom nk3^k$ yields
 $(30^n-3^n)/m^2$ and $(28^n-1)/m^2$, respectively, for $m=3^nl$.
 
 \clearpage
-\section{A lower bound for general measurements}\label{app:lower}
+\section{Lower bound for all allowed measurements}\label{app:lower}
 \subsection{Information bound for a measurement with several outcomes}
 Take any announced list of $N$ measurements. For shot $j$ and
 nonzero effect $E_y$, suppress $j$ and write
@@ -267,7 +267,7 @@ Its trace is one, its least eigenvalue is at least
 $(a-6.3\delta)/d\ge0$, and $D(\rho_G,\sigma)\ge\delta$.
 
 \clearpage
-\subsection{The law of all records under a hidden change}
+\subsection{Distribution of records averaged over alternatives}
 For measurement $j$ let $p_y=\Tr(E_y\sigma)\ge a p^0_y$. Define
 $C_j=\sum_y (p^0_y)^2a_y a_y^\top/p_y$. The probability of outcome
 $y$ changes by $t p^0_y a_y^\top K^{1/2}G$ with $t=3\delta$.

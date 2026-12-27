@@ -1,31 +1,34 @@
 # Quantum State Identification under Noise
 
-[Read the report](identical_states/identical_states.pdf) · [LaTeX manuscript](identical_states/main.tex) · [Standalone sources](output/pdf/identity-paper-source.zip) · [Experiments and data](output/identity-experiments.zip)
+[Read the paper](identical_states/identical_states.pdf) · [LaTeX manuscript](identical_states/main.tex) · [Standalone sources](output/pdf/identity-paper-source.zip) · [Experiments and data](output/identity-experiments.zip)
 
-The report studies how accurately a noisy processor can distinguish a prepared state from a known target. The answer depends on which measurements the chip can perform, how accurately it records their outcomes and how many independent preparations are available.
+A quantum state specifies the expectation value of every observable. The [introduction](identical_states/identical_states.pdf#page=1) asks when knowledge of a restricted set of expectations suffices to determine all the others. The [Bloch ball example](identical_states/identical_states.pdf#page=3) shows why exact identification can coexist with weak sensitivity.
 
-## Start here
+## Reading the article
 
-The first 39 pages cover the physical problem, measurement design, IBM Torino records and circuit simulations. The appendices contain the proofs, experimental methods and original results.
+The main article runs through page 20. Section II relates trace distance to the probabilities accessible to the apparatus. The [proof in Appendix B.9](identical_states/identical_states.pdf#page=31) characterizes linear sensitivity and gives bounds on the number of copies for known, strictly positive target outcome probabilities. Section III derives the response of a Bell pair. Sections IV and V address the choice of measurements at fixed and growing system size. The processor studies begin on page 13.
 
-| Pages | Reading guide |
+| Pages | Source |
 | --- | --- |
-| 3–13 | [State identification, detection probabilities and measurement noise](identical_states/report_states.tex) |
-| 14–24 | [How to allocate trials and choose pairs of qubits](identical_states/report_strategy.tex) |
-| 25–30 | [IBM Torino measurements and calibration](identical_states/report_processor.tex) |
-| 31–36 | [Chip layouts, register sizes and simulations](identical_states/report_chips.tex) |
-| 37–39 | [Conclusions, limitations and glossary](identical_states/report_conclusion.tex) |
-| 40 onward | [Mathematical notation](identical_states/report_definitions.tex) and [experimental methods](identical_states/report_methods.tex) |
+| 1 | [Abstract and introduction](identical_states/report_guide.tex) |
+| 2–7 | [State identity, geometry, spin correlations and detector noise](identical_states/report_states.tex) |
+| 8–12 | [Optimal allocation, connectivity and scaling](identical_states/report_strategy.tex) |
+| 13–16 | [IBM Torino measurements and calibration](identical_states/report_processor.tex) |
+| 16–20 | [Physical layout and circuit simulations](identical_states/report_chips.tex) |
+| 20 | [Discussion and proposed experiment](identical_states/report_conclusion.tex) |
+| 21–62 | [Mathematical notation](identical_states/report_definitions.tex), [state space geometry](identical_states/state_geometry.tex) and [experimental methods](identical_states/report_methods.tex) |
+
+The [state on page 9](identical_states/identical_states.pdf#page=9) illustrates a correlation invisible in any smaller group of spins. The [calculation on page 17](identical_states/identical_states.pdf#page=17) shows how readout errors weaken its signal. The [simulation on pages 18–19](identical_states/identical_states.pdf#page=18) rotates the four-spin version of this state to distribute the change over 81 correlations.
 
 The [50-trial illustration](identical_states/figures/graph_counting.png) uses assumed disagreement probabilities. The [calculation](identical_states/experiments/plot_counting.py) needs no processor access. The Torino measurements and the simulations are described separately.
 
 ## Two faults at the same distance
 
-Pages 7–8 compare two tests of a Bell source. Under the illustrative response probabilities 0.04 and 0.94, the minimum numbers of trials are 41 for a specified 15% replacement and 3,569 to detect every departure at trace distance at least 0.15 using only XX and ZZ parity. Both figures allow 5% false alarms and require at least 90% detection. The exact general guarantee allows independent random choices of axis and a randomized decision at the threshold. These are mathematical counts for a common known parity channel.
+Pages 5–6 compare two tests of a Bell source. Under the illustrative response probabilities 0.04 and 0.94, the minimum numbers of trials are 41 for a specified 15% replacement and 3,569 to detect every departure at trace distance at least 0.15 using only XX and ZZ parity. Both figures allow 5% false alarms and require at least 90% detection. The exact general guarantee allows independent random choices of axis and a randomized decision at the threshold. These are mathematical counts for a common known parity channel.
 
 [Derivations](identical_states/bell_information.tex) · [Qiskit and numerical checks](identical_states/experiments/bell_resolution.py) · [Exact counts](identical_states/data/bell_resolution.csv) · [Conditional radii](identical_states/data/bell_radius.csv) · [Figure](identical_states/figures/graph_resolution.png)
 
-The three-setting extension in Appendix B.8 keeps both bits of each local reading and assumes known, invertible classical noise with all transition probabilities positive. The calculation on page 28 makes a separate assumption that the Torino response intervals apply to every input through ideal parity alone. Two preparation commands cannot verify that assumption. No new processor jobs were submitted.
+The three-setting extension in Appendix B.8 keeps both bits of each local reading and assumes known, invertible classical noise with all transition probabilities positive. The calculation on page 15 makes a separate assumption that the Torino response intervals apply to every input through ideal parity alone. Two preparation commands cannot verify that assumption. No new processor jobs were submitted.
 
 ## What is optimal?
 
@@ -178,7 +181,11 @@ cd identical_states
 latexmk -pdf -halt-on-error -jobname=identical_states main.tex
 ```
 
-The report includes the rendered plots. If you change the simulation settings, review the numerical examples and tables in the text before rebuilding.
+The paper includes the rendered plots. If you change the simulation settings, review the numerical examples and tables in the text before rebuilding.
+
+## Archived version 9
+
+The [previous report](identical_states/archive/paper-v9.pdf) and [LaTeX sources](identical_states/archive/paper-v9-source.zip) preserve the 81-page version with the longer worked examples and glossary. The article uses the same experimental records and simulation results.
 
 ## Archived version 8
 

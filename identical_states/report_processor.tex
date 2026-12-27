@@ -1,34 +1,53 @@
-\chapterstart{Processor records}{IBM Torino measurements}{sec:qpu}
-Pal and colleagues published measurements from the IBM Torino
-processor \cite{pal}. We analyzed 122,880 recorded trials on three
-pairs of neighboring qubits. The data label each trial by the
-command used to prepare either $\Phi^+$ or $\Psi^-$. The physical
-states produced by those commands were not independently measured.
+\clearpage
+\section{Bell measurements on IBM Torino}\label{sec:qpu}
 
-\subsection{Testing a change in preparation command}
-For each pair we analyzed $XX$ and $ZZ$ separately, keeping only
-whether the two recorded bits differed. Let $a$ and $b$ be the
-disagreement probabilities for the $\Phi^+$ and $\Psi^-$ commands
-on a given axis. If the second command replaces the first with
-probability $t$ independently on each trial, a stable instrument gives
-\[
-                 \Pr(\text{unequal bits})=(1-t)a+tb .
-\]
-We test $t=0$ against $t\ge .15$. For ideal preparations the trace
-distance from $\Phi^+$ equals $t$. For imperfect preparations
-the same formula for the counts holds, but $t$ alone does not
-determine the distance from the target.
+\subsection{What the records measure}
+We analyzed 122,880 trials on three neighboring pairs of physical
+qubits in the IBM Torino data of Pal \emph{et al.} \cite{pal}.
+The records contain a preparation command, a choice between $XX$
+and $ZZ$, and two measured bits. The commands specify $\Phi^+$
+and $\Psi^-$ in an ideal circuit. The actual states were not
+independently measured. We can nevertheless ask how often the
+second command must replace the first for the resulting change
+in the detector output to be resolved.
 
-Each combination of pair, measurement and command has five batches
-of 2,048 shots. This gives $3\times2\times2\times5\times2{,}048
-=122{,}880$ processor shots. We used the first three batches to
-choose a test and set the other two aside to check it.
+For a fixed pair let $a_j,b_j$ now denote the observed disagreement
+probabilities associated with the two commands on axis $j$. With
+an independent probability $t$ of substitution on each trial and
+stationary response, the probability of a recorded disagreement is
+\begin{equation}\label{eq:commands}
+              r_j(t)=(1-t)a_j+t b_j .
+\end{equation}
+We test $t=0$ against $t\ge0.15$. For ideal preparations the mixture
+has trace distance $t$ from $\Phi^+$. The command labels alone
+cannot establish this relation.
 
-\subsection{Calibration on qubits 87 and 88}
-For $XX$ the disagreement count is the number of $01$ and $10$
-outcomes in the first three batches of each command.
+Each pair, axis and command has five batches of 2,048 trials (Fig.~\ref{fig:repeats}). We used the first three batches for calibration and the
+remaining two for a retrospective check. The two commands were
+recorded on 19 October and 8 November 2025, respectively. Any
+change in response between these dates is confounded with the
+change of command.
 
 \begin{center}
+\includegraphics[width=.92\linewidth]{figures/graph_repeats.pdf}
+\captionof{figure}{Recorded error fractions per batch on Torino
+\cite{pal}. An error denotes disagreement for the $\Phi^+$ command
+and agreement for $\Psi^-$. Shading marks the last two batches.
+The horizontal axis labels successive batches.}
+\label{fig:repeats}
+\end{center}
+
+\subsection{Calibration of the two endpoints}
+We formed exact binomial intervals with tail probability $0.05/24$.
+Under independent stationary sampling, the twelve probabilities
+are simultaneously covered with probability at least $0.95$. All
+subsequent error bounds are conditional on the rates remaining in
+these intervals. The calibration uncertainty and the testing error
+are separate probabilities.
+\begin{center}\small
+\captionof{table}{Calibration of $XX$ on sites 87 and 88. The
+disagreement count is the number of $01$ and $10$ outcomes.}
+\label{tab:calexample}
 \begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
 \toprule
 Command & Disagreements & Observed rate & Range used in test\\
@@ -38,81 +57,57 @@ $\Psi^-$ & 5,478 of 6,144 & 89.16\% & 87.98--90.27\%\\
 \bottomrule
 \end{tabular*}
 \end{center}
-We chose intervals wide enough that, under a stable independent
-sampling model, repeating the calibration would cover all twelve
-true probabilities together at least 95\% of the time. The proposed
-test must work for every set of rates in those intervals. Its 5\%
-false alarm limit assumes the rates stay within them. Uncertainty
-in calibration is a separate risk.
-
-The $\Phi^+$ data were recorded on 19 October 2025 and the
-$\Psi^-$ data on 8 November 2025. Changes in the detector between
-these dates cannot be separated from the effect of changing the
-command using these records alone.
 
 \clearpage
-\subsection{Minimum sample size on qubits 87 and 88}
-The highest allowed disagreement probability for the first
-command is 12.68\%. This gives the highest false alarm probability
-for a test that rejects large counts. The smallest disagreement
-probability under the alternative occurs at $t=.15$ with both
-rates at their lower limits,
-\[
- .85\times 10.338\% + .15\times 87.978\% \ \approx\ 21.98\% .
-\]
-A test that distinguishes 12.68\% from 21.98\% therefore covers
-the full calibration intervals for this pair.
+\subsection{Minimum number of trials for a change of command}
+The largest null rate in Table~\ref{tab:calexample} is $0.12684$.
+The smallest alternative rate is
+$0.85(0.10338)+0.15(0.87978)\simeq0.2198$.
+We use the unrounded endpoints throughout.
 
-\subsection{Decision rule for 139 trials}
-Measure $XX$ on 139 independent preparations. Reject the hypothesis
-$t=0$ if the count exceeds 24 and accept it if the count is lower.
-At exactly 24, reject with probability $.191$ using an independent
-random draw. This last step uses the remaining false alarm allowance.
-
-The table uses the unrounded calibration limits for both calculations.
-\begin{center}
+For the pair $(87,88)$, Eq.~\eqref{eq:tail} gives an optimal
+rule using $XX$ on 139 new preparations. Reject above 24
+disagreements and reject with probability $0.191$ at equality.
+The role of the fractional decision is visible in
+Table~\ref{tab:decision}.
+\begin{center}\small
+\captionof{table}{Effect of the decision at 24 disagreements on
+sites 87 and 88. The extrema are over the calibration intervals.}
+\label{tab:decision}
 \begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}lrr@{}}
 \toprule
 Decision at 24 & Maximum false alarm rate & Minimum detection\\
 \midrule
-Always keep & 4.49\% & 89.49\%\\
+Accept & 4.49\% & 89.49\%\\
 Reject about 19.1\% of the time & 5.00\% & 90.14\%\\
-Always reject & 7.17\% & 92.92\%\\
+Reject & 7.17\% & 92.92\%\\
 \bottomrule
 \end{tabular*}
 \end{center}
-Only the middle row meets both the 5\% and 90\% limits.
 
-\subsection{Lower bound for tests using either axis}
-For the two calibrations giving the closest probabilities above,
-we can reproduce a $ZZ$ result by processing the $XX$ result.
-Report unequal bits with probability $.07006$ after agreement
-and $.86799$ after disagreement. The resulting probability is
-\[
-           \Pr(\text{reported disagreement})=.07006+.79793\,\Pr_X(\text{disagree}).
-\]
-For the two $XX$ probabilities this gives $.17127$ and $.24548$,
-the corresponding $ZZ$ probabilities to rounding. The same
-transformation applies independently at every trial, including
-when the next axis depends on earlier results.
-
-Thus a test using both axes can be reproduced using $XX$ alone
-for these two cases. At 138 trials the best $XX$ rule reaches
-only 89.88\% detection, proving that at least 139 trials are
-necessary (Appendix~\ref{sec:parity}).
-
-Taking the measured frequencies as exact would give 88 trials.
-Allowing for the stated calibration uncertainty increases this
-number by 51. Both counts exclude calibration trials.
-
-\clearpage
-\subsection{Dependence on the physical pair}
-The table gives the smallest number of candidate preparations meeting
-both error limits. The first two columns of numbers restrict us to a
-single axis. The last column allows switching between them during
-the test.
+For the two limiting calibrations, the $ZZ$ result can be
+reproduced statistically from the $XX$ parity. Report disagreement
+with probability $0.07006$ after agreement and $0.86799$ after
+disagreement. The resulting probabilities, $0.17127$ and $0.24548$,
+are the two limiting $ZZ$ rates to the stated precision. This
+operation can be repeated even if the next axis is chosen from the
+previous measurements. At 138 trials the optimal $XX$ test attains
+only $89.88\%$ power. Hence switching axes cannot reduce the
+minimum of 139. Substituting the measured frequencies for the
+unknown probabilities would instead give 88 trials.
 
 \begin{center}
+\includegraphics[width=.92\linewidth]{figures/graph_parity.pdf}
+\captionof{figure}{Calculated detection probabilities at the limiting
+calibrations for a $15\%$ substitution. The horizontal scales differ.
+The minimum number of candidate trials excludes calibration.}
+\label{fig:parity}
+\end{center}
+\begin{center}\small
+\captionof{table}{Minimum sample sizes for the command test on each
+physical pair. The last column allows the axis to depend on previous
+observations. Appendix~\ref{sec:parity} gives the lower bounds.}
+\label{tab:cmd}
 \begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
 \toprule
 Physical qubits & $XX$ only & $ZZ$ only & Best with either available\\
@@ -123,61 +118,24 @@ Physical qubits & $XX$ only & $ZZ$ only & Best with either available\\
 \bottomrule
 \end{tabular*}
 \end{center}
-The best axis changes with the pair. On 87 and 88 the choice is
-especially important. Using $ZZ$ alone costs 114 additional trials.
-\begin{center}\centering
-\includegraphics[width=.99\linewidth]{figures/graph_parity.pdf}
-\captionof{figure}{Predicted detection probability versus sample size. The horizontal
-scale changes from panel to panel. These calculations use the most
-difficult probabilities allowed by the calibration.}
-\end{center}
-
-\subsection{Smallest detectable replacement fraction}
-For a very small replacement fraction, the possible disagreement
-rates for a changed source can overlap those for a correct source on
-both axes. The ranges on 87 and 88 can hide a replacement fraction
-as large as 3.02\%. On 12 and 18 the corresponding limit is 1.51\%.
-These limits apply to the command mixture under the fitted calibration intervals.
-
-Extra candidate readings cannot separate identical predictions.
-Additional calibration could narrow the ranges.
-
-For comparison, the illustrative detector on
-page~\pageref{sec:count} needs 41 trials for a 15\% replacement. Reject above
-four disagreements and about 46.86\% of the time at four.
-Detection reaches 90.34\%. The optimum at 40 is 89.79\%
-(Appendix~\ref{sec:parity}).
+The preferred axis changes with location (Fig.~\ref{fig:parity} and Table~\ref{tab:cmd}). On sites 87 and 88,
+using $ZZ$ alone requires 114 additional preparations. The
+endpoints on the other two pairs are sufficiently well separated
+that the choice of axis has much less effect.
 
 \clearpage
-\subsection{Limits for an arbitrary two-qubit state}\phantomsection\label{sec:counterfactual}
-The 139 trials on sites 87 and 88 suffice for a mixture of two
-commands under the fitted model.
-To estimate what the intervals would imply for other states, we
-make an additional assumption. On each axis the instrument first
-measures the ideal parity and then reports it incorrectly with
-probabilities determined by the fitted intervals. The two
-commands alone cannot establish that this model holds for other
-inputs.
-
-Let $c_X$ be the largest true fraction of $X$ disagreements that
-the uncertainty in the calibration can conceal. On sites 87 and
-88 the least recorded rate from a fraction $f$ is
-$.10338+(.87978-.10338)f$. The upper limit for a correct source
-is $.12684$. Equating the two gives $c_X\simeq .0302$.
-The same calculation gives $c_Z\simeq .0398$.
-
-Replacing $\Phi^+$ by $\Psi^-$ with probability $t$ gives
-$f_X=f_Z=t$. To escape detection, $t$ must be at most the
-smaller of $c_X$ and $c_Z$. A pure state can have unequal
-disagreement probabilities. In particular, the state
-\[
- \sqrt{1-c_X-c_Z}\ket{\Phi^+}
-       +\sqrt{c_X}\ket{\Phi^-}+\sqrt{c_Z}\ket{\Psi^+}
-\]
-gives $f_X=c_X$ and $f_Z=c_Z$. Its distance from the target is
-$\sqrt{c_X+c_Z}$. This is the largest undetectable distance on
-these pairs because $D^2\le f_X+f_Z$ (Appendix~\ref{app:bellradius}).
-\begin{center}
+\subsection{A change of command and a change of state}
+Interpreting the fitted intervals as detector parameters requires
+two additional assumptions. The commands must realize the ideal
+parity endpoints and the response must depend on the input only
+through its parity probabilities. The records cannot establish
+either assumption. Table~\ref{tab:radii} gives the consequences
+of imposing both.
+\begin{center}\small
+\captionof{table}{Largest changes that can remain undetected within
+the fitted intervals. The last column requires the additional
+parity response model. The preceding column follows from
+Eq.~\eqref{eq:commands} alone.}\label{tab:radii}
 \begin{tabular*}{.99\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
 \toprule
 Sites & $c_X$ & $c_Z$ & Hidden replacement & Hidden distance\\
@@ -188,38 +146,40 @@ Sites & $c_X$ & $c_Z$ & Hidden replacement & Hidden distance\\
 \bottomrule
 \end{tabular*}
 \end{center}
+On all three pairs the state in Eq.~\eqref{eq:coherent} with
+$\delta=0.15$ and $x=\delta^2/2$ gives $f_X=f_Z=0.01125$.
+Both numbers fall below the corresponding $c_j$. An admissible
+response for this state therefore reproduces the target
+probabilities exactly. Even under the additional assumptions, no
+number of candidate measurements on these two axes can ensure
+$90\%$ detection at this distance. At $\delta=0.30$ the intervals
+do separate. On sites 87 and 88 the optimal asymptotic fraction
+of $XX$ trials is then $43.54\%$ (Appendix~\ref{app:bellradius}),
+whereas the command test on these sites uses $XX$ exclusively.
 
-For the state on page~\pageref{sec:coherence} at distance $.15$,
-both ideal disagreement probabilities are $.01125$. This is below
-both limits on every pair. A permitted calibration with this state
-and another with the target therefore give identical distributions.
-No number of trials on the unknown source can guarantee 90\%
-detection at this distance over the stated intervals.
+The reason for this change of axis can be seen directly in
+Eq.~\eqref{eq:coherent}. A substitution increases both disagreement
+probabilities by the same amount. A coherent error can put the
+entire change into either one. At the most difficult state above
+the radius, the relative entropies on the two axes are equal
+after minimizing over their permitted calibrations. The optimum
+fraction of trials makes their weighted sum stationary with
+respect to $x$. The three pairs give fractions $0.49975$,
+$0.50698$ and $0.43537$ in table order.
 
-This conclusion is conditional on the parity model and the calibration
-uncertainty. At distance $.30$ the predicted probabilities do separate.
-On sites 87 and 88 the best rate of decrease of the miss probability
-then requires 43.54\% of measurements in $XX$ and the rest in $ZZ$.
-The test of command substitutions on this pair used $XX$ exclusively.
-
-\clearpage
-\subsection{Evaluation on the two remaining batches}
-We fixed the axis, the count threshold and the probability of
-rejection at equality using the first three batches. We then
-calculated how often the rule would reject samples drawn from the
-two remaining batches of each command. Each draw selects the
-second command with probability $.15$ under the alternative.
-Within each command the calculation samples without replacement.
-
-We evaluated the average rejection probability over all such draws
-exactly (Appendix~\ref{app:replay}). The original processor runs
-recorded the commands separately. The mixed test is a calculation
-based on those measurements.
-
+\subsection{Retrospective evaluation}
+With the rule fixed, we averaged its rejection probability over
+samples drawn without replacement from the last two batches of
+each command. Each alternative sample contains a binomial number
+of substitutions with parameter $0.15$. Appendix~\ref{app:replay}
+gives the exact average over both the number of substitutions and
+the two conditional disagreement counts. The original processor
+measurements were made separately for the two commands.
 \begin{center}\small
-\captionof{table}{How often the rule rejects, in percent. The ranges in parentheses
-are simultaneous 95\% bounds for independent trials assuming a stable
-response. The first column of rates measures false alarms.}\label{tab:replay}
+\captionof{table}{Retrospective rejection probabilities in percent
+with simultaneous $95\%$ bounds under stationary independent
+sampling. The first rate is the false alarm probability.}
+\label{tab:replay}
 \begin{tabular}{@{}llrr@{}}\toprule
 Sites & Axis & First command & 15\% mixture\\\midrule
 12,18 & $XX$ & 4.43 (1.99--9.19) & 93.47 (91.31--95.27)\\
@@ -227,34 +187,18 @@ Sites & Axis & First command & 15\% mixture\\\midrule
 87,88 & $XX$ & 1.30 (0.30--5.31) & 93.88 (87.50--97.31)\\\bottomrule
 \end{tabular}
 \end{center}
-
-All three point estimates meet both error limits. However, the
-upper confidence bound for the false alarm probability exceeds
-5\% on every pair. For example, on sites 12 and 18 the estimate
-is 4.43\% and its upper bound is 9.19\%. These data do not establish
-the requested false alarm limit.
-\begin{center}\centering
-\includegraphics[width=.99\linewidth]{figures/graph_repeats.pdf}
-\captionof{figure}{Each point shows the fraction of unexpected results in 2,048
-processor shots \cite{pal}. For $\Phi^+$ this means disagreement.
-For $\Psi^-$ it means agreement. The shaded batches were set aside.
-Lines connect batch labels, which need not be equally spaced in time.}
-\end{center}
-
-The two preparation dates remain twenty days apart. We also
-inspected the public data before choosing the analysis. The
-remaining batches therefore provide an internal check. An independent
-test would require new measurements with interleaved commands.
+Each point estimate in Table~\ref{tab:replay} meets both requirements, yet every
+upper bound for false alarms exceeds $5\%$. We inspected the public
+records before defining the analysis. The split provides an internal
+check and cannot establish a prospective false alarm guarantee.
 
 \clearpage
-\subsection{Simulation of preparation and measurement}
-We used Qiskit Aer, a program that simulates quantum circuits, with
-IBM's archived model of Torino from 26 February 2025 \cite{ibm}.
-The simulation includes errors in preparation, changes of
-measurement basis and readout. We generated independent trials
-after fixing the decision rule.
-
-\begin{center}\centering
+\subsection{Simulation of the complete preparation circuit}
+We next included preparation, basis rotations and readout in
+Qiskit Aer (Fig.~\ref{fig:bellcircuit}) using the Torino calibration of 26 February
+2025 \cite{ibm}. This comparison tests how strongly the preferred
+pair depends on the physical circuit and on the calibration date.
+\begin{center}
 \begin{minipage}{.50\linewidth}
 \[
 \Qcircuit @C=.62em @R=1em {
@@ -268,21 +212,20 @@ The command $b=0$ prepares $\Phi^+$ and $b=1$ prepares $\Psi^-$
 up to phase in the ideal circuit. Use $R_X=H$ or $R_Z=I$.
 We count a disagreement when the two bits differ.
 \end{minipage}
-\captionof{figure}{The simulated circuit starts with two zeroes. For $b=0$ the
-two gates raised to the power $b$ do nothing. For $b=1$ they switch
-the intended state. The same measurement follows either command.}
+\captionof{figure}{Bell preparation and measurement in the simulation.
+The gate exponents select the preparation command. The same final
+rotation and readout are used for both commands.}\label{fig:bellcircuit}
 \end{center}
 
-First we generated 122,880 simulated calibration and diagnostic shots.
-Then we tested each pair in 512 independent experiments with the correct
-command and 512 with a 15\% chance of substitution. This used 336,896
-additional simulated shots. The table gives lower and upper bounds
-on the minimum number of trials. We used the upper bound and chose
-$XX$ on all three pairs.
-
+We generated 122,880 calibration and diagnostic trials. After
+choosing the upper end of each sample size interval and fixing
+$XX$ for all three pairs, we simulated 512 independent experiments
+per hypothesis and pair, a further 336,896 trials.
 \begin{center}\small
-\captionof{table}{Qiskit Aer results. The last two columns are percentages with
-simultaneous 95\% intervals from the fresh simulated trials.}\label{tab:bell-aer}
+\captionof{table}{Qiskit Aer simulation of the two commands. The
+second column bounds the minimum number of trials. The last two
+columns give percentages and simultaneous $95\%$ intervals from
+independent simulated experiments.}\label{tab:bell-aer}
 \begin{tabular}{@{}lrrr@{}}\toprule
 Sites & Trials required & False alarm & Detection\\\midrule
 12,18 & 206--222 & 1.95 (0.71--4.19) & 96.48 (93.75--98.27)\\
@@ -290,13 +233,11 @@ Sites & Trials required & False alarm & Detection\\\midrule
 87,88 & 62--62 & 1.76 (0.60--3.92) & 91.41 (87.62--94.36)\\\bottomrule
 \end{tabular}
 \end{center}
-
-The pair 12 and 18 requires the fewest trials in the analysis
-of processor records and the most in the simulation. The simulated
-readout error is 14.58\% on qubit 12 and 0.83\% on qubit 18.
-All three links have reported two-qubit gate errors below 0.33\%.
-
-The simulation and the processor data use different dates, circuits
-and calibration procedures. Their different rankings show why
-placement requires a calibration of the actual measurement circuit
-on the physical qubits under consideration.
+The pair $(12,18)$ in Table~\ref{tab:bell-aer} requires the fewest trials in the processor
+analysis and the most in the simulation. In the archived model
+the readout errors are $14.58\%$ for qubit 12 and $0.83\%$ for
+qubit 18. All three two-qubit gate errors are below $0.33\%$.
+The datasets differ in date, circuit and calibration procedure,
+so the reversal cannot be attributed to any one of these factors.
+It shows the limitation of selecting a pair by its gate error
+alone.

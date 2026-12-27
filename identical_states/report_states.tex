@@ -1,62 +1,235 @@
-\chapterstart{State identification}{The physical problem}{sec:pair}
-A source prepares an unknown state $\rho$ of $n$ qubits. The target
-state $\sigma$ is known. We want to distinguish $\rho=\sigma$ from
-the case in which $\rho$ differs from $\sigma$ by at least a specified
-amount. The first step is to determine how far $\rho$ can differ
-from $\sigma$ while giving the same outcome probabilities for every
-measurement available on the processor.
+\clearpage
+\section{State identity and the limits of a measurement}\label{sec:hidden}
 
-This problem arises when one part of a computation prepares the
-input to the next. The probabilities of the output bits can agree
-with theory while the relative phase of two amplitudes is wrong.
-A subsequent gate can convert this phase error into a change in
-the probability of the final answer.
+\subsection{The state at the output of the source}
+A preparation is the physical procedure that delivers a system to
+the measuring apparatus. We denote the state at this point by $\rho$
+and the intended state by $\sigma$. Each is represented by a positive semidefinite
+matrix of trace one. The state specifies the probabilities of the
+outcomes of every measurement on the system. A trial consists of a
+preparation followed by a measurement. We assume that repetitions
+supply independent copies of the same state.
 
-Each trial uses an independent preparation of $\rho$. We choose a
-measurement, apply the required gates and record the output bits.
-The chip connections restrict the gates we can apply. Errors in
-these gates and in the detectors change the probabilities we observe.
-For a specified accuracy, our aim is to find the measurements that
-require the fewest preparations.
+The size of a preparation error has a direct operational meaning.
+Let $A$ denote an event, that is, a set of possible outcomes
+of a measurement $M$. Maximizing the change in its probability
+over all ideal measurements on one copy gives the trace distance
+\begin{equation}\label{eq:distance-main}
+ D(\rho,\sigma)=\max_{M,A}\left|\Pr_\rho(A\mid M)-\Pr_\sigma(A\mid M)\right|
+              =\tfrac12\Tr\sqrt{(\rho-\sigma)^2}.
+\end{equation}
+The equality follows by projecting onto the positive eigenvalues of
+$\rho-\sigma$ (Appendix~\ref{app:notation}). The distance ranges from
+zero for identical states to one for states distinguishable with
+certainty. Any fixed evolution followed by a measurement is itself
+a measurement on the input. For a quantum channel $\mathcal N$ this implies
+$D(\mathcal N(\rho),\mathcal N(\sigma))\le D(\rho,\sigma)$.
+A bound on the initial distance thus controls all later outcome
+probabilities under the same evolution.
 
-\subsection{Loss of coherence in a pair of qubits}
-Consider first an ideal detector. A memory stores two qubits initially
-prepared in the Bell state
-\[
-                 \ket{\Phi^+}=\frac{\ket{00}+\ket{11}}{\sqrt2}.
-\]
-The two digits label the outcomes of measuring each qubit in the
-$Z$ basis, the usual readout basis of the chip. The coefficients of
-$\ket{00}$ and $\ket{11}$ are probability amplitudes. Squaring
-their magnitudes gives the outcome probabilities
-\[
- \Pr(00)=\Pr(11)=\tfrac12,\qquad \Pr(01)=\Pr(10)=0 .
-\]
+If both states were known and equally likely, the measurement
+attaining Eq.~\eqref{eq:distance-main} would give a probability
+$(1+D)/2$ of identifying the input. Here only $\sigma$ is known.
+The measurement must be chosen without knowing the direction of the
+error. Complete state tomography determines $\rho$ and hence answers
+the question for any target \cite{tomo,yu}. For a specified target,
+fewer measurements may suffice \cite{membership,cert,restricted}.
+An overlap measurement illustrates the dependence on the target.
+For a pure state $\sigma=\ket{\psi}\bra{\psi}$, the overlap
+$\Tr(\rho\sigma)$ is one only at $\rho=\sigma$. For the completely
+mixed state $\sigma=I/d$ of a $d$-dimensional system, it equals $1/d$
+for every input. Appendix~\ref{app:earlier} gives the original
+comparison of two overlap measurements \cite{controlled,destructive,shadows}.
 
-Suppose the first qubit undergoes a $Z$ measurement during storage
-and the result is discarded. A result of zero leaves the pair in
-$\ket{00}$ and a result of one leaves it in $\ket{11}$. Each occurs
-with probability $1/2$. The resulting mixture has no entanglement.
-It can be prepared by choosing a single random bit and setting both
-qubits to that value.
+\subsection{Indistinguishability and statistical error}
+We test $H_0:\rho=\sigma$ against $H_1:D(\rho,\sigma)\ge\delta$.
+For intermediate distances either decision is admissible. We require
+a probability of rejecting the target (a false alarm) of at most
+$\alpha=0.05$ and a probability of detection of at least $1-\beta=0.90$
+for every state in $H_1$, unless stated otherwise. A nonzero
+$\delta$ is essential. For any finite number of copies, the rejection
+probability is continuous in $\rho$.
 
-\subsection{A limit independent of the number of trials}
-Measuring both qubits in $Z$ gives the same probabilities before
-and after this disturbance. Any particular sequence of $N$ outcomes
-containing only $00$ and $11$ has probability $2^{-N}$ in both cases.
-All other sequences have probability zero.
+A setting $b$ specifies the operation and the outcomes recorded.
+For a noisy detector, the Born rule gives
+\begin{equation}\label{eq:born}
+ p_b^\theta(y\mid\rho)=\Tr(E_{by}^\theta\rho),\qquad
+ E_{by}^\theta\succeq0,\qquad \sum_y E_{by}^\theta=I .
+\end{equation}
+Each operator $E_{by}^\theta$ includes all processes between
+the source output and the recorded result $y$. Calibration
+constrains the detector parameters $\theta$ by measurements on
+known inputs. The largest undetectable distance is
+\begin{equation}\label{eq:R}
+R_\sigma=\max_{\rho,\theta_0,\theta_1}
+\left\{D(\rho,\sigma)\,:\,
+ p_b^{\theta_0}(y\mid\sigma)=p_b^{\theta_1}(y\mid\rho)
+ \ \text{for all }b,y\right\}.
+\end{equation}
+The two calibrations represent alternative explanations of the same
+observations. Each is fixed throughout a run. If $\delta\le R_\sigma$,
+some alternative produces the target distribution at every step,
+even if the next setting depends on earlier outcomes. Its detection
+probability cannot exceed $\alpha$. If $\delta>R_\sigma$, the two
+sets of observable probabilities are separated by a positive gap for
+finite settings and outcomes, compact calibration uncertainty and
+continuous response. Both errors can then be made arbitrarily small
+by repetition (Appendix~\ref{sec:limits}).
 
-Consequently, any decision based on these data rejects the two
-states equally often. If the probability of rejecting the intended
-state is at most 5\%, the probability of detecting the loss of
-entanglement is also at most 5\%, for every $N$.
+
 
 \clearpage
-\subsection{Measuring interference}
-A change of basis makes the two preparations distinguishable.
-The diagrams show the operations after storage. Each horizontal
-line represents a qubit. The symbols at the right denote readout.
-Each trial, also called a shot, uses a fresh pair.
+\subsection{Exact identification and stability}\label{sec:geometry}
+Fix the detector response for the moment. Collect the recorded
+probabilities into the linear map
+$\mathcal M(H)_{by}=\Tr(E_{by}H)$. A traceless Hermitian matrix
+$H$ lies in its kernel if every measured probability is unchanged
+by adding $H$. Let $\mathcal S$ be the set of density matrices.
+Exact identification of $\sigma$ is equivalent to
+\begin{equation}\label{eq:slice}
+                  (\sigma+\ker\mathcal M)\cap\mathcal S=\{\sigma\}.
+\end{equation}
+For a full-rank target, all eigenvalues are positive, so
+$\sigma+tH$ is a state for all sufficiently
+small real $t$. Any nonzero kernel direction then violates
+Eq.~\eqref{eq:slice}. In this case the probabilities must determine
+every state, even though the experiment asks only about one.
+At the boundary of $\mathcal S$, positivity can exclude every
+other point in the same plane of constant probabilities.
+
+\begin{center}
+\begin{tikzpicture}[x=1.30cm,y=1.30cm,>=Stealth,font=\small]
+\foreach \s/\n/\lab in {0/A/{z=0},3.70/B/{z=1},7.40/C/{z=1-2\epsilon}}{
+  \begin{scope}[shift={(\s,0)}]
+   \fill[ice] (0,0) circle[radius=1];
+   \draw[slate] (0,0) circle[radius=1];
+   \draw[->,slate,thin] (-1.16,0)--(1.26,0) node[right] {$x$};
+   \draw[->,slate,thin] (0,-1.10)--(0,1.28) node[above] {$z$};
+   \node[navy] at (0,-1.43) {\textbf{\n}\quad$\lab$};
+  \end{scope}
+}
+\draw[sea,very thick] (-1,0)--(1,0);
+\foreach \x in {-1,1}{\fill[sea] (\x,0) circle[radius=1.65pt];}
+\draw[densely dashed,slate] (2.55,1)--(4.85,1);
+\fill[rust] (3.7,1) circle[radius=2pt] node[above left] {$\sigma$};
+\begin{scope}[shift={(7.40,0)}]
+  \draw[sea,very thick] (-.8,.6)--(.8,.6);
+  \draw[rust,thick] (0,1)--(.8,.6);
+  \fill[rust] (0,1) circle[radius=2pt] node[above left] {$\sigma$};
+  \fill[rust] (.8,.6) circle[radius=2pt] node[right] {$\rho$};
+\end{scope}
+\end{tikzpicture}
+\captionof{figure}{A section of the Bloch ball at $y=0$. States on a
+horizontal line give the same $Z$ probabilities. In A the line cuts
+the ball, in B it touches the ball at one point, and in C a small
+decrease in $z$ permits a transverse displacement. The red segment
+has length $2D(\rho,\sigma)$ in Bloch coordinates.}
+\label{fig:ball}
+\end{center}
+
+For two input states, the largest probability difference observable
+in a single available setting is the total variation distance
+maximized over settings. The least such difference at a prescribed
+trace distance is
+\begin{equation}\label{eq:modulus}
+ s_\sigma(\delta)=
+ \min_{D(\rho,\sigma)\ge\delta}\|\mathcal M(\rho-\sigma)\|_{\rm obs},
+ \qquad
+ \|u\|_{\rm obs}=\max_b\tfrac12\sum_y |u_{by}|.
+\end{equation}
+For a known response, $s_\sigma(\delta)=0$ precisely when
+$\delta\le R_\sigma$. For the north pole $\sigma=\ket0\bra0$
+in Fig.~\ref{fig:ball},
+$4D^2=x^2+y^2+(1-z)^2$. Equation~\eqref{eq:transverse} gives
+$D^2\le\epsilon$, with equality on the surface. Thus $Z$ alone
+gives $s_\sigma(\delta)=\delta^2$. For the center $I/2$ the same
+measurement gives $s_{I/2}(\delta)=0$ throughout $0<\delta\le1/2$.
+
+The distinction between uniqueness and stability is already visible
+in panel B. The line tangent to the circle has no second point in
+the ball. Yet a state moving along the circle at the point of
+contact initially moves parallel to that line. The measured mean
+has zero derivative there. Appendix~\ref{app:tangent} gives the
+criterion for linear sensitivity in arbitrary finite dimension.
+
+Suppose that the $Z$ detector reverses either sign with probability
+$0<q<1/2$. The probability of recording $-1$ becomes
+$q+(1-2q)\epsilon$. At distance $\delta$ the smallest signal is
+$(1-2q)\delta^2$, against a background with standard deviation
+$\sqrt{q(1-q)/N}$ in $N$ trials. Resolving it requires order
+$\delta^{-4}$ copies. At $q=0$ a single $-1$ excludes the target,
+and order $\delta^{-2}$ copies suffice. More generally, for a fixed
+finite set of settings with positive target probabilities and
+$s_\sigma(\delta)>0$, the copy cost at fixed errors is proportional
+to $s_\sigma(\delta)^{-2}$ up to constants (Appendix~\ref{app:tangent}).
+\clearpage
+\section{Spin correlations in a Bell pair}\label{sec:pair}
+\subsection{Phase coherence and the choice of observables}\label{sec:slopes}
+Consider two qubits with basis states $\ket0,\ket1$ of $Z$,
+of eigenvalues $+1,-1$. For $A,B\in\{X,Y,Z\}$ the correlation
+$\langle AB\rangle=\Tr[\rho(A\otimes B)]$ is the mean of the
+product of the two signs. This product, the parity, is positive
+for agreement and negative for disagreement.
+
+Take as target the Bell state $\ket{\Phi^+}=(\ket{00}+\ket{11})/\sqrt2$.
+Each qubit separately has state $I/2$. The family
+\begin{equation}\label{eq:rotation}
+ \ket{\Phi_\phi}=\frac{\ket{00}+e^{i\phi}\ket{11}}{\sqrt2},
+ \qquad \Tr_1\Phi_\phi=\Tr_2\Phi_\phi=I/2
+\end{equation}
+has the same reduced states for all relative phases $\phi$.
+The partial trace $\Tr_j$ discards qubit $j$. The probabilities
+of $00$ and $11$ are both $1/2$. The phase appears in the
+off-diagonal element $\bra{11}\Phi_\phi\ket{00}=e^{i\phi}/2$, whose
+real and imaginary parts determine the transverse correlations.
+\begin{equation}\label{eq:correlations}
+ \langle ZZ\rangle=1,\qquad \langle XX\rangle=\cos\phi,\qquad
+ \langle XY\rangle=\sin\phi,\qquad
+ D(\Phi_\phi,\Phi^+)=|\sin(\phi/2)|.
+\end{equation}
+Here $\Phi_\phi=\ket{\Phi_\phi}\bra{\Phi_\phi}$. The last identity
+follows from the two nonzero eigenvalues of $\Phi_\phi-\Phi^+$
+for distinct states. The probability of disagreement in $XX$ is
+$(1-\cos\phi)/2=D^2$. At $\phi=0$ the derivative of the state
+is nonzero. Its contribution to $XX$ and $ZZ$ vanishes, whereas
+$\langle XY\rangle$ has unit slope (Fig.~\ref{fig:phase}).
+
+\begin{center}
+\begin{tikzpicture}[x=3.7cm,y=1.15cm,font=\small\sffamily]
+\draw[densely dashed,mist] (-1.571,1)--(1.571,1);
+\draw[densely dashed,mist] (-1.571,-1)--(1.571,-1);
+\draw[->,slate] (-1.65,0)--(1.78,0) node[right] {$\phi$};
+\draw[->,slate] (0,-1.11)--(0,1.30);
+\draw[sea,very thick,domain=-1.5708:1.5708,samples=101] plot (\x,{cos(\x r)});
+\draw[rust,very thick,domain=-1.5708:1.5708,samples=101] plot (\x,{sin(\x r)});
+\node[sea,above] at (-.93,.82) {$\langle XX\rangle=\cos\phi$};
+\node[rust,above] at (1.13,.98) {$\langle XY\rangle=\sin\phi$};
+\node[below right,slate] at (0,0) {$0$};
+\node[above left,slate] at (-1.52,0) {$-\pi/2$};
+\node[below right,slate] at (1.45,0) {$\pi/2$};
+\node[above right,slate,inner sep=1pt] at (.015,1) {$1$};
+\node[above right,slate,inner sep=1pt] at (.015,-1) {$-1$};
+\end{tikzpicture}
+\captionof{figure}{Transverse spin correlations for the state in
+Eq.~\eqref{eq:rotation}. At the target the slope vanishes for parallel
+axes and is maximal for perpendicular axes. The angle is in radians.}
+\label{fig:phase}
+\end{center}
+
+\subsection{Dephasing in the state and in the detector}
+A phase flip $I\otimes Z$ exchanges $\Phi^+$ and $\Phi^-=\Phi_\pi$.
+If the detector applies this flip with probability $q$ and the event
+is unobserved, the two states reaching the readout have distance
+$|1-2q|$. At $q=1/2$ both yield the equal mixture of $\ket{00}$ and
+$\ket{11}$. No subsequent measurement can distinguish the original
+inputs. At $q=1$ the distinction is perfect again.
+
+If the flip occurs during preparation, this mixture at $q=1/2$
+is itself the input to be tested. With ideal $XX$ readout (Fig.~\ref{fig:axes}) the probability
+of missing it in $N$ trials is $2^{-N}$ at zero false alarms. This is
+optimal even for joint measurements on all copies. With probability
+$2^{-N}$ the source has emitted $\Phi^+$ on every trial.
+
 \begin{center}
 \begin{minipage}{.46\linewidth}\centering
 \textbf{Both qubits in $Z$ ($ZZ$)}
@@ -76,472 +249,194 @@ Each trial, also called a shot, uses a fresh pair.
 }
 \]
 \end{minipage}
+\captionof{figure}{Spin measurements on a processor. The final detector
+reads $Z$. The Hadamard gate $H$ maps the $X$ eigenstates
+$(\ket0\pm\ket1)/\sqrt2$ to $\ket0,\ket1$. For $Y$, apply
+$\operatorname{diag}(1,-i)$ before $H$. Errors in these rotations
+belong to the measurement.}\label{fig:axes}
 \end{center}
-A Hadamard gate $H$ followed by $Z$ readout measures a qubit in
-the $X$ basis. Since $H\ket0=(\ket0+\ket1)/\sqrt2$ and
-$H\ket1=(\ket0-\ket1)/\sqrt2$, applying $H$ to both qubits gives
-\[
-\begin{aligned}
- \ket{00}&\longrightarrow
- (\ket{00}+\ket{01}+\ket{10}+\ket{11})/2 ,\\
- \ket{11}&\longrightarrow
- (\ket{00}-\ket{01}-\ket{10}+\ket{11})/2 .
-\end{aligned}
-\]
-For the mixture, either input gives $01$ with probability $1/4$.
-For the Bell state we add the two amplitudes for $01$ before
-squaring their magnitude. The result is
-\[
-         \Pr_{\Phi^+}(01)=
-         \left|\frac{1}{\sqrt2}\left(\frac12-\frac12\right)\right|^2=0 .
-\]
-The amplitudes for $10$ also cancel. This interference depends on
-a definite relative phase between $\ket{00}$ and $\ket{11}$.
-The mixture has lost this phase relation, or \emph{coherence}.
-Replacing the plus sign in $\Phi^+$ by a minus gives $\Phi^-$,
-for which the amplitudes for $00$ and $11$ cancel instead.
+
+
+\clearpage
+\subsection{The least visible change at a prescribed distance}\label{sec:coherence}
+Equation~\eqref{eq:rotation} describes only one curve through the
+target. An identity test must cover all states at distance at least
+$\delta$, including mixtures.
+We first retain only the parities in $XX$ and $ZZ$. Complete the Bell
+basis with $\ket{\Psi^\pm}=(\ket{01}\pm\ket{10})/\sqrt2$. Let $p_s$
+be the population of Bell state $s$, i.e., the probability of finding
+it in a measurement in this basis. The probabilities of opposite
+signs on the two axes are
+\begin{equation}
+ f_X=p_{\Phi^-}+p_{\Psi^-},\qquad
+ f_Z=p_{\Psi^+}+p_{\Psi^-}.
+\end{equation}
+These relations hold for arbitrary inputs since $XX$ and $ZZ$
+are diagonal in the Bell basis. Writing $e=1-p_{\Phi^+}$, we obtain
+\begin{equation}\label{eq:relation}
+ D(\rho,\Phi^+)^2\le e\le f_X+f_Z=e+p_{\Psi^-}.
+\end{equation}
+The first inequality is an equality for pure states. For a mixture,
+convexity of the distance bounds it by the average of the pure-state
+distances, whose square is at most the mean squared distance.
+Thus $f_X=f_Z=0$ identifies the target uniquely. This is the basis
+of verification by measurements with a certain outcome
+\cite{verify,noisy}.
+
+The distinction between an amplitude and a population becomes important
+at finite precision. Replace $\Phi^+$ by $\Psi^-$ independently on a
+fraction $\delta$ of the trials. The mixture has distance $\delta$
+and $f_X=f_Z=\delta$. In contrast, the coherent preparation
+\begin{equation}\label{eq:coherent}
+ \ket{\psi_x}=\sqrt{1-\delta^2}\ket{\Phi^+}
+              +\sqrt{x}\ket{\Phi^-}+\sqrt{\delta^2-x}\ket{\Psi^+},
+ \qquad 0\le x\le\delta^2
+\end{equation}
+has the same distance and gives $(f_X,f_Z)=(x,\delta^2-x)$.
+Every point on the lower boundary of Eq.~\eqref{eq:relation} is
+therefore physical. Erasing the relative phases by independently
+randomizing the last two signs preserves both parities but reduces
+the distance to $\delta^2$. The two correlations identify the target
+exactly without determining the distance of an arbitrary input.
+
+\subsection{Finite detection probability}\label{sec:scope}
+Let $a$ be the probability of recording a disagreement on an agreeing
+pair and $b$ the corresponding probability on a disagreeing pair,
+with $0\le a<b\le1$. We assume independent errors and the same known
+response $r_j=a+(b-a)f_j$ on either axis for every input. Write
+$B_N(u,v)$ for the greatest probability of detecting a change from
+$u$ to $v>u$ in $N$ independent binary observations at level $\alpha$.
+For $0<\delta\le1$, the maximum attainable detection probability
+against the least favorable state is
+\begin{equation}\label{eq:minpower}
+ 1-\beta_N^*(\delta,\alpha)=B_N\!\left(a,a+(b-a)\delta^2/2\right).
+\end{equation}
+To attain it, choose $XX$ or $ZZ$ independently with equal probability
+on each copy. The minimum increase in the recorded probability is
+$s_{\Phi^+}(\delta)=(b-a)\delta^2/2$, by Eqs.~\eqref{eq:relation} and~\eqref{eq:coherent}. A test rejecting large
+counts is monotone in this probability. Conversely, at $x=\delta^2/2$
+in Eq.~\eqref{eq:coherent} the two settings have identical response.
+No use of earlier readings to choose the next axis can improve
+detection of this state (Appendix~\ref{app:bellpower}).
 
 \begin{center}
-\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\captionof{table}{Two departures at $D=0.15$ for $a=0.04$, $b=0.94$.
+The count test uses $\alpha=0.05$ and requires power at least $0.90$.
+The second row gives the minimum for the full alternative in
+Eq.~\eqref{eq:minpower}. Calibration is assumed known.}\label{tab:min}
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
 \toprule
-State & $\Pr(\text{bits differ}\mid ZZ)$ & $\Pr(\text{bits differ}\mid XX)$\\
+Source & $f_X=f_Z$ & Recorded probability & Minimum pairs\\
 \midrule
-Intended pair $\Phi^+$ & 0\% & 0\%\\
-After the unread measurement & 0\% & 50\%\\
-Changed sign $\Phi^-$ & 0\% & 100\%\\
-One bit flipped $\Psi^+$ & 100\% & 0\%\\
-One bit and the sign flipped $\Psi^-$ & 100\% & 100\%\\
+Incoherent replacement by $\Psi^-$ & 0.15000 & 0.175000 & 41\\
+Coherent change, $x=\delta^2/2$ & 0.01125 & 0.050125 & 3,569\\
 \bottomrule
 \end{tabular*}
 \end{center}
-Here $\ket{\Psi^\pm}=(\ket{01}\pm\ket{10})/\sqrt2$.
-With four independent $XX$ measurements, reject $\Phi^+$ if the
-bits differ on any trial. This rule never rejects the ideal target.
-It detects the mixture with probability $1-(1/2)^4=15/16$.
-Section~\ref{sec:hidden} proves that this probability is optimal
-for this mixture when no false alarms are allowed.
 
-\chapterstart{Detection probability}{Distance and probability of detection}{sec:scope}
-The $XX$ measurement detects the loss of coherence but accepts
-$\Psi^+$ with certainty. A single $ZZ$ measurement distinguishes
-$\Psi^+$ from $\Phi^+$ perfectly. The number of trials required
-therefore depends on which changes the test must detect.
-
-\subsection{A physical measure of the change in a state}
-Any calculation on a single copy followed by a yes or no decision
-defines a measurement on the input state. The largest change in the
-probability of a yes answer, over all ideal measurements, is the
-\emph{trace distance}
-\[
- D(\rho,\sigma)=\max_{\text{yes or no measurements}}
-                |\Pr_\rho(\text{yes})-\Pr_\sigma(\text{yes})| .
-\]
-Thus $D=.15$ means that some measurement changes an outcome
-probability by fifteen percentage points, and none changes it by
-more. The measurement attaining this difference can depend on the
-unknown state. The processor may also lack the gates needed to
-implement it.
-
-For example, suppose the source replaces $\Phi^+$ by $\Psi^-$
-independently with probability $t$ on each trial. For any measurement,
-the probability of an event changes by at most $t$ because the
-target is still prepared with probability $1-t$. In $ZZ$ the
-probability of unequal bits increases from zero to $t$. This
-measurement attains the bound, so $D=t$.
-
-\subsection{Error probabilities and sample size}
-For a chosen distance $\delta>0$, we test
-\[
- H_0:\ \rho=\sigma \qquad\text{against}\qquad
- H_1:\ D(\rho,\sigma)\ge\delta .
-\]
-We allow at most a 5\% probability of rejecting the target
-(a false alarm). We require at least a 90\% probability of
-rejection for \emph{each} state in $H_1$. This probability is
-the power of the test against that state. We seek the smallest
-number of trials that meets both conditions.
-
-For $0<D<\delta$ either decision is allowed. The gap is necessary.
-In the replacement example, the probability of no replacement in
-$N$ trials is $(1-t)^N$. On these trials the data have exactly the
-target distribution. Even an ideal test must therefore miss the
-change with probability at least $.95(1-t)^N$. For any finite $N$,
-this lower bound approaches $.95$ as $t$ approaches zero.
 
 \clearpage
-\subsection{A noisy detector with 50 trials}\phantomsection\label{sec:count}
-For a replacement probability of 15\%, a perfect detector registers
-unequal bits with probability $.15$ in either $XX$ or $ZZ$. Rejecting
-at the first disagreement gives no false alarms and detects the
-change in 15 trials with probability $1-.85^{15}=91.26\%$.
-
-Now assume that a detector reports unequal bits with probability
-$.04$ on $\Phi^+$ and $.94$ on $\Psi^-$. These rates are illustrative.
-The same decision rule would reject the target in 15 trials with
-probability $1-.96^{15}=45.79\%$.
-
-\subsection{Choosing a threshold for the count}
-For the mixture, the probability of a recorded disagreement
-in any one trial is
-\[
- \underbrace{.85\times .04}_{\text{correct pair}}
- +\underbrace{.15\times .94}_{\text{replacement}}=.175 .
-\]
-In 50 trials we expect 2 disagreements for a correct source and 8.75
-for the mixture. The distributions overlap.
-\begin{center}
-\includegraphics[width=.99\linewidth]{figures/graph_counting.pdf}
-\end{center}
-Each bar gives the chance of one particular count. For example, the
-first teal bar has height $.96^{50}$, the probability of no disagreements.
-The full calculation uses the binomial distribution for 50 independent
-trials with a constant probability of disagreement. Counts above
-17 are included in the totals below.
+\subsection{Resolution in the presence of detector errors}\label{sec:count}
+For a known substitution the second argument in Eq.~\eqref{eq:minpower}
+is replaced by $a+(b-a)\delta$. The two experiments in
+Table~\ref{tab:min} therefore differ only in the displacement of a
+binomial distribution. If $K$ is the number of disagreements, the
+likelihood ratio increases with $K$. The optimal test rejects for
+$K>k$ and with probability $\lambda$ at $K=k$, where
+\begin{equation}\label{eq:tail}
+ \Pr_a(K>k)+\lambda\Pr_a(K=k)=\alpha,\qquad
+ B_N(a,v)=\Pr_v(K>k)+\lambda\Pr_v(K=k).
+\end{equation}
+Randomization at equality uses the remaining false alarm probability.
+At $N=41$ the substitution test has $k=4$ and $\lambda=0.4686$.
+It detects the substitution with probability $90.34\%$, but detects
+the coherent change in the second row of Table~\ref{tab:min} with
+probability only $9.77\%$. Figure~\ref{fig:count} shows the count distributions for 50 trials.
 
 \begin{center}
-\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}lrr@{}}
-\toprule
-Reject the source if we count & False alarms & Detection\\
-\midrule
-Five or more disagreements & 4.90\% & 95.21\%\\
-Six or more disagreements & 1.44\% & 89.16\%\\
-\bottomrule
-\end{tabular*}
+\includegraphics[width=.70\linewidth]{figures/graph_counting.pdf}
+\captionof{figure}{Distribution of the number of disagreements in 50 trials.
+For the substitution, rejection at five or more gives $4.90\%$ false
+alarms and $95.21\%$ detection. At six or more these fall to $1.44\%$
+and $89.16\%$. The last bin includes the upper tail.}\label{fig:count}
 \end{center}
-The threshold of five disagreements meets both error limits.
-Raising it to six reduces false alarms but brings detection below
-90\%. The calculation assumes a known type of change in the source.
 
-\clearpage
-\subsection{Two states at the same distance from the target}\phantomsection\label{sec:coherence}
-A mixture describes a random choice between preparations. A small
-error in a gate can instead change the amplitudes by the same amount
-on every trial. These two changes can have the same trace distance
-and produce very different counts.
-
-Consider a source that always prepares
-\[
- \ket{\psi}=\sqrt{1-\delta^2}\ket{\Phi^+}
-        +\frac{\delta}{\sqrt2}\ket{\Phi^-}
-        +\frac{\delta}{\sqrt2}\ket{\Psi^+},\qquad
- \ket{\Psi^+}=\frac{\ket{01}+\ket{10}}{\sqrt2}.
-\]
-The three terms are mutually orthogonal. For pure states the trace
-distance is the length of the component perpendicular to the
-target, here $\sqrt{\delta^2/2+\delta^2/2}=\delta$.
-Appendix~\ref{app:bellgeometry} derives this from the two eigenvalues
-of the difference of the state matrices.
-
-The $XX$ measurement gives unequal bits only from the $\Phi^-$
-component. In $ZZ$ only the $\Psi^+$ component contributes.
-In either case the probability is the squared amplitude $\delta^2/2$.
-At $\delta=.15$ the two sources give the following probabilities.
-
+For an ideal detector a single disagreement rules out the target.
+Its probability in the least favorable state is $\delta^2/2$, so
+$N$ of order $\delta^{-2}$ suffices. With $a>0$ the target itself
+produces a fluctuating count. A change $N(b-a)\delta^2/2$ must now
+be resolved against a standard deviation $\sqrt{Na(1-a)}$. At fixed
+$0<a<b$ the required $N$ is of order $\delta^{-4}$. Equation~\eqref{eq:minpower}
+and Appendix~\ref{app:bellpower} establish both bounds. Figure~\ref{fig:resolution} shows why the limit $a\to0$ is singular.
 \begin{center}
-\begin{tabular*}{.99\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
-\toprule
-Change & Distance & Ideal disagreement & Recorded\\
-\midrule
-Occasional replacement & $.15$ & 15.000\% & 17.5000\%\\
-Same coherent change each time & $.15$ & 1.125\% & 5.0125\%\\
-\bottomrule
-\end{tabular*}
+\includegraphics[width=.72\linewidth]{figures/graph_resolution.pdf}
+\captionof{figure}{Minimum number of pairs for the two parity measurements
+at $5\%$ false alarms and $90\%$ detection. The ideal detector has no
+background. The two noisy curves use $a=0.04$ and $b=0.94$.}
+\label{fig:resolution}
 \end{center}
-The last column assumes that the detector responds only to whether
-the ideal bits agree. This binary quantity is their \emph{parity}.
-With ideal disagreement probability $f$, the detector reports a
-disagreement with probability
-\[
-       r(f)=.04(1-f)+.94f=.04+.90f .
-\]
-We assume this response for every input on both axes. Calibration
-on two states alone cannot establish that assumption.
-
-The counts also leave the relative phases undetermined. Independently
-randomizing the signs of the last two amplitudes on every trial
-removes their interference with the first term. The probabilities
-of all four Bell outcomes remain unchanged. Both disagreement
-counts therefore have exactly the same distributions as before.
-
-The resulting mixture has weight $1-\delta^2$ on the target and
-$\delta^2$ on states orthogonal to it. Its trace distance is
-$\delta^2=.0225$, by the replacement argument on
-page~\pageref{sec:scope}. Thus the two counts alone cannot
-distinguish a distance of $.0225$ from one of $.15$ in this example.
 
 \clearpage
-\subsection{Minimum detection probability over all states}
-Let $f_X$ and $f_Z$ be the ideal disagreement probabilities on the
-two axes. Let $e$ be the probability of obtaining a state other
-than $\Phi^+$ in a measurement in the Bell basis. Each of the three
-other Bell states gives unequal bits on at least one axis. Hence
-\[
-                f_X+f_Z\ \ge\ e\ \ge\ D(\rho,\Phi^+)^2 .
-\]
-For a pure state $D^2=e$. For a mixture, $D$ is at most the
-average of the component distances. The square of that average is
-at most the average of their squares, which equals $e$.
+\subsection{Recovery of linear sensitivity}
+For changes generated by local rotations, both measured correlations are stationary at the target.
+Equation~\eqref{eq:correlations} suggests measuring $XY$ to detect a phase
+error. A general rotation has three independent components. On a
+maximally entangled pair a rotation of one spin leaves both single-spin
+distributions uniform. Each pair of measurement axes therefore
+supplies only one varying number, the correlation. Its first
+derivative is a linear function of the three components. For the
+original $XX,ZZ$ both derivatives vanish. Two further settings
+always leave a direction in which every first derivative vanishes.
 
-Choose $XX$ or $ZZ$ independently with equal probability on each
-trial. At distance at least $\delta$ the mean probability of
-disagreement is at least $\delta^2/2$. The state on
-page~\pageref{sec:coherence} attains this bound on both axes.
-For this state the probability of disagreement is independent of
-the axis, even when earlier results determine the next axis.
-Thus no other allocation can improve the minimum detection
-probability using these two parity measurements.
+Three additional settings suffice, even for mixtures. Measure
+\begin{equation}\label{eq:five}
+                      XX,\quad ZZ,\quad XY,\quad YZ,\quad ZX
+\end{equation}
+and retain both recorded signs. The separate means of the first
+spin are then available along all three axes. In the Bell basis
+with the target first, write
+\begin{equation}
+ \rho=\begin{pmatrix}1-e&v^\dagger\\v&B\end{pmatrix},
+ \qquad \Tr B=e,\quad B\succeq0,\qquad D(\rho,\Phi^+)\le e+\|v\|_2 .
+\end{equation}
+The last inequality follows by separating the diagonal and off-diagonal
+blocks in the trace norm. The three separate means and the three
+cross correlations measure the real and imaginary parts of the three
+entries of $v$, up to terms bounded by $e$. The original two
+correlations bound $e$. If $M$ is the largest absolute change in any
+of these eight means, then $D\le(1+\sqrt6)M$.
 
-\begin{center}
-\includegraphics[width=.98\linewidth]{figures/graph_resolution.pdf}
-\captionof{figure}{Minimum numbers of pairs for tests of the two parities at
-5\% false alarms and 90\% detection. Both axes use the same illustrative
-rates. The ideal curve assumes perfect parity readout. Both scales
-are logarithmic. See Appendix~\ref{app:bellpower}.}\label{fig:resolution}
-\end{center}
-At $\delta=.15$ the detector must distinguish $.04$ from $.050125$
-for an arbitrary change, compared with $.04$ from $.175$ for the
-specified replacement. Allowing rejection with a fixed probability
-at the threshold gives exact minima of 3,569 and 41 trials,
-respectively. The 41-trial rule detects the state on
-page~\pageref{sec:coherence} with probability only 9.77\%.
+For fixed, known and invertible classical readout matrices with all
+entries positive, each ideal mean can be estimated with an uncertainty
+of order $N^{-1/2}$. This bounds $s_{\Phi^+}(\delta)$ below by a constant times $\delta$. The five settings thus require
+$\Theta(\delta^{-2})$ preparations, meaning that the minimum lies
+between constant multiples of $\delta^{-2}$ for small $\delta$. With two or fewer additional
+fixed product bases the least visible rotation still requires
+$\Theta(\delta^{-4})$. The strict positivity assumption ensures a
+nonzero background for every outcome. Appendix~\ref{app:bellrepair}
+proves these statements, including the lower bound for adaptive
+selection among the allowed bases.
 
-\chapterstart{Limits of detection}{Limits of noisy measurements}{sec:hidden}
-A disturbance during storage changes the state $\rho$ supplied to
-the experiment. A disturbance inside the detector changes the
-probabilities used to infer $\rho$. The distinction depends on
-where we specify the input state.
+\subsection{Uncertainty in the response of the detector}\label{sec:counterfactual}
+Increasing sensitivity is useful only if the change can be separated
+from an error in calibration. A recorded disagreement rate of $4\%$
+can come from a perfect source with $a=0.04$. The same rate results
+from a substitution on $2.5\%$ of trials with $(a,b)=(0.02,0.82)$,
+since $0.975(0.02)+0.025(0.82)=0.04$.
 
-\subsection{A random phase flip in the detector}
-The input is either $\Phi^+$ or $\Phi^-$. With probability one half
-the device flips the phase of the first qubit, changing the sign of
-$\ket1$ and leaving $\ket0$ alone. This interchanges the two Bell
-states. If the device records whether it flipped the phase, we can
-interchange agreement and disagreement on those trials.
-With otherwise ideal
-equipment one $XX$ measurement then identifies the input.
-
-Without the record, either input gives the same equal mixture of
-$\Phi^+$ and $\Phi^-$. No measurement on that pair can distinguish
-the inputs. This is the same mixture as after the discarded
-$Z$ measurement in Section~\ref{sec:pair}. The interference terms
-for opposite signs cancel on averaging (Appendix~\ref{app:notation}).
-
-\subsection{Optimal detection of complete loss of coherence}
-We can therefore reproduce the faulty memory's output by independently
-choosing $\Phi^+$ or $\Phi^-$ with equal probability for each pair.
-With probability $2^{-N}$ all $N$ choices give $\Phi^+$. On that
-part of the mixture, any test that never raises a false alarm
-must pass the memory, even if it measures all the pairs together.
-The $XX$ test misses the mixture with probability $2^{-N}$,
-attaining this lower bound. For four pairs the minimum is $1/16$.
-
-\subsection{Dependence on the phase flip probability}
-Let the detector flip the phase independently with known probability
-$q$ on each trial. Without a record of the flips,
-the probabilities of an $XX$ disagreement are $q$ and $1-q$. The
-distance between the two output states is exactly $|1-2q|$, since
-both are mixtures of the same two perfectly distinguishable states.
-
-At $q=.49$ the separation is $.02$. A hundred observations give
-expected counts of 49 and 51, each with a standard deviation close
-to five. Ten thousand observations give 4,900 and 5,100, with a
-standard deviation close to fifty. The difference between the expected counts
-grows in proportion to $N$, while each standard deviation grows
-as $\sqrt N$.
-
-At $q=.50$ the separation is zero for every sample size. At $q=1$
-the device flips the phase every time and the separation is perfect.
-The two inputs simply exchange their roles.
-
-\clearpage
-\subsection{Uncertainty in the detector calibration}
-An observed disagreement rate of 4\% can arise from an accurate
-source with a noisy detector or from a less accurate source with
-a different detector. The last two columns give the probability
-of recording unequal bits for each preparation.
-
-\begin{center}
-\begin{tabular*}{.99\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
-\toprule
-& Replacement & Reports on correct pair & On replacement\\
-\midrule
-Calibration A & 0\% & 4\% & 94\%\\
-Calibration B & 2.5\% & 2\% & 82\%\\
-\bottomrule
-\end{tabular*}
-\end{center}
-For calibration B the observed probability is
-$.975(.02)+.025(.82)=.04$, exactly as for calibration A.
-Repeating the measurement on the unknown source cannot distinguish
-these explanations. Measuring a trusted $\Phi^+$ reference gives
-different predictions, 4\% and 2\%, and allows an independent
-check of the detector.
-
-\subsection{The largest undetectable distance}
-A measurement setting specifies the physical qubits, the gates and
-the readout. Write $p_b(y\mid\rho,\theta)$ for the probability of
-outcome $y$ at setting $b$ with detector calibration $\theta$.
-Include measurements on trusted reference states when available.
-Let $R_\sigma$ be the largest distance $D(\rho,\sigma)$ for which
-two allowed calibrations $\theta_0,\theta_1$ satisfy
-\[
- p_b(y\mid\sigma,\theta_0)=p_b(y\mid\rho,\theta_1)
- \quad\text{for every setting $b$ and outcome $y$.}
-\]
-Each calibration remains fixed throughout a run. The two values
-represent alternative explanations of the data.
-
-If $\delta\le R_\sigma$, the target and at least one state at
-distance $\delta$ or greater give identical outcome probabilities.
-Choosing the next measurement from earlier results cannot help.
-For any given history, the next outcome has the same distribution
-in both cases. The complete records therefore have the same
-distribution. Detection cannot exceed the false alarm probability
-for this alternative.
-
-For $\delta>R_\sigma$, detection is possible under the assumptions
-of Appendix~\ref{sec:limits}. There are finitely many settings and
-outcomes. The allowed calibration parameters form a closed, bounded
-set, and the probabilities depend continuously on them. The sets
-of probability vectors for the two hypotheses are then closed
-and bounded. Since they are disjoint, the smallest
-distance between them is positive. Repeated measurements at each
-setting can resolve this separation to any prescribed error probability.
-
-\clearpage
-\subsection{Relation to earlier approaches}
-The information available about the source determines the choice
-of experiment. Four common tasks illustrate the difference.
-
-\stephead{Distinguishing two known states}
-For two equally likely inputs, let a measurement give a yes result
-with probabilities $p\ge q$. Assigning yes to the first state and
-no to the second gives success probability $[p+(1-q)]/2$.
-Maximizing over measurements gives $(1+D)/2$. Constructing this
-measurement generally requires both states. In identity testing
-only the target is known.
-
-\stephead{Verifying a pure state}
-A pure state has a single list of amplitudes. Verification exploits
-predictions it makes with certainty. The only state that always
-passes both Bell checks is $\Phi^+$. In ideal verification the probability
-of failing a check bounds the population outside the target
-\cite{verify}. A noisy detector can register a failure even on the
-target \cite{noisy}. Section~\ref{sec:scope} shows why a lower
-bound on trace distance $\delta$ permits population losses as
-small as $\delta^2$. The distinction affects the number of trials
-needed to separate the change from detector noise.
-
-\stephead{Comparing a candidate and a reference}
-Our original experiment estimated the overlap $\Tr(\rho\sigma)$
-using a joint measurement on two registers (the SWAP test) or
-separate measurements along random axes \cite{controlled,destructive,shadows}.
-The SWAP test gave smaller errors at every sample size tested
-(Appendix~\ref{app:earlier}).
-
-For a pure target the overlap is the probability of passing an
-ideal projection onto that target. For the maximally mixed state
-$\sigma=I/d$, where $I$ is the identity matrix and $d=2^n$, every
-state has the same overlap, $\Tr(\rho)/d=1/d$. In this case even
-an exact overlap cannot establish equality. Measuring the purity
-$\Tr(\rho^2)$ would resolve the ambiguity because its minimum
-$1/d$ occurs only at $\rho=I/d$.
-
-\stephead{Reconstructing the state}
-Quantum state tomography estimates enough probabilities to reconstruct
-$\rho$ \cite{tomo,yu}. Reconstruction allows a comparison with any
-target after the experiment. When the target is specified in advance,
-some measurements can be omitted. Which ones can be omitted depends
-on the target and on the states that the remaining measurements
-can distinguish \cite{membership,cert}.
-
-\clearpage
-\subsection{Linear and quadratic sensitivity to a phase change}\phantomsection\label{sec:slopes}
-A phase error $\phi$ in the Bell preparation produces the state
-\[
- \ket{\Phi_\phi}=(\ket{00}+e^{i\phi}\ket{11})/\sqrt2 .
-\]
-The $ZZ$ probabilities are independent of $\phi$. In $XX$ the
-probability of unequal bits is
-$(1-\cos\phi)/2=\sin^2(\phi/2)$. The trace distance from $\Phi^+$
-is $|\sin(\phi/2)|$. Thus this probability is exactly the square
-of the distance.
-
-Assign $+1$ to a zero and $-1$ to a one. The mean product of the
-two signs is the correlation. The $XX$ correlation, $\cos\phi$,
-has a maximum at $\phi=0$. Its first derivative vanishes there,
-so the leading change is $-\phi^2/2$.
-
-A quarter turn of the second measurement axis from $X$ to $Y$
-gives a correlation of $\sin\phi$. To implement it, multiply the
-amplitude of $\ket1$ on the second qubit by $-i$ before applying
-$H$, where $i^2=-1$. The correlation becomes
-$\cos(\phi-\pi/2)=\sin\phi$. For small angles the change is linear
-in $\phi$ and retains its sign.
-\begin{center}
-\begin{tikzpicture}[x=3.7cm,y=1.15cm,font=\small\sffamily]
-\draw[->,slate] (-1.5,0)--(1.57,0) node[right] {$\phi$};
-\draw[->,slate] (0,-1.13)--(0,1.32);
-\draw[densely dashed,mist] (-1.5,1)--(1.5,1);
-\draw[sea,very thick,domain=-1.5:1.5,samples=75] plot (\x,{cos(\x r)});
-\draw[rust,very thick,domain=-1.5:1.5,samples=75] plot (\x,{sin(\x r)});
-\node[sea,above] at (-.74,.84) {$XX=\cos\phi$};
-\node[rust,above] at (1.11,1.01) {$XY=\sin\phi$};
-\node[below left,slate] at (0,0) {$0$};
-\node[right,slate] at (-1.47,-.46) {Mean sign product};
-\end{tikzpicture}
-\end{center}
-For independent measurements with fixed nonzero variance and
-nonzero sensitivity, the standard deviation of a sample mean falls
-as $1/\sqrt N$. Resolving a change proportional to $\delta^2$
-therefore requires order $\delta^{-4}$ trials. A linear change
-requires order $\delta^{-2}$ trials.
-
-In an ideal $XX$ measurement the target gives zero disagreements
-with certainty. One disagreement suffices for rejection. Its
-probability under the phase error is $\delta^2$, so order
-$\delta^{-2}$ trials suffice even on this axis. The fourth power
-arises when a quadratic change must be measured against a fixed
-background of errors.
-
-\clearpage
-\subsection{Measurements for an unknown change in the Bell state}
-The $XY$ correlation measures one particular phase error. To detect
-an arbitrary small change, keep $XX$ and $ZZ$ and add three settings,
-\[
-                        XY,\qquad YZ,\qquad ZX .
-\]
-Record both bits in every setting. In $XY$, for example, the data
-give the separate means of $X$ on the first qubit and $Y$ on the
-second, as well as their correlation.
-
-\subsection{Why two additional settings are insufficient}
-A small rotation of one qubit has three independent components.
-For a Bell pair the separate outcomes on each qubit remain equally
-probable under such a rotation. Each choice of local measurement
-axes therefore supplies just one varying number, the correlation.
-Its first derivative measures one component of the rotation.
-
-The derivatives of $XX$ and $ZZ$ vanish at the target. Two more
-settings give at most two independent linear equations for the
-three components. There is always a rotation for which all four
-derivatives vanish. Along this rotation the observed probabilities
-change at most quadratically in the angle.
-
-\subsection{Why the three settings suffice}
-For a pure state near $\Phi^+$, each of the three orthogonal Bell
-states has a complex amplitude. Each amplitude has a real and an
-imaginary part. The three new correlations and the three separate
-means $X,Y,Z$ on the first qubit measure six independent real
-quantities to first order. The original two checks bound the
-probability outside the target. Appendix~\ref{app:bellrepair} proves
-that these measurements also suffice for mixed states.
-
-The result assumes known readout errors acting on the classical
-outcomes. The matrix of readout probabilities in
-each basis is invertible and all its entries are positive. At fixed false alarm and detection probabilities,
-the number of trials for arbitrary changes then scales as
-$\delta^{-2}$ with all five settings. With only two additions
-it scales as $\delta^{-4}$ in the worst case. This comparison
-applies to fixed choices of local measurement bases. It leaves
-open other kinds of joint measurement.
+Let the two response probabilities on axis $j$ vary independently
+in intervals $[a_j^-,a_j^+]$ and $[b_j^-,b_j^+]$, with $a_j^+<b_j^-$.
+With no further calibration measurements, a true disagreement
+probability $f_j$ is indistinguishable from zero for some allowed
+calibrations precisely when $a_j^-+(b_j^--a_j^-)f_j\le a_j^+$.
+Combining this condition with Eqs.~\eqref{eq:relation} and
+\eqref{eq:coherent} gives
+\begin{equation}\label{eq:radius-main}
+ c_j=\frac{a_j^+-a_j^-}{b_j^--a_j^-},\qquad
+ R_{\Phi^+}=\sqrt{\min(1,c_X+c_Z)} .
+\end{equation}
+A substitution has $f_X=f_Z=t$ and is hidden only up to
+$t=\min(c_X,c_Z)$. The square root in Eq.~\eqref{eq:radius-main}
+is the experimental consequence of allowing coherent errors in
+the source. Interpreting the intervals in this way requires a detector
+that responds only to the parity for \emph{every} state.

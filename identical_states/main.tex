@@ -10,25 +10,19 @@
 \definecolor{sea}{HTML}{006F6C}
 \definecolor{ice}{HTML}{E9F5F3}
 \hypersetup{colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,
-  pdftitle={Quantum State Identification under Noise. A research report},
+  pdftitle={Quantum State Identification under Noise},
   pdfauthor={Mithilesh Kumar, Haneen Muhammed, Donita Lemek, Fathima Ak and Sankhana Suresh},
-  pdfsubject={A guide to distinguishability, noisy measurements and IBM chip layouts}}
+  pdfsubject={Distinguishability of quantum states under restricted and noisy measurements}}
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\sffamily\small\color{slate}Quantum State Identification under Noise}
-\fancyhead[R]{\sffamily\small\bfseries\color{sea}\runningtitle}
-\fancyfoot[L]{\sffamily\small\color{slate}Kumar et al.}\fancyfoot[R]{\sffamily\small\bfseries\color{navy}\thepage}
-\renewcommand{\headrulewidth}{.3pt}
-\titleformat{\section}{\color{navy}\Large\bfseries}{\thesection}{.65em}{}
-\titleformat{\subsection}{\color{navy}\large\bfseries}{\thesubsection}{.65em}{}
-\titleformat{\subsubsection}{\color{sea}\normalsize\bfseries}{\thesubsubsection}{.6em}{}
-\titlespacing*{\section}{0pt}{15pt plus 3pt minus 2pt}{5pt}
-\titlespacing*{\subsection}{0pt}{11pt plus 2pt minus 2pt}{3pt}
-\titlespacing*{\subsubsection}{0pt}{7pt}{2pt}
-\captionsetup{font=small,labelfont={bf,color=navy},labelsep=period,skip=5pt,
+\fancyhead[L]{\small\itshape Quantum State Identification under Noise}
+\fancyhead[R]{\small Kumar et al.}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\captionsetup{font=small,labelfont=bf,labelsep=period,skip=5pt,
   justification=raggedright,singlelinecheck=false}
 \captionsetup[table]{position=top}
-\setlength{\parindent}{1.2em}
+\setlength{\parindent}{1.25em}
 \setlength{\parskip}{2pt plus .5pt}
 \renewcommand{\arraystretch}{1.12}
 \setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
@@ -53,34 +47,22 @@
 \newtheorem*{result}{Proposition}
 \newtheorem*{limitresult}{Theorem}
 \newtheorem*{localresult}{Corollary}
-\newcommand{\blocklabel}[1]{\begingroup\setlength{\fboxsep}{5pt}\colorbox{ice}{\small\sffamily\color{sea}\strut #1}\endgroup}
-\newcommand{\flow}[3]{\par\smallskip\centerline{\blocklabel{#1}\enspace$\longrightarrow$\enspace\blocklabel{#2}\enspace$\longrightarrow$\enspace\blocklabel{#3}}\smallskip}
-\newcommand{\smallnote}[1]{\par{\small\color{navy}#1\par}}
-
-
 \usepackage[scale=.96]{sourcesanspro}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,positioning}
 \definecolor{rust}{HTML}{A54727}
 \definecolor{slate}{HTML}{486071}
 \definecolor{mist}{HTML}{D6E4E9}
-\newcommand{\runningtitle}{Reader's guide}
-\newcommand{\topic}[1]{\renewcommand{\runningtitle}{#1}}
-\newcommand{\eyebrow}[1]{\par{\sffamily\bfseries\small\color{sea}\MakeUppercase{#1}}\par}
-\newcommand{\point}[2]{\par\medskip\noindent\begingroup
-\setlength{\fboxsep}{9pt}\colorbox{ice}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\sffamily\color{navy}\normalsize\textbf{\color{sea}#1}\enspace #2}}\endgroup\par}
-\newcommand{\jump}[3]{\noindent\hyperref[#1]{\parbox[t]{.905\linewidth}{\sffamily\textbf{\color{navy}#2}\\[-1pt]{\color{slate}\small #3}}}\hfill{\sffamily\bfseries\pageref{#1}}\par\vspace{4pt}}
-\newcommand{\chapterstart}[3]{\clearpage\topic{#1}\section{#2}\label{#3}}
-\newcommand{\stephead}[1]{\par\medskip{\sffamily\bfseries\large\color{sea}#1}\par\nobreak}
-\newcommand{\appstart}{\clearpage\restoregeometry\appendix\topic{Mathematical details}
-\renewcommand{\baselinestretch}{1}\normalsize
+\newcommand{\appstart}{\clearpage\appendix
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
 \setlength{\parindent}{0pt}\setlength{\parskip}{3pt plus 1pt}
 \counterwithin{figure}{section}\counterwithin{table}{section}\counterwithin{equation}{section}
 \renewcommand{\arraystretch}{1.1}
-\titleformat{\section}{\color{navy}\Large\sffamily\bfseries}{\thesection}{.65em}{}
-\titleformat{\subsection}{\color{navy}\large\sffamily\bfseries}{\thesubsection}{.65em}{}
+\titleformat{\section}{\large\bfseries\centering}{Appendix \thesection.}{.5em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{.65em}{}
+\titlespacing*{\section}{0pt}{0pt}{7pt}
+\titlespacing*{\subsection}{0pt}{9pt}{3pt}
 }
-
 \newcommand{\id}{\mathbb I}
 \newcommand{\E}{\mathbb E}
 \newcommand{\pa}{\mathcal P}
@@ -90,18 +72,16 @@
 \newcommand{\Var}{\operatorname{Var}}
 \newcommand{\Cov}{\operatorname{Cov}}
 \begin{document}
-\newgeometry{left=1.19in,right=1.19in,top=.97in,bottom=.92in,headheight=15pt,headsep=18pt}
 \captionsetup{hypcap=false}
-\hypersetup{bookmarksopen=true,bookmarksopenlevel=1,bookmarksnumbered=true}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{5pt plus 1pt}
-\renewcommand{\baselinestretch}{1.10}\normalsize
-\renewcommand{\arraystretch}{1.18}
-\titleformat{\section}{\color{navy}\sffamily\fontsize{20}{22}\selectfont\bfseries}{\color{sea}\thesection}{.55em}{}
-\titleformat{\subsection}{\color{navy}\sffamily\fontsize{14}{16}\selectfont\bfseries}{}{0pt}{}
-\titlespacing*{\section}{0pt}{0pt}{8pt}
-\titlespacing*{\subsection}{0pt}{10pt}{3pt}
-\setcounter{secnumdepth}{1}
+\hypersetup{bookmarksopen=true,bookmarksopenlevel=1,bookmarksnumbered=true,
+  linkcolor=navy,citecolor=sea}
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\thesection.\Alph{subsection}}
+\titleformat{\section}{\centering\large\bfseries}{\thesection.}{.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\Alph{subsection}.}{.55em}{}
+\titlespacing*{\section}{0pt}{13pt plus 2pt}{7pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 1pt}{3pt}
+\setcounter{secnumdepth}{2}
 \input{report_guide}
 \input{report_states}
 \input{report_strategy}
@@ -109,14 +89,13 @@
 \input{report_chips}
 \input{report_conclusion}
 
-\setcounter{secnumdepth}{2}
 \appstart
 \input{report_definitions}
 \input{identification_limits}
 \input{calibration_cost}
 \input{bell_information}
+\input{state_geometry}
 \clearpage
-\topic{Graph designs and proofs}
 \input{graph_model}
 \input{noisy_rate}
 \input{graph_rates}
@@ -124,17 +103,13 @@
 \input{graph_proof}
 \input{graph_topology}
 \clearpage
-\topic{Experimental methods}
 \input{report_methods}
 \input{graph_estimator}
 \clearpage
-\topic{Physical qubit maps}
 \input{connectivity}
 \clearpage
-\topic{Original experiment}
 \input{earlier}
 \clearpage
-\topic{References}
 \phantomsection\label{sec:bib}
 \pdfbookmark[1]{References}{references}
 \begingroup

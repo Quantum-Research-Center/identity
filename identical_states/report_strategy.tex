@@ -1,213 +1,118 @@
-\chapterstart{Measurement design}{Allocation of trials}{sec:design}
-For a target $\Phi^+$, the state $\Phi^-$ gives unequal bits only
-in $XX$, and $\Psi^+$ gives unequal bits only in $ZZ$. Suppose we
-have one ideal measurement, retain only the parity and allow no
-false alarms.
+\clearpage
+\section{Optimal allocation of measurements}\label{sec:design}
 
-If the alternative is known, the appropriate axis detects it with
-certainty. If the alternative is unknown, either fixed choice of
-axis misses one of the two states with certainty.
+The maximum in Eq.~\eqref{eq:modulus} allows the most sensitive
+setting to depend on the unknown state. An experiment must
+choose which measurements to perform without this information.
+We minimize the largest probability of a miss over all alternatives
+subject to the false alarm constraint. This is the minimax criterion.
+It requires us to specify when the choices of settings are made
+\cite{fixed}. In Sec.~\ref{sec:pair} the source is fixed before
+the random axis choices. In the following calculation we fix the
+entire list of settings in advance. The guarantee holds for any
+source, including one chosen with knowledge of the list.
 
-\subsection{A random choice of axis}
-Let the source prepare a fixed state before the measurement axis
-is chosen. Select $XX$ with probability $w$ and $ZZ$ with probability
-$1-w$. The detection probabilities for $\Phi^-$ and $\Psi^+$ are
-then $w$ and $1-w$. The smaller of these is largest at $w=1/2$,
-giving a 50\% probability of detection for either alternative.
+\subsection{Information per preparation}
+For a fixed system let $w_b$ be the fraction of trials assigned to
+setting $b$. Write $p_b,q_b$ for two possible outcome distributions
+under the target and alternative, including the allowed calibrations.
+In $Nw_b$ trials a record typical of the target has about $Nw_bp_b(y)$
+occurrences of outcome $y$. Its log likelihood ratio in favor of
+the target, divided by $N$, approaches $\sum_b w_b K(p_b,q_b)$, where
+\begin{equation}
+ K(p,q)=\sum_y p(y)\log\frac{p(y)}{q(y)}
+\end{equation}
+is the relative entropy in natural units. The order of $p$ and $q$
+matters because a test with few false alarms must accept most
+records typical of $p$.
 
-More generally, we minimize the largest probability of missing an
-allowed change, subject to a bound on false alarms. This criterion
-is called \emph{minimax}. The order in which the state and the
-settings are chosen affects the result \cite{fixed}. In the Bell
-example the source cannot depend on the random choice of axis.
-For the chip calculations we specify the complete list of circuits
-and their repetition counts in advance. The guarantee must hold
-even for a state chosen with knowledge of that list. Each trial
-uses an independent copy of the same state.
+Let $\beta_N^*$ denote the smallest worst-case miss probability
+over fixed lists and decision rules. At fixed $0<\alpha<1$ and
+fixed system size, Appendix~\ref{sec:stein} gives
+\begin{equation}\label{eq:mainrate}
+ \mathcal E_\delta=\lim_{N\to\infty}-\frac{\log\beta_N^*}{N}
+    =\sup_{w_b>0,\ \sum_b w_b=1}\,
+      \inf_{p,q}\sum_b w_b K(p_b,q_b).
+\end{equation}
+The infimum uses a single state and calibration for the entire
+alternative and a single calibration for the target. The rate
+specifies the leading exponential decrease of the miss probability.
+It does not give the minimum $N$ for a prescribed pair of errors.
 
-\subsection{Two experimental objectives}
-For increasing numbers of qubits, we seek the minimum number of
-preparations needed to reach 90\% detection at 5\% false alarms.
-For a fixed register, we also study how rapidly the probability
-of a miss decreases as the number of trials increases.
+\subsection{Anisotropic noise and the cost of a reference}
+For one unpolarized spin, suppose that the detector multiplies
+the mean sign on axis $j$ by a known gain $g_j>0$. A state at
+distance $\delta$ from $I/2$ has mean signs $2\delta u_j$ with
+$\sum_j u_j^2=1$. The relative entropy of the fair sign with
+respect to the displaced one is
+$-\tfrac12\log(1-4g_j^2\delta^2u_j^2)$. To leading order the
+minimum over directions is $2\delta^2\min_j w_jg_j^2$. Maximizing
+it equalizes the three terms and gives
+\begin{equation}\label{eq:weights}
+             w_j=\frac{g_j^{-2}}{\sum_k g_k^{-2}} .
+\end{equation}
+For $(g_X,g_Y,g_Z)=(1,1,1/2)$, a total of 120 preparations is
+divided as $(20,20,80)$. The least reliable axis receives the
+most observations because the entire change may lie along it.
 
-The first objective gives a sample size at specified error
-probabilities. The second gives the rate of decrease at large
-sample sizes. A rate alone does not determine how many trials
-are needed to reach 90\% detection. For the same noisy connection,
-the two criteria can favor different measurements
-(page~\pageref{sec:edgeexample}).
+If the detector has an unknown stable additive offset, comparison
+with a trusted reference removes it. Near probability $1/2$ the
+variance of the difference of two frequencies from $r$ reference
+and $N-r$ candidate trials is approximately
+$[1/r+1/(N-r)]/4$. Its minimum at $r=N/2$ is four times the variance
+for a known baseline. With equal costs and known linear response,
+the same balanced allocation reduces the optimal small-distance
+rate by a factor of four for the full-rank targets and offset
+model of Appendix~\ref{sec:matched}. Drift between the reference
+and candidate measurements invalidates the subtraction.
+
 
 \clearpage
-\subsection{Rate of decrease of the miss probability}
-In the example on page~\pageref{sec:count}, the probability of a
-disagreement is $.04$ for the target and $.175$ for the mixture.
-A miss occurs when the mixture produces a count low enough for
-the test to accept the target.
+\section{Many spins and restricted interactions}\label{sec:bell}
+\subsection{A system without local polarization}
+For $n$ qubits the maximally mixed state $\sigma=I/d$, $d=2^n$,
+lies in the interior of the state space. It is invariant under
+every unitary transformation and gives a uniform distribution
+in every orthonormal basis. By Eq.~\eqref{eq:slice}, any unmeasured
+direction in the space of traceless Hermitian matrices permits
+a distinct state with identical statistics.
 
-Take a record of 100 trials with exactly four disagreements. For
-any particular ordering, its probability under the correct source
-divided by its probability under the mixture is
-\[
-                 \left(\frac{.96}{.825}\right)^{96}
-                 \left(\frac{.04}{.175}\right)^4 .
-\]
-The number of orderings is identical under both hypotheses, so it
-cancels in the ratio for the observed count. Taking the natural logarithm and dividing by 100 gives
-\[
- K=.96\log\frac{.96}{.825}+.04\log\frac{.04}{.175}
-       \simeq .08645 .
-\]
-The two terms have opposite signs. A disagreement favors the
-mixture by a factor of $4.375$. Agreement favors the target by
-only $1.16$ or so, but there are ninety-six agreements.
+The two axes that identify $\Phi^+$ now leave a large ambiguity.
+Prepare every spin in $(\ket0+i\ket1)/\sqrt2$. With any choice of
+$X$ or $Z$ at each site, all $d$ strings have equal probabilities.
+Yet projection onto the prepared state succeeds with probability
+one on this input and $1/d$ on the target. This gives the maximum
+possible distance $1-1/d$ from the target. To detect this change
+with Pauli measurements we must include $Y$.
 
-\subsection{The role of the target distribution}
-As $N$ increases, the fraction of disagreements from the target
-concentrates near $.04$. For these records, the logarithm of the
-probability ratio divided by $N$ approaches $K$. A test that accepts
-at least 95\% of target preparations must accept a substantial
-fraction of these records. Under the mixture, the probability of
-that fraction decreases as $\exp(-NK)$ to leading exponential order.
+A product $P$ of $I,X,Y,Z$ specifies a correlation. The identity
+omits a site, so $XIXI$ is obtained by multiplying the signs on sites
+1 and 3. Write $r_P=\Tr(\rho P)$. Orthogonality of the $4^n$ products
+under the trace gives
+\begin{equation}\label{eq:spinenergy}
+ \rho=\frac1d\left(I+\sum_{P\ne I}r_P P\right),\qquad
+ x=\sum_{P\ne I}r_P^2=d\Tr[(\rho-I/d)^2]\ \ge\ 4D(\rho,I/d)^2.
+\end{equation}
+The inequality is Cauchy--Schwarz applied to the eigenvalues of
+$\rho-I/d$. Equality holds for a single correlation,
+$\rho=(I+2\delta P)/d$, $0\le\delta\le1/2$.
 
-The quantity $K$ is the relative entropy of the target outcome
-distribution with respect to the alternative. The average uses
-the target probabilities because these determine which records
-must be accepted. If $\beta_N$ is the probability of missing a
-change, its rate of decrease, or \emph{error exponent}, is
-\[
-            \lim_{N\to\infty}-\frac{\log\beta_N}{N},
-\]
-when this limit exists.
-
-For several settings the rate depends on the sum of their relative
-entropies weighted by the fractions of trials. Minimizing this
-sum over the alternatives and allowed calibrations gives the
-limiting rate for the chosen allocation. Appendix~\ref{sec:stein}
-proves the result for a finite set of measurements.
-
-\clearpage
-\subsection{Allocation of 120 preparations among three axes}
-The target state $I/2$ of a single qubit gives zero and one with
-equal probability on each axis. The means of the measured signs
-along $X,Y,Z$ determine the state. A change in one of these
-means can leave the other two unchanged.
-For example, a probability $.60$ of reading zero gives a mean
-sign $.60-.40=.20$.
-
-Let the detector reverse a sign with probability $e$. Its mean is
-multiplied by the gain $g=(1-e)-e=1-2e$. If the true mean changes
-from zero to $u$, the recorded probabilities are $(1+gu)/2$ and
-$(1-gu)/2$. Inserting these into the preceding calculation gives
-\[
- K=\frac12\log\frac{1}{1+gu}+\frac12\log\frac{1}{1-gu}
-   =-\frac12\log(1-g^2u^2)\simeq\frac12g^2u^2 .
-\]
-At small $u$, halving the gain reduces the leading term by a
-factor of four. Four trials at gain $1/2$ then give the same
-leading contribution as one ideal trial.
-
-\begin{center}
-\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
-\toprule
-& $X$ & $Y$ & $Z$\\
-\midrule
-Gain & 1 & 1 & $1/2$\\
-\midrule
-Split evenly, trials & 40 & 40 & 40\\
-Equivalent ideal trials & 40 & 40 & 10\\
-\midrule
-Equal sensitivity, trials & 20 & 20 & 80\\
-Equivalent ideal trials & 20 & 20 & 20\\
-\bottomrule
-\end{tabular*}
-\end{center}
-
-An equal division of trials gives one quarter as much information
-about $Z$ as about either other axis. The second allocation makes
-$n_jg_j^2=20$ for each axis $j$, where $n_j$ is its number of
-trials. Raising the minimum above 20 would require more than
-$20+20+80=120$ trials.
-
-For changes with components $u_X,u_Y,u_Z$ at distance $\delta$
-from $I/2$, the sum of their squares is $4\delta^2$. The leading
-contribution to the logarithm of the probability ratio is
-$\tfrac12\sum_j n_jg_j^2u_j^2$. Equal coefficients make this
-quantity independent of the direction of the change.
-Appendix~\ref{sec:local} extends the argument to targets with
-strictly positive eigenvalues. The allocation optimizes the rate
-for small changes. The example does not assume that 120 trials
-suffice for 90\% detection.
-
-\clearpage
-\subsection{Trials needed for a reference measurement}
-A detector may add the same unknown offset to the probabilities
-measured on the source and on a trusted reference. For example,
-suppose it records zero on 54\% of reference trials and on 57\%
-of source trials. Subtracting the two fractions removes the
-common offset and leaves a difference of three percentage points.
-
-Both measurements contribute to the uncertainty of this difference.
-For $m$ independent trials with probability $p$ of zero, the
-variance of the observed fraction is $p(1-p)/m$, approximately
-$1/(4m)$ near $p=1/2$. The variance is the mean squared deviation
-of the measured fraction from its expectation.
-
-Use $r$ of 120 trials on the reference and the other $120-r$ on
-the source. The two samples are independent, so the variance of
-their difference is approximately
-\[
-             \frac{1}{4r}+\frac{1}{4(120-r)} .
-\]
-The sum is smallest at $r=60$. Indeed, putting both fractions over
-a common denominator shows that we want the product $r(120-r)$ to
-be as large as possible. That product is $60^2-(r-60)^2$.
-
-\begin{center}
-\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}lrr@{}}
-\toprule
-Allocation of 120 trials & Variance & Standard deviation\\
-\midrule
-Known baseline, all 120 on candidate & $1/480$ & 4.6 points\\
-60 reference and 60 candidate & $1/120$ & 9.1 points\\
-\bottomrule
-\end{tabular*}
-\end{center}
-The uncertainty measured by the standard deviation doubles. The
-observed three-point difference would be weak evidence in this example.
-
-Appendix~\ref{sec:matched} proves a corresponding result for many
-settings and a broad class of mixed targets. With equal trial costs,
-a known response to changes and an unknown stable additive bias,
-splitting each setting equally is optimal in the small-change limit.
-The best exponent per total trial falls to one quarter of the
-benchmark with a known baseline.
-
-The factor of four comes from two effects. Using half the trials
-for each measurement doubles its variance, and subtraction adds
-the two variances. If the offset drifts between runs, subtraction
-also leaves a systematic error. More trials alone cannot remove it.
-
-\chapterstart{Chip connectivity}{Qubit connectivity and measurement cost}{sec:bell}
-We now take the target to be the maximally mixed state
-$\sigma=I/2^n$ of $n$ qubits. In any ideal measurement in an
-orthonormal basis, each bit string has probability $2^{-n}$.
-Every outcome is possible. Evidence of a change comes from the
-frequencies of outcomes and the correlations between qubits.
-
-A chip map represents each physical qubit by a point and each
-direct two-qubit connection by a line. We allow one layer of
-two-qubit gates per trial. Two gates in that layer cannot share
-a qubit. The selected connections form a \emph{matching} of the
-chip graph, a set of disjoint pairs.
+Take $P=Z^{\otimes n}$ and $\delta=0.15$. Each string with an
+even number of down spins has probability $1.30/d$, and each
+odd string has probability $0.70/d$. The probability of even
+parity is $0.65$. Tracing out any one spin annihilates $P$ because
+$\Tr Z=0$. Every proper subsystem is therefore completely mixed.
+In this example the entire departure is a correlation of order $n$.
 
 \subsection{Separate and joint measurements}
-Let $x_i=+1$ for a measured zero and $x_i=-1$ for a one. The
-product $x_1x_2$ is $+1$ for equal bits and $-1$ for unequal bits.
-For two $X$ measurements, $XX$ denotes this product. The symbol
-$I$ omits a site, so $XI$ gives the first sign alone. Products
-of $I,X,Y,Z$ are called Pauli products.
-\begin{center}\centering
+Figure~\ref{fig:blocks} compares two measurements. Reading both spins along $X$ gives the two
+individual signs and their product. A joint measurement in the
+Bell basis gives three two-spin products from two bits, since
+$(X\otimes X)(Z\otimes Z)=-Y\otimes Y$. It gives neither
+individual sign \cite{ippoliti}. This exchange of information is
+the physical reason that the best measurement depends on which
+other spins are accessible on the same trial.
+\begin{center}
 \begin{minipage}{.45\linewidth}\centering
 \textbf{Separate axes}
 \[
@@ -228,265 +133,199 @@ of $I,X,Y,Z$ are called Pauli products.
 \]
 \small $XX=u,\quad ZZ=v,\quad YY=-uv$
 \end{minipage}
-\captionof{figure}{At left a Hadamard gate before ordinary readout measures
-$X$ on each qubit. At right a controlled NOT followed by a Hadamard
-reads two joint signs. Both circuits give $XX$. Only the first
-also reports $XI$ and $IX$.}
+\captionof{figure}{Separate and joint measurements on two sites. The
+controlled NOT followed by $H$ maps the Bell states to definite
+bit strings. Both circuits give $XX$. Only the first resolves
+the individual $X$ signs.}\label{fig:blocks}
 \end{center}
 
-The controlled NOT gate flips the second bit when the first is
-one. With the following $H$ gate it implements a Bell measurement
-on an arbitrary input. For $\Phi^+$ the gate changes the two terms
-$00,11$ to $00,10$. The $H$ gate then gives $00$ with certainty,
-so $u=v=+1$.
+A chip is specified by its graph $G$. Each vertex represents a
+physical qubit, and an edge joins two qubits on which a gate can
+act directly. We allow one layer of two-qubit operations within
+each copy. No two gates in that layer share a qubit. The set of
+chosen edges is thus a matching $M$ of $G$. All remaining spins
+are read separately. No gate acts between different copies.
 
-The joint circuit measures $XX$ and $ZZ$ simultaneously. Their
-product gives $-YY$. The two output bits contain no separate
-measurement of either qubit. For example, if only the first
-qubit's $X$ mean changes and the second stays independently
-random, all three joint means remain zero. The separate circuit
-detects this change \cite{ippoliti}.
 
 \clearpage
-\subsection{A correlation missed by two fixed pairs}
-Consider four qubits with a maximally mixed target $I/16$. A fault
-leaves each bit individually fair, but when we measure along $X$,
-qubits 1 and 3 now agree 65\% of the time. Their product $XIXI$
-has mean $.65-.35=.30$. Suppose this is the only changed product.
-Appendix~\ref{app:notation} gives the state and verifies its distance
-from the target is $.15$.
-\begin{center}\centering
-\includegraphics[width=.94\linewidth]{figures/graph_choices.pdf}
-\captionof{figure}{Each row is a fresh copy. A line joins two sites measured
-together. The center plan can omit a pair. The last plan can also
-change partners if the physical links allow it. The entire list
-can be compiled in advance.}\label{fig:graphs}
-\end{center}
-
-Suppose we always make Bell measurements on $(1,2)$ and $(3,4)$. Each joint
-reading requires both members of its pair. The product we need uses
-just one member of each. No amount of repeating those pair measurements,
-even with different choices of local axes, will reveal it.
-
-If a link joins 1 to 3, a joint measurement on that link can expose
-the fault. Even without the link we can read both sites separately
-along $X$ and multiply their signs. The connection determines which other
-products can be measured on the same copy.
-
-\subsection{Number of independent means}
-At each site we can choose $I$, $X$, $Y$ or $Z$. With $n$ qubits this
-makes $4^n$ strings. The all-$I$ string always gives 1, leaving
-$4^n-1$ potentially informative products. There are 15 for two qubits,
-255 for four, and 1,023 for five. A test designed for an unknown
-fault must also handle changes spread among many of them.
-
-\clearpage
-\subsection{Testing many small changes at once}
-Consider a test of the 1,023 Pauli products on five qubits.
-Use 240 independent preparations for each product. Reject the
-target if any sample mean differs significantly from zero.
-To bound the total false alarm probability by 5\%, assign each
-of the two tails of each count a probability of at most
-$.025/1023$ under the target.
-
-All alternatives in the figure have trace distance $.15$ from
-the target. Distributing the change across more products reduces
-the change in each mean.
+\subsection{Which correlations can be measured on the same copy?}
+Consider four spins with a single nonzero correlation
+$\langle XIXI\rangle=0.30$. Sites 1 and 3 agree in an $X$
+measurement with probability $0.65$. Bell measurements confined
+to pairs $(1,2)$ and $(3,4)$ on every trial miss the change.
+Each nontrivial product obtained from a Bell measurement involves
+both partners, whereas $XIXI$ involves only one from each pair.
+Separate measurements on 1 and 3 recover the correlation even in
+the absence of an edge between them. The edge determines what else
+we can measure on the same copy (Fig.~\ref{fig:graphs}).
 \begin{center}
-\includegraphics[width=.94\linewidth]{figures/pooled_failure.pdf}
+\includegraphics[width=.92\linewidth]{figures/graph_choices.pdf}
+\captionof{figure}{Allowed measurements on successive copies. The
+center design can omit either of the two fixed pairs. The right
+design also allows a site to change partners. The complete
+sequence can be specified before measurement.}\label{fig:graphs}
 \end{center}
-On five qubits the test uses 245,520 preparations. It detects
-a change in one product with probability 74.18\%. When the change
-is spread over 243 products, detection falls to 5.19\%, close to
-the 4.33\% false alarm probability.
 
-\subsection{Estimating the sum of squared changes}
-In both examples the sum of the squared changes is $.09$. Squaring
-ensures that positive and negative changes count in the same direction.
-But simply squaring a noisy estimate overstates the evidence. A fair
-sign has mean zero, yet its square is always one.
+For separate sites choose the three axes equally often. For a
+pair use the Bell basis and two variants obtained by cyclically
+permuting the axes of the second spin. Each variant measures
+three of the nine products involving both sites, for example
+$XX,YY,ZZ$ or $XY,YZ,ZX$. Each two-site product is accessible on
+one trial in three instead of one in nine.
 
-Instead, multiply results from two independent trials. If each has
-mean $c$, the average product has mean $c^2$. With many trials we
-can average over distinct pairs of trials and then add the estimates
-across all products. For a target with a nonzero mean, subtract the
-target mean from each reading first.
+We model noise at site $i$ by a gain $\eta_i$ multiplying each
+of its three spin components. A gate on edge $e$ introduces a
+further gain $\gamma_e$ for a product on that pair. The gains
+are positive, at most one, and independent between disjoint
+blocks. For a setting $b$ let $g_b(P)$ be the ratio of the
+recorded to the ideal mean of a measured product, and put it
+equal to zero for an unavailable product. For fractions $w_b$ of
+the trials define
+\begin{equation}\label{eq:hmain}
+          h_P=\sum_b w_b\,g_b(P)^2 .
+\end{equation}
+With ideal readout $h_P$ is the fraction of trials that yield
+$P$. With noise the square arises because correcting a sign by
+dividing by its gain increases its variance by the inverse square.
+Appendix~\ref{sec:graph} gives $h_P$ for every matching.
 
-Both $XX$ and $XZ$ both supply the first qubit's
-$X$ sign. Combining all such readings before estimating its squared
-change lets us use more pairs of observations. This builds on tests
-that combine evidence and estimators that reuse measurements
-\cite{restricted,shadows,yu}.
+\subsection{The least sensitive direction at fixed size}
+The state $(I+2\delta P)/d$ changes a measured sign from mean zero
+to $2\delta g_b(P)$. As for a single spin, its contribution to
+Eq.~\eqref{eq:mainrate} is $2\delta^2 h_P$ to leading order.
+At the uniform target different signs extracted from the same
+outcome string are orthogonal under averaging. Contributions from
+different products therefore add to quadratic order. Equation~\eqref{eq:spinenergy}
+shows that the least favorable change can be concentrated in the
+least accurately measured product. At fixed $n$,
+\begin{equation}\label{eq:lam-main}
+ \lim_{\delta\to0}\frac{\mathcal E_\delta(G)}{2\delta^2}
+       =\Lambda_G=\max_w\min_{P\ne I}h_P .
+\end{equation}
+The limit in $N$ precedes the limit in $\delta$. The bound also
+holds for arbitrary measurements on the allowed blocks with the
+specified noise (Appendix~\ref{sec:localgraph}).
 
 \clearpage
-\subsection{Fraction of joint measurements on two neighboring qubits}
-Assume ideal hardware. Let $p$ be the fraction of trials in which
-we measure two neighbors jointly. On the other trials choose the axes
-independently and equally often. Rotate the joint measurement among
-three versions, each covering three of the nine possible two-site
-products. For example, one version yields $XX,YY,ZZ$ and another
-yields $XY,YZ,ZX$. The third covers the remaining three products.
+\subsection{Accumulation of statistical errors as the system grows}
+The number of correlations becomes important when the desired
+false alarm and detection probabilities are fixed and $n$ grows.
+An error can be distributed over many products. In the example
+following Eq.~\eqref{eq:spinenergy}, rotate $k$ of the $Z$ axes to
+$(X+Y+Z)/\sqrt3$. Unitary rotations preserve the distance, but
+the single mean $0.30$ is replaced by $3^k$ means of magnitude
+$0.30/\sqrt{3^k}$. A test that looks for one large mean loses
+sensitivity rapidly (Fig.~\ref{fig:pool}).
 
 \begin{center}
-\begin{tabular*}{.99\linewidth}{@{\extracolsep{\fill}}lccc@{}}
+\includegraphics[width=.91\linewidth]{figures/pooled_failure.pdf}
+\captionof{figure}{Separate tests of the Pauli means at $D=0.15$.
+Each product is measured on 240 independent copies with a total
+false alarm allowance of $5\%$ divided among all tails. At five
+spins this uses 245,520 copies. Spreading the change over 243
+products reduces detection from $74.18\%$ to $5.19\%$, close to
+the actual false alarm probability of $4.33\%$.}\label{fig:pool}
+\end{center}
+
+Equation~\eqref{eq:spinenergy} suggests estimating the sum of the
+squares instead \cite{restricted,shadows,yu}. Simply squaring a
+measured mean would add its variance to the signal. Multiply
+estimates from two independent groups of $m$ preparations instead.
+If $\widehat r_{P,1}$ and $\widehat r_{P,2}$ are unbiased, the
+mean of their product is $r_P^2$. At the completely mixed state
+the variance of each gain-weighted mean is $1/(m h_P)$ for exact
+measurement fractions. The covariances of distinct products vanish.
+Consequently
+\begin{equation}\label{eq:Wmain}
+ \widehat x=\sum_{P\ne I}\widehat r_{P,1}\widehat r_{P,2},
+ \qquad
+ \operatorname{sd}_{I/d}(\widehat x)=\frac{W(w)}m,\qquad
+ W(w)^2=\sum_{P\ne I}h_P^{-2}.
+\end{equation}
+The constants in Appendix~\ref{app:tangent} depend on the number of settings. A change
+can reside in a single correlation, but all the measured correlations
+fluctuate, even when their true values are zero.
+
+Let $W_G=\min_w W(w)$ and let $N_*$ be the minimum number of
+copies needed to meet both error constraints in Sec.~\ref{sec:hidden}.
+For fixed lists, all sufficiently large $n$ and $0<\delta\le0.15$,
+\begin{equation}\label{eq:mainbound}
+                N_*=\Theta(W_G/\delta^2).
+\end{equation}
+The upper and lower constants are independent of the graph and
+the positive gains. A variance calculation at the target alone
+cannot prove this result. Appendix~\ref{app:upper} controls the
+variance away from the target and constructs integer schedules.
+Appendix~\ref{app:lower} constructs physical alternatives concentrated
+in poorly measured correlations and bounds the distinguishability
+of the complete records for every permitted measurement. The
+alternative is drawn once and held fixed for the entire experiment.
+
+\clearpage
+\subsection{Connectivity and the cost of a measurement}\label{sec:edgeexample}
+For ideal separate measurements, a product involving $k$ sites
+is obtained with frequency $3^{-k}$. There are $\binom nk3^k$
+such products. Equation~\eqref{eq:Wmain} gives
+\begin{equation}
+             W_G^2=\sum_{k=1}^n\binom nk3^k\,3^{2k}=28^n-1 .
+\end{equation}
+Three choices of axis and the inverse square of the observation
+frequency enter separately. This gives the base $\sqrt{28}$
+between the earlier bounds $\sqrt{27}$ and $\sqrt{30}$ for Pauli
+measurements \cite[Theorem~1.5]{adly}.
+
+The factor 28 also depends on how the records are combined.
+An $X$ reading on the first spin contributes to its mean whether
+the second spin is read along $X$, $Y$ or $Z$. We combine all
+such readings within each of the two groups before multiplying
+the group means. Multiplying first within each basis omits pairs
+of observations taken in different bases. For equal allocation
+the corresponding variance factor is $30^n-3^n$ in place of
+$28^n-1$ (Appendix~\ref{app:upper}).
+
+On an isolated pair of ideal sites let $p$ be the fraction of joint
+measurements. The six one-site products receive weight $(1-p)/3$.
+The nine two-site products receive $(1+2p)/9$. At $p=2/5$ every
+product has weight $1/5$. The individual pair contributes
+$1+15\cdot25=376$ to $W^2+1$, where the extra one counts the
+identity. On disjoint pairs the factors multiply. This remains
+optimal even if the choices on different pairs are correlated.
+\begin{center}
+\captionof{table}{Dependence on the number of spins for ideal
+measurements of $I/2^n$. The last row gives the asymptotic order.
+Joint operations are confined to a single layer within each copy.}
+\label{tab:ideal}
+\begin{tabular*}{.88\linewidth}{@{\extracolsep{\fill}}lr@{}}
 \toprule
-Product wanted & Separate trial & Joint trial & All trials\\
-\midrule
-One site, such as $XI$ & $1/3$ & 0 & $(1-p)/3$\\
-Both sites, such as $XZ$ & $1/9$ & $1/3$ & $(1+2p)/9$\\
+Allowed two-spin operations & $W_G$\\ \midrule
+None & $\sqrt{28^n-1}$\\
+Optional on fixed disjoint pairs, even $n$ & $\sqrt{376^{n/2}-1}$\\
+Any disjoint pairs & $\Theta(4^n)$\\
 \bottomrule
 \end{tabular*}
 \end{center}
-Each entry is the probability of measuring the specified product.
-The first row decreases with $p$ and the second increases. The smaller
-of the two is largest where they meet. Solving $3(1-p)=1+2p$ gives
-$p=2/5$. Joint measurements on 40\% of trials and separate readings
-on 60\% give every product a one-in-five chance of being measured.
+With all pairings available, Table~\ref{tab:ideal} gives the same exponential dependence as
+unrestricted measurements on one copy \cite{fixed}. If each vertex
+has at most $\Delta$ neighbors, then $W_G\ge c\,4^n
+\exp[c'n/(1+\Delta)^2]$ for positive constants $c,c'$. Thus bounded
+degree imposes an additional exponential cost even with ideal
+gates. The proof and the dependence on a common pair gain are given
+in Appendices~\ref{sec:consequences} and~\ref{sec:complete}.
 
-\subsection{Sensitivity to a change in one product}
-For a product $P$, let $g_b(P)$ be its gain in setting $b$ and
-set this gain to zero if the setting does not measure $P$. For
-a fraction $w_b$ of trials at each setting, define
-\[
-                   h_P=\sum_b w_b\,g_b(P)^2 .
-\]
-With perfect readout this is the fraction of trials measuring $P$.
-At $p=2/5$ it equals $1/5$ for all fifteen products.
-
-For $d=2^n$ and $\delta\le 1/2$, the state $(I+2\delta P)/d$
-differs from $I/d$ only in the mean of $P$. At small $\delta$, its
-error exponent is $2\delta^2 h_P$ to leading order. At the uniform target the different measured
-signs have zero correlation, so their contributions to the leading
-term add. The sum of squared changes is at least $4\delta^2$.
-A change confined to the product with the smallest $h_P$ attains the minimum rate.
-
-Maximizing the smallest $h_P$ over the allowed allocations gives
-the coefficient $\Lambda$. Appendix~\ref{sec:localgraph} proves
-the corresponding bound for general measurements on the same blocks.
-
-\clearpage
-\subsection{Combined uncertainty in many correlations}
-The minimum $h_P$ describes the least accurately measured product.
-When the change can occur in any of many products, the noise in
-all the estimated means contributes to the test statistic.
-
-Divide the trials into two independent groups of $m$ each. For one
-product $P$, estimate the change in its mean from each group. With
-ideal fractions and gain weighting, the variance of either estimate
-at the uniform target is $1/(m h_P)$. Multiply the estimates. Their
-means are zero at the target, so independence gives
-\[
-        \text{variance of their product}=\frac{1}{m^2h_P^2}.
-\]
-Sum over the products. Two different signs extracted from the same
-ideal uniform bit string are uncorrelated, even when they share a bit.
-For instance the product of $x_1x_2$ and $x_2x_3$ reduces to
-$x_1x_3$, whose mean vanishes. This cancellation lets the variances
-add in the model of Appendix~\ref{sec:graph}. The standard deviation
-of the sum is consequently
-\[
-               \frac{W}{m},\qquad
-               W=\sqrt{\sum_{P\ne I}h_P^{-2}} .
-\]
-For 1,000 equally measured products the standard deviation is
-$\sqrt{1000}$ times that of one contribution, even though the
-minimum $h_P$ is unchanged.
-
-\subsection{Dependence on the number of qubits}
-Measure each qubit separately, choosing its three axes equally.
-For a product involving $k$ sites, $h_P=3^{-k}$. Each additional
-site gives us one way to ignore it, or three ways to include it.
-Each inclusion multiplies $1/h_P^2$ by nine. Thus adding a qubit
-multiplies the sum, with the identity temporarily included, by
-\[
-                           1+3\times9=28 .
-\]
-Removing the identity gives $W^2=28^n-1$. The factor 28 includes
-both the number of products and the fraction of trials that measure
-each one. Counting the $4^n-1$ products alone omits the second effect.
-
-\clearpage
-\subsection{A lower bound for any decision rule}
-The variance of one statistic cannot establish a lower bound for
-all possible tests. To obtain such a bound, fix the schedule of
-measurements and consider a distribution of changes concentrated
-on the correlations measured least accurately by that schedule.
-Draw one state from the distribution and use independent copies of
-that state for the entire experiment.
-
-Keeping the state fixed matters. Drawing a new change with random
-sign on every trial could give an average state equal to the target.
-With a fixed change, observations on different copies can provide
-evidence of the same departure.
-
-Appendix~\ref{app:lower} constructs physical states at the required
-distance and compares the distribution of complete records, averaged
-over the initial choice of state, with the target distribution.
-For fewer than a constant times the minimum $W/\delta^2$ trials,
-the probability of every event differs by less than $.90-.05=.85$.
-The event of rejecting the target cannot then meet both error
-limits for every alternative. Appendix~\ref{app:upper} gives a test
-whose sample size has this same dependence on $n$ and $\delta$.
-
-\begin{center}
-\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}lr@{}}
-\toprule
-Allowed measurements on ideal hardware & Growth of minimum $W$\\
-\midrule
-Only separate sites & $(\sqrt{28})^n\approx 5.29^n$\\
-Fixed disjoint pairs, each optional, even $n$ & $376^{n/4}\approx 4.40^n$\\
-Any choice of disjoint pairs per trial & $4^n$\\
-\bottomrule
-\end{tabular*}
-\end{center}
-These are growth rates for $I/2^n$, fixed error limits, one layer,
-large $n$ and $0<\delta\le .15$. Divide by $\delta^2$ to get the
-copy cost up to constant factors. For separate Pauli readings, earlier lower and upper bounds had
-bases $\sqrt{27}$ and $\sqrt{30}$ \cite[Theorem~1.5]{adly}. Our
-two bounds meet at $\sqrt{28}$. The last row reaches the growth
-rate for unrestricted measurements within each copy \cite{fixed}.
-If the number of neighbors per qubit stays bounded, there is an additional exponential cost
-as the register grows. Appendix~\ref{sec:consequences} gives the conditions and bounds.
-
-\clearpage
-\subsection{Two thresholds for using a noisy connection}\phantomsection\label{sec:edgeexample}
-Consider one noisy link between two otherwise ideal sites.
-A joint measurement multiplies each two-qubit mean by $\gamma$.
-If the fraction of joint measurements is $p$, the squared gains
-averaged over trials for individual and joint products are
-\[
-       h_1=\frac{1-p}{3},\qquad
-       h_2=\frac{1+(3\gamma^2-1)p}{9}.
-\]
-At $p=0$, $h_2$ is smaller. Moving a few trials to the gate improves
-the smaller number whenever $3\gamma^2>1$. The threshold is
-$\gamma=1/\sqrt3$, about $.577$.
-
-For the second design count the six individual products and nine
-joint ones. Their contributions give
-\[
- W^2=\frac{54}{(1-p)^2}
-                 +\frac{729}{[1+(3\gamma^2-1)p]^2}.
-\]
-The derivative of $W^2$ at $p=0$ is $108-1458(3\gamma^2-1)$.
-It is negative only for $\gamma>\sqrt{29}/9\simeq .598$.
-Both terms are convex in $p$. If the derivative at zero is
-nonnegative, $p=0$ is optimal for $W$.
-
-At $\gamma=.59$, maximizing the minimum $h_P$ requires some
-joint measurements, whereas minimizing $W$ requires separate
-measurements on every trial. These thresholds apply to the two
-stated criteria. The exact detection probability for a given
-finite number of trials requires a separate calculation.
-
-\subsection{Dependence on the position of a link}
-On a path with uniform site and link noise, the best rate for small
-changes can be attained by selecting a largest set of disjoint
-links and varying which of them are used. Allowing a site to
-change partners can still reduce $W$.
-
-On a physical processor, neighboring sites can have different
-readout errors. A reported two-qubit gate error alone determines
-neither the gain $\gamma$ nor the dependence of the two readout
-errors. The next section estimates the relevant disagreement
-probabilities directly from processor records.
+\subsection{When is a noisy link useful?}
+For two ideal sites and a link of gain $\gamma$, the respective
+weights of a one-site and a two-site product are now
+\begin{equation}
+ h_1=\frac{1-p}{3},\qquad
+ h_2=\frac{1+(3\gamma^2-1)p}{9},\qquad
+ W^2=\frac{6}{h_1^2}+\frac{9}{h_2^2}.
+\end{equation}
+At $p=0$, $h_2<h_1$. The smaller weight increases with $p$
+if $\gamma>1/\sqrt3\simeq0.577$. The derivative of $W^2$ at
+zero is $108-1458(3\gamma^2-1)$. Convexity therefore gives the
+higher threshold $\gamma>\sqrt{29}/9\simeq0.598$ for reducing $W$.
+At $\gamma=0.59$ the link improves the rate for small changes and
+is unused by the design minimizing $W$. Neither criterion gives
+the exact power for a specified finite number of copies. A reported
+gate error alone also leaves $\gamma$ undetermined. We therefore
+turn first to measurements of the complete circuit.

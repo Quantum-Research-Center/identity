@@ -1,0 +1,80 @@
+\clearpage
+\subsection{Geometry of the state space and the number of copies}\label{app:tangent}
+
+Fix a finite-dimensional system, a known measurement map $\mathcal M$
+and finitely many settings and outcomes. All perturbations below are
+traceless Hermitian matrices. Let $Q$ project onto the null space of
+$\sigma$. The tangent cone $T_\sigma$ is the closure of the set of
+directions $H$ for which $\sigma+tH$ is a state for some $t>0$.
+Taking the closure includes limits of directions along chords whose
+lengths tend to zero.
+
+\begin{result}[First-order sensitivity]
+With the notation of Eq.~\eqref{eq:modulus},
+\begin{equation}\label{eq:tangent}
+ T_\sigma=\{H:QHQ\succeq0\},\qquad
+ \lim_{\delta\downarrow0}\frac{s_\sigma(\delta)}{\delta}
+   =\min_{\substack{H\in T_\sigma\\\|H\|_1=2}}
+             \|\mathcal M(H)\|_{\rm obs}.
+\end{equation}
+There is a constant $c>0$ such that $s_\sigma(\delta)\ge c\delta$
+for all attainable $\delta>0$ if and only if
+$T_\sigma\cap\ker\mathcal M=\{0\}$.
+\end{result}
+\begin{proof}
+Positivity of $\sigma+tH$ implies $QHQ\succeq0$. Conversely take
+$H$ satisfying this condition and put
+$H_\epsilon=H+\epsilon(I/d-\sigma)$ for $\epsilon>0$. In the
+decomposition into the support and null space of $\sigma$,
+\[
+ \sigma+tH_\epsilon=
+ \begin{pmatrix}S+tA&tB\\tB^\dagger&tC\end{pmatrix},
+ \qquad S>0,\qquad C\succeq(\epsilon/d)I .
+\]
+For small positive $t$, the upper block is positive definite
+and the Schur complement $tC-t^2B^\dagger(S+tA)^{-1}B$ is positive.
+If $Q=0$ only the upper block is present. Sending $\epsilon$ to
+zero proves the cone identity.
+
+For an alternative at distance $r\ge\delta$, the state
+$\sigma+(\delta/r)(\rho-\sigma)$ has distance $\delta$ and its
+observable difference is multiplied by $\delta/r$. Thus the ratio
+in Eq.~\eqref{eq:tangent} minimizes $\|\mathcal M(H)\|_{\rm obs}$
+over $\|H\|_1=2$ with $\sigma+\delta H\succeq0$. As $\delta$
+decreases these sets increase. Their union is dense in the normalized
+cone by the preceding approximation and rescaling. Continuity gives
+the stated limit. The normalized cone is compact, so its minimum
+is positive exactly when the kernel contains no nonzero tangent
+direction.
+\end{proof}
+
+For the north pole in Fig.~\ref{fig:ball}, $H=X$ satisfies $QHQ=0$
+and $Z$ readout annihilates $H$. Yet $\det(\sigma+tX)=-t^2<0$
+for every $t\ne0$. This direction is tangent without being a
+physical straight line through the target.
+
+\begin{result}[Sampling at fixed dimension]
+Let $s=s_\sigma(\delta)>0$ and assume $\kappa=\min_{b,y}p_b(y\mid\sigma)>0$.
+At fixed $0<\alpha,\beta$ with $\alpha+\beta<1$, the minimum number
+of copies is $\Theta(s^{-2})$, even with adaptive choices among the
+given settings.
+\end{result}
+\begin{proof}
+For a minimizing state, write $q_b$ for its outcome law and $p_b$
+for the target law. The inequality $\log u\le u-1$ gives
+\[
+ K(q_b,p_b)\le\sum_y\frac{(q_b(y)-p_b(y))^2}{p_b(y)}
+             \le 4s^2/\kappa .
+\]
+Conditional log likelihoods add for any choice of the next setting
+based on past outcomes. Grouping records by the final decision gives
+$4Ns^2/\kappa\ge K(1-\beta,\alpha)>0$, using binary relative entropy.
+For the upper bound, repeat each setting $m$ times and reject when
+the empirical distance from the target exceeds $s/2$. With $k$
+the largest number of outcomes per setting and $L$ their total
+number, either error requires some frequency to deviate from its
+mean by at least $s/k$. Its probability is at most
+$2L\exp(-2ms^2/k^2)$ by the union bound and Hoeffding's inequality
+\cite{hoeffding}. The constants depend on the measurement set and
+$\kappa$, so this argument gives no uniform bound as $n$ grows.
+\end{proof}

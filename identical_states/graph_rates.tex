@@ -1,10 +1,10 @@
 \clearpage
-\section{The value of changing partners}\label{sec:consequences}
+\section{Dependence on connectivity and pair noise}\label{sec:consequences}
 \subsection{From separate sites to arbitrary pairs}
 First set every gain to one. With no edges, $h_S=3^{-|S|}$,
 so $W_G^2+1=\sum_S 27^{|S|}=28^n$. This gives the $\sqrt{28}$
 base even if we allow arbitrary separate detectors.
-The added one counts the identity just for the algebra.
+The additive constant accounts for the identity operator.
 
 For two sites that can interact, let $p$ be the fraction of Bell runs.
 Each of six single-site products receives $(1-p)/3$, and each of the
@@ -47,7 +47,7 @@ by switching between its available links. Routing through extra
 entangling layers would change the model.
 
 \clearpage
-\subsection{What the optimal design is trying to balance}
+\subsection{Distribution of the measured correlations}
 A uniformly chosen Pauli word, including the identity, touches
 each site independently with probability $3/4$. Let $\nu$ be this
 distribution on supports. For a design let
@@ -60,8 +60,8 @@ For ideal detectors $\mu$ is a probability distribution. A single
 site measured separately is included with probability $1/2$, while
 a Bell pair contributes both sites with probability $3/4$ and neither
 with probability $1/4$. These choices are independent between blocks.
-The task is to cover the supports common under $\nu$, paying heavily
-for assigning them too little mass.
+The largest contributions to the sum come from supports that are
+frequent under $\nu$ but rare under $\mu$.
 
 A single-site design covers too few high-weight products. Fixed Bell
 partners correct the inclusion probability but tie the two sites

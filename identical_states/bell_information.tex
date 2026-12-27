@@ -61,7 +61,7 @@ $e$ as small as $\delta^2$. The distinction changes the power of
 $\delta$ in the copy cost.
 
 \clearpage
-\subsection{An exact finite optimum for the two parity bits}\label{app:bellpower}
+\subsection{Optimal detection probability from two parities}\label{app:bellpower}
 Suppose each setting returns one bit. Given ideal agreement the
 detector reports disagreement with probability $a$, and given
 ideal disagreement it reports disagreement with probability $b$.
@@ -108,7 +108,7 @@ test compares $.04$ with $.050125$. At $N=3{,}569$ the cutoff
 is 162 with rejection probability $.218921$ at equality. Power
 is $.900018$, up from the optimum $.899913$ one trial earlier.
 
-\textbf{How the sample cost changes.}
+\textbf{Dependence on the required resolution.}
 At $a=0$ the worst miss probability is
 $(1-\alpha)(1-b\delta^2/2)^N$. At fixed $0<a<b$ the optimal
 exponent for arbitrary states equals
@@ -190,7 +190,7 @@ and checks the weighted minimum by a separate numerical minimization.
 \subsection{Additional local settings for linear sensitivity}\label{app:bellrepair}
 Allow both output bits of each product basis. Each site measures
 one fixed qubit axis in a setting, without conditioning on the other
-outcome. Different settings can be chosen adaptively from the menu.
+outcome. The choice among these settings may depend on earlier outcomes.
 Assume independent noise with known, fixed, invertible classical
 readout matrices on the four outcomes of each basis, all entries
 strictly positive. This includes independent symmetric bit flips
@@ -239,7 +239,7 @@ are maximal. Choose $n$ orthogonal to the at most two further
 functionals. All probabilities change by $O(\delta^2)$, so positivity
 makes the relative entropy per trial $O(\delta^4)$. Conditional
 log likelihoods add even with adaptive selection. The binary decision
-bound on page~\pageref{app:bellpower} proves necessity. Conversely
+bound of Appendix~\ref{app:bellpower} proves necessity. Conversely
 estimating the two original correlations to order $\delta^2$ suffices
 by \eqref{eq:belltriangle}.
 \end{proof}
