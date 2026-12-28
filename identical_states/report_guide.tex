@@ -80,3 +80,76 @@ mixed state provide two limiting cases. Their comparison leads
 to the question of which correlations must be accessible on a
 quantum processor and how the cost of measuring them depends on
 its connectivity and noise.
+
+\clearpage
+\subsection{Contributions}\label{sec:contributions}
+We ask how many independent copies suffice to distinguish a target
+$\sigma$ from every state at trace distance at least $\delta$ from it.
+For the first four results the target is $I/2^n$, the maximally mixed
+state of $n$ qubits, and the measurement schedule is fixed in advance.
+On each copy we may
+measure disjoint pairs of neighboring qubits jointly in a single
+layer and measure the remaining qubits separately.
+
+\begin{enumerate}\setlength{\itemsep}{8pt}
+\item \textbf{Optimal measurements on a noisy graph.}
+For any connectivity graph $G$ with known positive depolarizing
+gains on the qubits and links, we obtain matching bounds on the
+minimum number of copies at fixed error probabilities. For all
+sufficiently large $n$ we find
+\[
+                 N_*=\Theta(W_G/\delta^2),
+                 \qquad 0<\delta\le 0.15 .
+\]
+We obtain $W_G$ by optimizing how often each set of pairs is used.
+The schedule we construct uses single-qubit and Bell measurements.
+The lower bound allows arbitrary measurements on each pair within
+the same noise model
+(Theorem~\ref{thm:graph}, Appendices~\ref{app:upper} and~\ref{app:lower}).
+
+\item \textbf{Sharp rate for separate measurements.}
+With ideal readout we find $N_*=\Theta(28^{n/2}/\delta^2)$,
+closing the gap between the
+fixed Pauli bounds of Acharya \emph{et al.}~\cite[Theorem~1.5]{adly}.
+We pool readings of each spin correlation across all compatible
+bases before estimating its square. The lower bound holds for
+arbitrary separate measurements (Sec.~\ref{sec:edgeexample}).
+
+\item \textbf{Exponential cost of restricted connectivity.}
+With ideal gates and readout, a single layer on a complete graph
+suffices to attain the rate $\Theta(4^n/\delta^2)$ known for fixed
+schedules of unrestricted single-copy measurements~\cite{fixed}.
+For maximum degree $\Delta$, Theorem~\ref{thm:rates} gives
+\[
+     N_*\ge C\,\frac{4^n}{\delta^2}
+         \exp\!\left(\frac{c n}{(1+\Delta)^2}\right)
+\]
+for universal constants $c,C>0$. At bounded degree the penalty
+is exponential even when partners can change between copies.
+
+\item \textbf{Two noise thresholds for a useful link.}
+On two ideal sites, let $\gamma$ be the fraction of a correlation
+preserved by a noisy link. Using the link improves the asymptotic
+rate of detecting the least visible small change precisely when
+$\gamma>1/\sqrt3$. It reduces $W_G$ precisely when $\gamma>\sqrt{29}/9$.
+The two criteria thus select different measurements over a finite
+range of noise strengths (Appendices~\ref{sec:localgraph} and~\ref{sec:consequences}).
+
+\item \textbf{Exact limits for two noisy Bell parities.}
+We test $\ket{\Phi^+}=(\ket{00}+\ket{11})/\sqrt2$ using $XX$ and $ZZ$.
+For identical known parity error rates we derive the maximum detection
+probability guaranteed against all alternatives at each sample size.
+For independent calibration intervals we find the largest trace
+distance that can remain hidden and the allocation that makes the
+miss probability decay fastest. Adaptive choices of axis cannot
+improve either optimum
+(Appendices~\ref{app:bellpower} and~\ref{app:bellradius}).
+
+\item \textbf{Minimum number of additional bases.}
+Suppose the readout matrices are known and invertible, with all
+entries positive. If we retain $XX$ and $ZZ$ and record both bits, exactly
+three additional fixed product bases are needed to reduce the copy
+cost from $\Theta(\delta^{-4})$ to $\Theta(\delta^{-2})$ as
+$\delta\to0$. We prove necessity and exhibit the bases $XY$, $YZ$ and $ZX$
+(Appendix~\ref{app:bellrepair}).
+\end{enumerate}

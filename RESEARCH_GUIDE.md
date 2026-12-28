@@ -2,33 +2,33 @@
 
 [Read the paper](identical_states/identical_states.pdf) · [LaTeX manuscript](identical_states/main.tex) · [Standalone sources](output/pdf/identity-paper-source.zip) · [Experiments and data](output/identity-experiments.zip)
 
-A quantum state specifies the expectation value of every observable. The [introduction](identical_states/identical_states.pdf#page=1) asks when knowledge of a restricted set of expectations suffices to determine all the others. The [Bloch ball example](identical_states/identical_states.pdf#page=3) shows why exact identification can coexist with weak sensitivity.
+A quantum state specifies the expectation value of every observable. The [introduction](identical_states/identical_states.pdf#page=1) asks when knowledge of a restricted set of expectations suffices to determine all the others. The [Bloch ball example](identical_states/identical_states.pdf#page=4) shows why exact identification can coexist with weak sensitivity.
 
 ## Reading the article
 
-The main article runs through page 20. Section II relates trace distance to the probabilities accessible to the apparatus. The [proof in Appendix B.9](identical_states/identical_states.pdf#page=31) characterizes linear sensitivity and gives bounds on the number of copies for known, strictly positive target outcome probabilities. Section III derives the response of a Bell pair. Sections IV and V address the choice of measurements at fixed and growing system size. The processor studies begin on page 13.
+The main article runs through page 21. [Section I.A](identical_states/identical_states.pdf#page=2) lists the six theoretical contributions. Section II relates trace distance to the probabilities accessible to the apparatus. The [proof in Appendix B.9](identical_states/identical_states.pdf#page=32) characterizes linear sensitivity and gives bounds on the number of copies for known, strictly positive target outcome probabilities. Section III derives the response of a Bell pair. Sections IV and V address the choice of measurements at fixed and growing system size. The processor studies begin on page 14.
 
 | Pages | Source |
 | --- | --- |
-| 1 | [Abstract and introduction](identical_states/report_guide.tex) |
-| 2–7 | [State identity, geometry, spin correlations and detector noise](identical_states/report_states.tex) |
-| 8–12 | [Optimal allocation, connectivity and scaling](identical_states/report_strategy.tex) |
-| 13–16 | [IBM Torino measurements and calibration](identical_states/report_processor.tex) |
-| 16–20 | [Physical layout and circuit simulations](identical_states/report_chips.tex) |
-| 20 | [Discussion and proposed experiment](identical_states/report_conclusion.tex) |
-| 21–62 | [Mathematical notation](identical_states/report_definitions.tex), [state space geometry](identical_states/state_geometry.tex) and [experimental methods](identical_states/report_methods.tex) |
+| 1–2 | [Abstract, introduction and contributions](identical_states/report_guide.tex) |
+| 3–8 | [State identity, geometry, spin correlations and detector noise](identical_states/report_states.tex) |
+| 9–13 | [Optimal allocation, connectivity and scaling](identical_states/report_strategy.tex) |
+| 14–17 | [IBM Torino measurements and calibration](identical_states/report_processor.tex) |
+| 17–21 | [Physical layout and circuit simulations](identical_states/report_chips.tex) |
+| 21 | [Discussion and proposed experiment](identical_states/report_conclusion.tex) |
+| 22–63 | [Mathematical notation](identical_states/report_definitions.tex), [state space geometry](identical_states/state_geometry.tex) and [experimental methods](identical_states/report_methods.tex) |
 
-The [state on page 9](identical_states/identical_states.pdf#page=9) illustrates a correlation invisible in any smaller group of spins. The [calculation on page 17](identical_states/identical_states.pdf#page=17) shows how readout errors weaken its signal. The [simulation on pages 18–19](identical_states/identical_states.pdf#page=18) rotates the four-spin version of this state to distribute the change over 81 correlations.
+The [state on page 10](identical_states/identical_states.pdf#page=10) illustrates a correlation invisible in any smaller group of spins. The [calculation on page 18](identical_states/identical_states.pdf#page=18) shows how readout errors weaken its signal. The [simulation on pages 19–20](identical_states/identical_states.pdf#page=19) rotates the four-spin version of this state to distribute the change over 81 correlations.
 
 The [50-trial illustration](identical_states/figures/graph_counting.png) uses assumed disagreement probabilities. The [calculation](identical_states/experiments/plot_counting.py) needs no processor access. The Torino measurements and the simulations are described separately.
 
 ## Two faults at the same distance
 
-Pages 5–6 compare two tests of a Bell source. Under the illustrative response probabilities 0.04 and 0.94, the minimum numbers of trials are 41 for a specified 15% replacement and 3,569 to detect every departure at trace distance at least 0.15 using only XX and ZZ parity. Both figures allow 5% false alarms and require at least 90% detection. The exact general guarantee allows independent random choices of axis and a randomized decision at the threshold. These are mathematical counts for a common known parity channel.
+Pages 6–7 compare two tests of a Bell source. Under the illustrative response probabilities 0.04 and 0.94, the minimum numbers of trials are 41 for a specified 15% replacement and 3,569 to detect every departure at trace distance at least 0.15 using only XX and ZZ parity. Both figures allow 5% false alarms and require at least 90% detection. The exact general guarantee allows independent random choices of axis and a randomized decision at the threshold. These are mathematical counts for a common known parity channel.
 
 [Derivations](identical_states/bell_information.tex) · [Qiskit and numerical checks](identical_states/experiments/bell_resolution.py) · [Exact counts](identical_states/data/bell_resolution.csv) · [Conditional radii](identical_states/data/bell_radius.csv) · [Figure](identical_states/figures/graph_resolution.png)
 
-The three-setting extension in Appendix B.8 keeps both bits of each local reading and assumes known, invertible classical noise with all transition probabilities positive. The calculation on page 15 makes a separate assumption that the Torino response intervals apply to every input through ideal parity alone. Two preparation commands cannot verify that assumption. No new processor jobs were submitted.
+The three-setting extension in Appendix B.8 keeps both bits of each local reading and assumes known, invertible classical noise with all transition probabilities positive. The calculation on page 16 makes a separate assumption that the Torino response intervals apply to every input through ideal parity alone. Two preparation commands cannot verify that assumption. No new processor jobs were submitted.
 
 ## What is optimal?
 
