@@ -1,0 +1,215 @@
+\clearpage
+\section{Kingston simulations and proposed hardware tests}\label{app:kingston}
+\subsection{Which qubits can we measure together?}\label{sec:kmap}
+A link allows a joint measurement on two sites. Its usefulness also
+depends on the rotations that bring each spin into the measurement
+basis. We kept the score of Appendix~\ref{app:sim}
+to see how well it anticipates the performance of a complete circuit.
+
+We used \texttt{FakeKingston} in Qiskit IBM Runtime 0.53.0 \cite{ibm}.
+Its calibration of 15 April 2026 lists 156 programmable qubits and
+176 distinct controlled-$Z$ (CZ) links. We retained readout errors
+below $25\%$ and CZ errors below $15\%$, requiring both $T_1$ and $T_2$
+to be present. Site 146 lacks both and already fails
+the readout cut. The 164 retained links give 260 simple four-site
+paths and 1,119 ten-site paths, counting reversals once.
+
+\begin{center}
+\includegraphics[width=.718\linewidth]{figures/kingston_map.pdf}
+\captionof{figure}{Kingston snapshot. Solid links pass the screen.
+Dashed links fail it. Sites 31, 96, 120, 132 and 146 have no
+retained link. Each color marks a pair and a separate four-site
+path in the table. All six placements are disjoint.}\label{fig:kmap}
+\end{center}
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrlr@{}}\toprule
+Region & Bell pair & Score & Four sites in circuit order & Score \\ \midrule
+\textcolor{sea}{Low} & 147, 148 & .01049 & 103, 104, 105, 117 & .03076\\
+\textcolor{blue!65!black}{Middle} & 140, 141 & .03058 & 37, 45, 44, 43 & .06636\\
+\textcolor{rust}{High} & 72, 73 & .09563 & 131, 138, 151, 152 & .19115\\
+\bottomrule\end{tabular*}
+\end{center}
+
+We ranked paths of each length by $C(P)$ in Eq.~\eqref{eq:path},
+breaking ties by site number. We aimed for the minimum, median and
+90th percentile, first for pairs and then for four sites. At each
+step we chose the nearest rank avoiding previously selected sites.
+The scores order the candidates. They are sums of calibration
+entries and need not equal the error probabilities of the circuits.
+
+\clearpage
+\subsection{Does the apparatus respond to the sign of a phase?}\label{sec:kphase}
+A small phase is a useful test because it changes a state without
+changing either spin's individual probabilities. Prepare the Bell
+pair with a Hadamard and a controlled NOT. Apply $R_z(\phi)$ to the
+first spin, then choose the measurement axes. We kept a circuit
+barrier between source and measurement. The sign of $\phi$ matters
+to $XY$. The ideal $XX$ response is the same for either sign.
+
+\textbf{A check that survives an unknown offset.}
+A rotation $R_z(\phi)$ leaves two diagonal blocks of a density
+matrix unchanged and multiplies the off-diagonal blocks by
+$e^{\pm i\phi}$. If the maps before and after this single rotation
+are fixed, linearity and reality of a measured mean imply
+\begin{equation}
+ m_j(\phi)=c_j+a_j\cos\phi+b_j\sin\phi,\qquad m'_j(0)=b_j .
+ \label{eq:kingharm}
+\end{equation}
+In particular $S_{XX}=a_{XX}(1-\cos\phi)$ for \emph{every} value
+of $b_{XX}$. To test the prediction $b_{XX}=0$, retain the signed
+observations and estimate
+$[m_{XX}(\phi)-m_{XX}(-\phi)]/(2\sin\phi)$.
+A small phase offset in the analyzer could give a nonzero result
+while the even signal remains quadratic to leading order.
+
+\textbf{A numerical check.}
+We simulated all five settings in Eq.~\eqref{eq:five} on the three
+pairs in Fig.~\ref{fig:kmap}. The angles were zero and both signs of
+$.025,.05,.1,.2,.4,.8$ radians. Each of the 195 circuits compiled
+without routing and with one CZ. We calculated the outcome
+probabilities in Aer including preparation, basis rotation and
+readout noise. Fitting Eq.~\eqref{eq:kingharm} to these probabilities
+gave $|b_{XX}|<10^{-12}$ on every pair. In order of increasing pair score, $b_{XY}$
+was $.974,.939,.817$. These are properties of the simulation model.
+
+\begin{center}
+\includegraphics[width=.938\linewidth]{figures/kingston_phase.pdf}
+\captionof{figure}{Expected signal divided by its standard error
+with 2,048 independent trials per setting and phase. The dashed line
+marks one standard error. The left panel separates the two signs of the phase.
+The right panel measures the change relative to zero.}\label{fig:kphase}
+\end{center}
+
+For a sign of mean $m$, the variance of the sample mean in $s$
+trials is $(1-m^2)/s$. Add one quarter of the two variances at
+$\pm\phi$ for each contrast in Sec.~\ref{sec:outlook}. For $S_{XX}$
+also add the variance at zero. On sites 147 and 148 at $.1$ radians,
+the two expected signals are $.09723$ and $.00487$, with standard
+errors $.01555$ and $.00628$. The second signal is already smaller
+than its sampling uncertainty. The shared zero-phase sample also
+correlates the estimates of $S_{XX}$ at different angles.
+
+\textbf{What would constitute evidence of weak linear response?}
+An imprecise estimate of $b_{XX}$ close to zero settles little.
+At a chosen positive phase below $\pi/2$, the linear contribution
+is smaller in magnitude than the even change precisely when
+\[
+ |b_{XX}| < |a_{XX}|\frac{1-\cos\phi}{\sin\phi}
+          = |a_{XX}|\tan(\phi/2).
+\]
+At $.1$ radians the ratio must be below $.0501$. A hardware test
+can compare a simultaneous upper bound on $|b_{XX}|$ with a lower
+bound on $|a_{XX}|$ times this factor. A fixed nonzero $b_{XX}$
+eventually dominates the even signal as $\phi$ tends to zero.
+
+\clearpage
+\subsection{Why a low two-qubit gate error can be misleading}\label{sec:kfour}
+We supplied $I/16$ or the state with the distributed correlation
+of Sec.~\ref{sec:aer} directly to the four-qubit analyzer. Here the
+distance $0.15$ is exact at the analyzer input. On each path we
+fixed three schedules before generating candidate records. They
+allow separate measurements, optional joint readings with fixed
+partners, or changing partners. We used the gains of
+Sec.~\ref{sec:paths} to choose the schedules and the full simulated
+response of Appendix~\ref{app:estimator} to score the observations.
+
+\begin{center}
+\includegraphics[width=.952\linewidth]{figures/kingston_detection.pdf}
+\captionof{figure}{Detection of a change distributed over 81 products
+in the Kingston model. Each bar uses 2,000 independent experiments
+with 32,768 copies each. Bars carry pointwise $95\%$ exact binomial
+intervals conditional on the fitted threshold. The two groups to
+the right of the divider are follow-up simulations.}\label{fig:kdet}
+\end{center}
+
+\begin{center}\small
+\captionof{table}{Detection in percent. Parentheses give false alarms
+in a separate set of 2,000 experiments on $I/16$.}\label{tab:kdet}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}\toprule
+Path or control & Separate & Fixed partners & Changing partners\\ \midrule
+Low & 69.55 (4.75) & 99.50 (4.15) & 99.45 (5.20)\\
+Middle & 61.65 (5.25) & 98.65 (4.65) & 98.45 (3.95)\\
+High & 7.05 (5.35) & 8.70 (4.90) & 9.60 (5.00)\\ \midrule
+High, ideal SX on 131 & 29.95 (4.70) & 84.10 (5.70) & 84.60 (4.85)\\
+Alternate path & 31.40 (4.00) & 82.90 (5.65) & 84.45 (4.75)\\
+\bottomrule\end{tabular*}
+\end{center}
+
+\textbf{What happened at site 131?}
+Its readout error was $15.77\%$ and its CZ error with site 138 was
+$1.16\%$. Both passed our screen. The snapshot also lists an error
+entry of $1.0$ for SX, a square root of $X$ used to change the
+measurement basis. We treat this extreme entry as a warning about
+the model. It cannot establish the physical failure rate of that gate.
+
+We repeated the calculation after removing only the simulated noise
+channel following SX on site 131. With the same fixed partners
+and allocation we recalibrated the detector response and threshold.
+The predicted standard deviation at equality fell from $.2384$ to
+$.0309$. The threshold fell from $.4140$ to $.0519$, below the
+unchanged expected signal $.09$. This accounts for the increase
+in detection in Table~\ref{tab:kdet}.
+
+As a second check we excluded sites whose SX entry was unity and
+selected the nearest eligible path to the original 90th percentile,
+avoiding the Bell pairs and the first two paths. This gave sites
+92, 93, 94 and 95. Both checks were motivated by the initial results.
+Their purpose is to isolate the sensitivity to the noise model.
+
+\clearpage
+\subsection{Register size and checks before a hardware run}\label{sec:kprotocol}
+For the dependence on size we ranked the ten-site paths independently
+of the short placements. We kept successively longer prefixes of
+each path, as in Sec.~\ref{sec:paths}. The middle and high paths
+share sites. These are three design calculations on one calibration.
+
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrr@{}}\toprule
+Region & Physical sites in order & $W_G/10^6$ & $10^5\Lambda_G$\\ \midrule
+Low & 97, 87, 88, 89, 90, 91, 98, 111, 110, 109 & 3.39 & 22.83\\
+Middle & 38, 49, 50, 51, 58, 71, 72, 73, 74, 75 & 4.57 & 17.11\\
+High & 53, 52, 51, 58, 71, 72, 73, 79, 93, 92 & 8.88 & 8.22\\
+\bottomrule\end{tabular*}
+\end{center}
+\begin{center}
+\includegraphics[width=.965\linewidth]{figures/kingston_scaling.pdf}
+\captionof{figure}{Predictions from the readout and CZ gains on
+prefixes of the paths above. A smaller $W_G$ lowers the cost at
+fixed errors. A larger $\Lambda_G$ improves the rate for small
+changes. Both panels use logarithmic vertical scales.}\label{fig:ksize}
+\end{center}
+
+\textbf{Scope of the calculation.}
+The ten-site rate differs by a factor of $2.78$ between the low and
+high paths at fixed geometry. The planning gains omit errors in
+one-qubit rotations. Figure~\ref{fig:kdet} illustrates why predictions
+based on these gains require an independent check. For the four-site
+study we checked all 171 settings in each of the five configurations
+against full circuit simulation. The maximum discrepancy in outcome
+probability was below $10^{-12}$ under the independent noise model.
+We fixed each threshold from 3,999 separate simulations on the
+target by the rule in Appendix~\ref{app:sim}. The $5\%$ level holds
+on average over calibrations. The false alarm rate at an individual threshold can exceed it.
+
+\textbf{Proposed hardware protocol.}
+Before collecting candidate data, save the current coupling graph,
+calibration times and gate errors. Recheck the selected sites with
+reference inputs along all three axes. Retain the compiled circuits
+and verify that no swaps have been introduced. Redo the two-command
+calibration in Sec.~\ref{sec:qpu} locally on each pair. The Torino
+trial counts depend on its own response.
+
+First test the signed phase response on one pair at $\pm .2,\pm .4,
+\pm .8$ radians. In each of eight blocks shuffle the twelve signed
+$XX,XY$ settings and two copies of $XX$ at zero phase. With 4,096
+shots per circuit this takes 458,752 preparations. Fit the sine and cosine
+coefficients in Eq.~\eqref{eq:kingharm} from the separate phase
+records and check for variation between blocks. The imposed phase
+alone cannot certify the state delivered by the source.
+
+Before testing four sites, compare the distribution from simultaneous
+reference pairs with the product of their separate distributions.
+Freeze the schedules and thresholds, then use fresh samples to
+measure false alarms and detection. Independent input characterization
+is needed to make a claim at a specified trace distance. All hardware
+steps in this protocol remain prospective.

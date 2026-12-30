@@ -1,0 +1,6 @@
+chip,placement,settings,max_error
+kingston,low,171,8.326672684688674e-17
+kingston,middle,171,6.938893903907228e-17
+kingston,high,171,8.326672684688674e-17
+kingston,ideal_sx131,171,5.551115123125783e-17
+kingston,rescreened,171,6.938893903907228e-17

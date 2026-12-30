@@ -20,9 +20,12 @@ def ids(path):
 
 
 class Chip:
-    def __init__(self, name):
+    def __init__(self, name, *, backend=None):
+        # The original studies iterate over DEVICES. Extra snapshots can be
+        # supplied explicitly without changing the historical experiment grid.
         self.name = name
-        backend = DEVICES[name]()
+        if backend is None:
+            backend = DEVICES[name]()
         self.gate = "ecr" if "ecr" in backend.operation_names else "cz"
         self.stamp = backend.properties().last_update_date.isoformat()
         self.coords = backend.configuration().coords
@@ -32,11 +35,13 @@ class Chip:
             self.nodes[i] = dict(chip=name, stamp=self.stamp, site=i, x=x, y=y,
                                  readout=backend.target["measure"][i,].error,
                                  sx=backend.target["sx"][i,].error,
-                                 t1_us=prop.t1 * 1e6, t2_us=prop.t2 * 1e6)
+                                 t1_us=None if prop.t1 is None else prop.t1 * 1e6,
+                                 t2_us=None if prop.t2 is None else prop.t2 * 1e6)
         self.edges = {}
         self.neighbors = {i: set() for i in self.nodes}
         for (a, b), prop in backend.target[self.gate].items():
-            good = (prop.error < .15 and max(self.nodes[i]["readout"] for i in (a, b)) < .25)
+            good = (prop.error < .15 and max(self.nodes[i]["readout"] for i in (a, b)) < .25
+                    and all(self.nodes[i][t] is not None for i in (a,b) for t in ("t1_us","t2_us")))
             self.edges[a, b] = dict(chip=name, gate=self.gate, src=a, dst=b,
                                     error=prop.error, duration_ns=prop.duration * 1e9, eligible=good)
             if good:

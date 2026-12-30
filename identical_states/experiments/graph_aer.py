@@ -109,8 +109,8 @@ def check_joint(region, table, choices, r):
     return len(parts),worst
 
 
-def fits_for_chip(chip, rank, r, out, checks):
-    path,eta,gains=layout(chip.name,rank,N,"proxy")
+def fits_for_chip(chip, rank, r, out, checks, *, placement=None):
+    path,eta,gains=layout(chip.name,rank,N,"proxy") if placement is None else placement
     choices,plans,_=designs(eta,gains)
     assert set(gains)=={(0,1),(1,2),(2,3)}
     region=Region(chip,path)

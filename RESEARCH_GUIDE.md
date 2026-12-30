@@ -15,8 +15,9 @@ The main article runs through page 21. [Section I.A](identical_states/identical_
 | 9–13 | [Optimal allocation, connectivity and scaling](identical_states/report_strategy.tex) |
 | 14–17 | [IBM Torino measurements and calibration](identical_states/report_processor.tex) |
 | 17–21 | [Physical layout and circuit simulations](identical_states/report_chips.tex) |
-| 21 | [Discussion and proposed experiment](identical_states/report_conclusion.tex) |
+| 21 | [Discussion and Kingston experiment](identical_states/report_conclusion.tex) |
 | 22–63 | [Mathematical notation](identical_states/report_definitions.tex), [state space geometry](identical_states/state_geometry.tex) and [experimental methods](identical_states/report_methods.tex) |
+| 64–67 | [Kingston placements, signed phase response, four-qubit controls and hardware protocol](identical_states/kingston.tex) |
 
 The [state on page 10](identical_states/identical_states.pdf#page=10) illustrates a correlation invisible in any smaller group of spins. The [calculation on page 18](identical_states/identical_states.pdf#page=18) shows how readout errors weaken its signal. The [simulation on pages 19–20](identical_states/identical_states.pdf#page=19) rotates the four-spin version of this state to distribute the change over 81 correlations.
 
@@ -128,15 +129,29 @@ The saved folder identical_states/data/torino_aer contains a complete independen
 .venv/bin/python identical_states/experiments/ibm_identity.py --output tmp/torino-replication --trials 512
 ```
 
-### Prospective IBM Runtime jobs
+### Kingston simulations and hardware protocol
 
-No new live jobs were submitted for this edition. The following is a separate, optional live protocol. It needs a configured IBM Runtime account, an accessible processor and valid physical edges. It submits two jobs consuming QPU time and may incur charges. Set the backend and pairs to correspond to your authorized instance. See the [SamplerV2 documentation](https://quantum.cloud.ibm.com/docs/en/api/qiskit-ibm-runtime/server-side-sampler-sampler-v2).
+The Kingston study uses the 15 April 2026 snapshot in Qiskit IBM Runtime 0.53.0. All of its results were obtained offline. The archived Torino command test and the Sherbrooke and Torino layout results keep their original calibrations. The new scripts write only files with the `kingston_` prefix.
+
+Run the following from the project root after installing the pinned requirements. The first Python command checks the saved results. The other two regenerate the Kingston data and figures.
 
 ```bash
-.venv/bin/python identical_states/experiments/ibm_identity.py --submit --backend BACKEND_NAME --pairs 12-18 80-92 87-88 --output tmp/live-replication --trials 128
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+.venv/bin/python identical_states/experiments/validate_kingston.py
+.venv/bin/python identical_states/experiments/kingston.py
+.venv/bin/python identical_states/experiments/plot_kingston.py
 ```
 
-The optional --profile argument selects a named local account. The script checks for direct links, disallows swaps, records the physical error data and saves job identifiers before waiting. For three pairs calibration requires 60 circuits with 2,048 shots each. The second job uses two conditions per pair and trial, at most three circuit entries per pair per trial. At the default 300-shot limit per trial, 128 trials and three pairs the validation cap is 230,400 shots. Actual counts depend on the calibration. If a pair cannot separate the labels, or the sufficient count exceeds the set limit, calibration records are retained and validation stops. Hardware can reorder the entries in a submitted job. Inspect drift, common-mode errors and job times before interpreting any rates. This is a verification of a programmed mixture conditional on stable responses. It cannot by itself certify the physical input state.
+- [Placements](identical_states/data/kingston_layouts.csv) list pairs, short paths and ten-site paths. The [map](identical_states/figures/kingston_map.png) highlights the six disjoint short placements. Ten-site paths are ranked separately and can overlap. [Design calculations](identical_states/data/kingston_paths.csv) use their prefixes and the same planning approximation as the original study.
+- [Phase means](identical_states/data/kingston_phase_means.csv) are exact Aer predictions for 195 circuits. We included 0.8 radians in addition to the initial 11-angle grid to match the team's proposed phase settings. [Fitted coefficients](identical_states/data/kingston_harmonics.csv) use signed angles. [Signal uncertainties](identical_states/data/kingston_phase.csv) follow from independent sign measurements, with the same zero-phase reference reused across contrasts. These are predicted uncertainties at two budgets.
+- [Four-site results](identical_states/data/kingston_trials.csv) use the full detector model and the estimator in Appendix K. Read `pair_rate` for Table N.1, including the separate schedule. This column refers to products of distinct trials. The `rate` column uses the independent halves. Each schedule has 3,999 calibration experiments and 2,000 tests per case. The 16 additional orientations are in [kingston_rotations.csv](identical_states/data/kingston_rotations.csv). Streams use the original seed and indices 1000 through 1014.
+- The high path contains an SX error entry of 1.0 on site 131. Two follow-up simulations examine sensitivity to this entry. The first removes only the SX noise channel at that site and refits the response and threshold. The second excludes sites with unit SX error before selecting an alternate path. Neither is a measurement of the physical gate.
+
+### Prospective IBM Runtime jobs
+
+The [team experiments](team/README.md) support a proposed replication on `ibm_kingston`. Review live calibration and the compiled circuits before selecting sites. The archived Torino pairs and shot counts do not transfer. The phase script's default schedule uses 458,752 shots on one pair. Retain the raw signed counts to test the odd part of XX as described in Appendix N.2. The even contrast alone cannot determine the linear response.
+
+The [block check](team/block_check.py) compares joint and separate responses. The [command test](team/command_test.py) draws fresh labels, uses separate calibration and validation records, and groups equal shot counts. Its local practice mode still uses the historical Torino simulator. A change of preparation command does not establish the trace distance of the physical output. Hardware runs require explicit submission, consume QPU time and may incur charges. Save job IDs and times and compare reference batches across the run. No Kingston hardware results are included in this edition.
 
 ## Reproduce the connectivity study
 

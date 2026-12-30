@@ -74,11 +74,15 @@ This leaves an [open question](identical_states/identical_states.pdf#page=21). F
 
 **Qiskit Aer simulations.** For a [four-qubit change spread over 81 correlations](identical_states/identical_states.pdf#page=20), separate measurements detected the change in 33.65% of simulated experiments. Allowing fixed pairs raised detection to 88.60%. Changing partners gave 88.90%. Each design used [2,000 experiments of 32,768 copies](identical_states/data/graph_aer_trials.csv) on the same simulated Torino sites. The six extra detections were too few to establish an advantage from switching partners.
 
+**Kingston simulations.** The [Kingston study](identical_states/identical_states.pdf#page=64) tests a limitation of selecting qubits by readout and two-qubit gate errors. On one four-site path, fixed pairs detected the same distributed change in 8.70% of simulated experiments. Removing the modeled noise on the SX rotation at site 131 alone and recalibrating the test raised detection to 84.10%. The [proposed hardware experiment](identical_states/identical_states.pdf#page=67) will need fresh calibration. No Kingston hardware data were used.
+
+[Kingston map](identical_states/figures/kingston_map.png) · [Phase response](identical_states/figures/kingston_phase.png) · [Four-qubit controls](identical_states/figures/kingston_detection.png) · [Offline simulation](identical_states/experiments/kingston.py)
+
 ## Reading and reproducing the work
 
 The [main article](identical_states/identical_states.pdf) runs through page 21. [Section I.A](identical_states/identical_states.pdf#page=2) states the six theoretical contributions. The [research guide](RESEARCH_GUIDE.md) covers setup, scripts, data and earlier experiments. See [definitions and notation](identical_states/identical_states.pdf#page=22) for the mathematical conventions.
 
-[Manuscript source](identical_states/main.tex) · [Standalone LaTeX archive](output/pdf/identity-paper-source.zip) · [Experiments and data](output/identity-experiments.zip) · [References](identical_states/identical_states.pdf#page=64)
+[Manuscript source](identical_states/main.tex) · [Standalone LaTeX archive](output/pdf/identity-paper-source.zip) · [Experiments and data](output/identity-experiments.zip) · [References](identical_states/identical_states.pdf#page=68)
 
 <details>
 <summary>Questions, proofs and worked examples by section</summary>
@@ -95,7 +99,7 @@ The [main article](identical_states/identical_states.pdf) runs through page 21. 
 | VI. Bell measurements on IBM Torino | [14–17](identical_states/identical_states.pdf#page=14) | How reliably can a change of command be detected on each of three physical pairs? What do the records imply about the states? |
 | VII. Dependence on the chip layout and the number of qubits | [17–19](identical_states/identical_states.pdf#page=17) | When do the positions of noisy qubits and the choice of partners change the optimal experiment on Sherbrooke and Torino? |
 | VIII. Four-qubit circuit simulations | [19–21](identical_states/identical_states.pdf#page=19) | Why can paired readings improve detection even when a change affects only one qubit? |
-| IX. Discussion and experimental tests | [21](identical_states/identical_states.pdf#page=21) | How could a phase experiment distinguish linear from quadratic sensitivity, and which finite sample question remains open? |
+| IX. Discussion and experimental tests | [21](identical_states/identical_states.pdf#page=21) | Why must a phase experiment retain both signs of the phase, and when does a noisy link first improve detection? |
 
 ### Mathematical appendices
 
@@ -119,6 +123,7 @@ The [main article](identical_states/identical_states.pdf) runs through page 21. 
 | K. Estimation with the full detector response | [59](identical_states/identical_states.pdf#page=59) | When one error rate cannot describe the detector, how can we use all recorded outcomes to estimate the total change without bias? |
 | L. Physical connectivity and selected paths | [60–61](identical_states/identical_states.pdf#page=60) | Which qubits can interact directly on Sherbrooke and Torino, which links pass the error checks, and which paths did the study use? |
 | M. Original two-register overlap experiment | [62–63](identical_states/identical_states.pdf#page=62) | With the same number of trials, which method estimated the overlap more accurately, the destructive SWAP test or classical shadows, and what can that overlap tell us about equality? |
+| N. Kingston simulations and proposed hardware tests | [64–67](identical_states/identical_states.pdf#page=64) | How do phase sensitivity, one-qubit gate errors and path length affect the measurement, and what still needs a hardware test? |
 
 ### Worked examples
 

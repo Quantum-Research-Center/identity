@@ -22,7 +22,7 @@ The [paper](identical_states/identical_states.pdf) distinguishes exact identific
 | VI. Bell measurements on IBM Torino | [14–17](identical_states/identical_states.pdf#page=14) | How reliably can a change of command be detected on each of three physical pairs? What do the records imply about the states? |
 | VII. Dependence on the chip layout and the number of qubits | [17–19](identical_states/identical_states.pdf#page=17) | When do the positions of noisy qubits and the choice of partners change the optimal experiment on Sherbrooke and Torino? |
 | VIII. Four-qubit circuit simulations | [19–21](identical_states/identical_states.pdf#page=19) | Why can paired readings improve detection even when a change affects only one qubit? |
-| IX. Discussion and experimental tests | [21](identical_states/identical_states.pdf#page=21) | How could a phase experiment distinguish linear from quadratic sensitivity, and which finite sample question remains open? |
+| IX. Discussion and experimental tests | [21](identical_states/identical_states.pdf#page=21) | Why must a phase experiment retain both signs of the phase, and when does a noisy link first improve detection? |
 
 **Open question from Section IX.** At what sample size, if any, does using a particular noisy connection first reduce the probability of missing a change compared with the best test using separate measurements?
 
@@ -48,6 +48,7 @@ The [paper](identical_states/identical_states.pdf) distinguishes exact identific
 | K. Estimation with the full detector response | [59](identical_states/identical_states.pdf#page=59) | When one error rate cannot describe the detector, how can we use all recorded outcomes to estimate the total change without bias? |
 | L. Physical connectivity and selected paths | [60–61](identical_states/identical_states.pdf#page=60) | Which qubits can interact directly on Sherbrooke and Torino, which links pass the error checks, and which paths did the study use? |
 | M. Original two-register overlap experiment | [62–63](identical_states/identical_states.pdf#page=62) | With the same number of trials, which method estimated the overlap more accurately, the destructive SWAP test or classical shadows, and what can that overlap tell us about equality? |
+| N. Kingston simulations and proposed hardware tests | [64–67](identical_states/identical_states.pdf#page=64) | How do phase sensitivity, one-qubit gate errors and path length affect the measurement, and what still needs a hardware test? |
 
 ## Worked examples
 
@@ -63,5 +64,7 @@ The [paper](identical_states/identical_states.pdf) distinguishes exact identific
 - [Pages 28–31](identical_states/identical_states.pdf#page=28) — How are the two-parity bound and the number of additional measurement settings proved?
 - [Page 32](identical_states/identical_states.pdf#page=32) — How does the tangent cone of the state space give a test for linear sensitivity?
 - [Page 49](identical_states/identical_states.pdf#page=49) — Why does the randomized rule require at least 41 trials for the specified substitution?
+- [Page 65](identical_states/identical_states.pdf#page=65) — Why can an average over opposite phases conceal first-order sensitivity?
+- [Page 66](identical_states/identical_states.pdf#page=66) — Why did a path that passed the original error checks perform poorly in the Kingston simulation?
 
-[Definitions and notation](identical_states/identical_states.pdf#page=22) · [Chip maps](identical_states/identical_states.pdf#page=60) · [References](identical_states/identical_states.pdf#page=64) · [LaTeX sources](output/pdf/identity-paper-source.zip)
+[Definitions and notation](identical_states/identical_states.pdf#page=22) · [Chip maps](identical_states/identical_states.pdf#page=60) · [References](identical_states/identical_states.pdf#page=68) · [LaTeX sources](output/pdf/identity-paper-source.zip)

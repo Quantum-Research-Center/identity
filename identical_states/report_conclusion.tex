@@ -1,53 +1,54 @@
 \section{Discussion and experimental tests}\label{sec:outlook}
-Exact identification asks whether a second physical state gives
-the same probabilities as the target. Linear sensitivity asks
-whether a curve through the target can have a nonzero initial
-velocity while every measured probability has zero derivative.
-At an interior point of the state space, a direction invisible to
-first order gives an entire line segment of indistinguishable
-states. At a boundary point the line can leave the state space
-immediately. This is how the two Bell parities can identify
-$\Phi^+$ uniquely and still respond only quadratically to a
-coherent change.
+At an interior point of the state space, a direction invisible
+to first order gives a line segment of indistinguishable states.
+At a pure target the same line can leave the state space
+immediately. Thus two parities can identify a Bell state uniquely
+even though both respond only quadratically to a small rotation.
+A background of false disagreements makes this distinction observable
+in the number of preparations required.
 
-A direct test of the difference between linear and quadratic
-response uses the family in Eq.~\eqref{eq:rotation}. On one pair,
-interleave preparations with imposed phases $+\phi,-\phi,0$. Measure both
-signs in $XX$ and $XY$. If a recorded mean is a constant offset
-plus a gain $g_j$ times the ideal correlation, Eq.~\eqref{eq:correlations}
-predicts
+\paragraph{A test on IBM Kingston.}
+The Torino records lack a controlled phase sweep. IBM retired Torino
+on 1 April 2026 \cite{retired}. We propose a new experiment on
+\texttt{ibm\_kingston} and evaluate its design using the calibration
+snapshot of 15 April 2026 \cite{ibm}. All Kingston results in this
+paper are simulations or calculations.
+
+Prepare the pair in Eq.~\eqref{eq:rotation} at phases $+\phi,-\phi,0$.
+Let $m_j$ be the recorded mean of the product of the signs in setting
+$j$. For a constant offset and gain $g_j$, Eq.~\eqref{eq:correlations} gives
 \begin{align}
- m_{XY}(\phi)-m_{XY}(-\phi)&=2g_{XY}\sin\phi,\\
- \tfrac12[m_{XX}(\phi)+m_{XX}(-\phi)]-m_{XX}(0)&=g_{XX}(\cos\phi-1).
+ S_{XY}(\phi)&=\tfrac12[m_{XY}(\phi)-m_{XY}(-\phi)]=g_{XY}\sin\phi,\\
+ S_{XX}(\phi)&=m_{XX}(0)-\tfrac12[m_{XX}(\phi)+m_{XX}(-\phi)]
+ =g_{XX}(1-\cos\phi).
 \end{align}
-Both differences cancel the offset. Halving a small phase should
-halve the first signal and reduce the second by a factor of four.
-This experiment would test the sensitivity of the two settings.
-It would still require independent checks of the imposed rotation
-and of detector stability. The Torino records lack these phase
-settings.
+Halving a small phase approximately halves the first signal and
+quarters the second. Averaging opposite phases cancels any linear
+response in $XX$ by construction. To test whether the apparatus
+really misses the phase to first order, we must also examine
+$m_{XX}(\phi)-m_{XX}(-\phi)$ (Appendix~\ref{app:kingston}).
 
-For many spins, the distinction between local randomness and
-absence of correlations makes the connectivity of the analyzer
-part of the measurement problem. The simulations resolve a large
-gain from allowing pair measurements on the tested states. They
-give much less evidence for changing partners on four qubits.
-A direct hardware check of the assumed independence of disjoint
-blocks would compare the joint distribution for simultaneous
-measurements on independent reference pairs with the product of
-the two distributions obtained separately.
+\paragraph{Which operations limit the measurement?}
+On a four-site path in the Kingston model, fixed pairs detected the
+distributed change in Sec.~\ref{sec:aer} in only $8.70\%$ of trials.
+Making only the $\sqrt X$ gate on site 131 ideal in the model,
+then recalibrating the same schedule, raised detection to $84.10\%$.
+On the low and middle paths fixed pairs gave $99.50\%$ and
+$98.65\%$ without this intervention (Table~\ref{tab:kdet}).
+Our placement rule had overlooked errors in the basis rotations.
+The physical test should calibrate the rotations and compare
+simultaneous pair readings with the product of separate reference
+distributions.
 
-One finite question remains open even for a single noisy link.
-Let $\beta_N^{\rm sep}$ and $\beta_N^{\rm pair}$ denote the best
-worst-case miss probabilities at fixed $\alpha,\delta$ without
-and with access to the link. At what $N$, if any, does
-$\beta_N^{\rm pair}<\beta_N^{\rm sep}$ first hold? The two thresholds
-of Sec.~\ref{sec:edgeexample} refer to different limiting experiments.
-Neither determines this first improvement for a calibrated device.
+\paragraph{A finite question.}
+Let $\beta_N^{\rm sep}$ and $\beta_N^{\rm pair}$ be the best worst-case
+miss probabilities at fixed $\alpha,\delta$ without and with access to a
+noisy link. At what $N$, if any, does $\beta_N^{\rm pair}<\beta_N^{\rm sep}$
+first hold? The thresholds in Sec.~\ref{sec:edgeexample} describe two
+different limits. Neither determines this first improvement.
 
 \medskip
 \noindent\textit{Data and methods.}
-The processor records are those of Ref.~\cite{pal}. Appendices~\ref{sec:parity}--\ref{app:graphs}
-give the calibration, numerical procedures and physical layouts.
-Appendix~\ref{app:earlier} preserves the original overlap data.
-The proposed phase experiment has yet to be performed.
+Ref.~\cite{pal} supplies the processor records.
+Appendices~\ref{sec:parity}--\ref{app:graphs} describe the earlier studies.
+Appendix~\ref{app:earlier} preserves the original overlap experiment.
