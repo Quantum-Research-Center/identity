@@ -1,0 +1,32 @@
+% New subsection for the live results. Copy this file into identical_states/ and add
+% \input{live_experiment} to report_conclusion.tex, just before the paragraph that
+% starts "For many spins, the distinction".
+% That section also says the phase experiment "has yet to be performed". Change that too.
+% Replace every \todo{...} with a value from your results folder. Leave nothing guessed.
+\providecommand{\todo}[1]{\textcolor{red}{[#1]}}
+\subsection{Phase test on a processor}\label{sec:livephase}
+We carried out this test on \todo{chip name}, qubits \todo{pair}, on \todo{date}.
+The circuit prepared Eq.~\eqref{eq:rotation} with one two-qubit gate and a
+$Z$ rotation by $\phi$. We used $\phi=\pm0.2,\pm0.4,\pm0.8$ and $0$ in
+\todo{8} blocks and shuffled the settings within each block. Every setting
+received \todo{32,768} trials, and the zero phase in $XX$ received twice as many.
+We fixed the circuits and the analysis before submitting the job.
+
+\begin{center}\small
+\captionof{table}{Measured phase signals with one standard error. The last two
+columns estimate the number of trials needed on each axis for $5\%$ false alarms
+and $90\%$ detection when the response at zero phase is known.}\label{tab:livephase}
+\begin{tabular}{@{}rrrrrr@{}}\toprule
+$\phi$ & $D$ & $XY$ signal & $XX$ signal & Trials, $XY$ & Trials, $XX$\\\midrule
+\todo{paste the rows of table.tex here} &&&&&\\\bottomrule
+\end{tabular}
+\end{center}
+
+On logarithmic axes the $XY$ signal had slope \todo{value} (95\% interval \todo{range})
+and the $XX$ signal had slope \todo{value} (\todo{range}). For these three phases
+$\sin\phi$ and $1-\cos\phi$ give $0.93$ and $1.96$. A comparison between blocks
+gave $p=\todo{drift p}$ for a constant response.
+
+The $Z$ rotation is applied by the control system as a change of reference phase.
+The test therefore shows how the two measurements respond to a phase we chose. It
+does not independently verify the state that the processor prepared.
