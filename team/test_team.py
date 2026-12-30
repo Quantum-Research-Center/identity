@@ -49,6 +49,16 @@ def test_drift_is_noticed():
     assert phase.analyse(fake_rows(.9, 0, drift=.1), draws=50)["drift_p"] < 1e-3
 
 
+def test_a_signal_below_zero_is_saved_not_lost(tmp_path):
+    """Too few shots can push a small signal below zero, so no slope exists."""
+    for blocks, plan_seed in ((1, 0), (2, 1), (2, 2), (2, 3)):
+        rows = fake_rows(.05, 0, plan_seed, shots=64, blocks=blocks)
+        out = phase.analyse(rows, draws=200)
+        phase.write(tmp_path, out, dict(backend="x", live=False, pair="0-1", created="now"))
+        assert len(common.load(tmp_path / "summary.json")["table"]) == 3
+    assert common.clean({"a": [float("nan"), np.float64(2.)], "b": float("inf")}) == {"a": [None, 2.], "b": None}
+
+
 def test_error_bars_are_honest():
     hits = 0
     for seed in range(60):

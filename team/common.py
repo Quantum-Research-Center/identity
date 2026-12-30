@@ -110,9 +110,19 @@ def estimate_seconds(items):
     return 2 + .00035 * sum(r["shots"] for r in items)
 
 
+def clean(x):
+    """Replace nan and infinity by null, which JSON can store. Nothing else changes."""
+    if hasattr(x, "item"):
+        x = x.item()
+    if isinstance(x, dict):
+        return {k: clean(v) for k, v in x.items()}
+    if isinstance(x, (list, tuple)):
+        return [clean(v) for v in x]
+    return None if isinstance(x, float) and not np.isfinite(x) else x
+
+
 def save(path, obj):
-    path.write_text(json.dumps(obj, indent=2, allow_nan=False,
-                               default=lambda x: x.item() if hasattr(x, "item") else str(x)) + "\n")
+    path.write_text(json.dumps(clean(obj), indent=2, allow_nan=False, default=str) + "\n")
 
 
 def load(path):
