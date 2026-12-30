@@ -105,6 +105,8 @@ def analyse(rows, draws=4000):
 
     def interval(j):
         good = boot[np.isfinite(boot[:, j]), j]
+        if len(good) < .95 * draws:            # too noisy for a trustworthy slope
+            return [float("nan"), float("nan")]
         return [float(v) for v in np.quantile(good, [.025, .975])]
 
     s, c = np.sin(phases), 1 - np.cos(phases)
@@ -202,8 +204,12 @@ def main():
         lo, hi = out[f"slope_{key}_95"]
         print(f"{name} slope {out['slope_' + key]:.2f} (95% interval {lo:.2f} to {hi:.2f}), "
               f"formula gives {out['ideal_slope_' + key]:.2f}")
-    print(f"Drift check p = {out['drift_p']:.3f}" + ("  (below 0.05: the chip may have drifted)"
-          if out["drift_p"] < .05 else "  (no sign of drift)"))
+    if not np.all(np.isfinite([out["slope_xy"], out["slope_xx"], *out["slope_xy_95"], *out["slope_xx_95"]])):
+        print("nan means that a signal was too close to zero to give a slope. Report the signals as "
+              "they are, and use more shots if you repeat the test.")
+    if out["drift_p"] is not None:
+        print(f"Drift check p = {out['drift_p']:.3f}" + ("  (below 0.05: the chip may have drifted)"
+              if out["drift_p"] < .05 else "  (no sign of drift)"))
     print("Results:", root)
 
 
