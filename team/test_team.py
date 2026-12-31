@@ -125,6 +125,7 @@ def test_live_path_with_a_stand_in(monkeypatch, tmp_path):
     phase.main()
     assert common.load(root / "plan.json")["live"] and (root / "job.json").exists()
     assert (root / "table.tex").exists() and (root / "phase.pdf").exists()
+    assert (root / "chip.json").exists() and (root / "circuits.qpy").exists()
     monkeypatch.setattr("sys.argv", ["phase_experiment.py", "--resume", str(root)])
     phase.main()
 
@@ -155,3 +156,40 @@ def test_mixed_shots_are_dealt_out_once():
     assert [len(v) for v in out] == [3, 200, 5, 260]
     used = out[0] + out[2] + out[3]
     assert used == [f"a{j}" for j in range(268)]
+
+
+def test_signed_check_accepts_the_paper_and_catches_a_hidden_line():
+    """A straight-line part in XX cancels in the averaged signal. The signed fit must see it."""
+    good = phase.signed_fit(fake_rows(.9, .03))
+    assert abs(good["XX"]["sine"]) < 4 * good["XX"]["sine_se"]
+    assert good["XY"]["sine"] == pytest.approx(.9, abs=.02)
+    assert all(r["passed"] for r in good["check"])
+    rng, rows = np.random.default_rng(5), []
+    for r in fake_rows(.9, .03):
+        if r["axes"] == "XX":
+            mean = .9 * np.cos(r["phi"]) + .15 * np.sin(r["phi"])
+            k = int(rng.binomial(r["shots"], (1 + mean) / 2))
+            r = dict(r, counts={"00": k, "01": r["shots"] - k})
+        rows.append(r)
+    bad = phase.signed_fit(rows)
+    assert bad["XX"]["sine"] == pytest.approx(.15, abs=.02)
+    assert not bad["check"][0]["passed"]
+
+
+def test_chip_data_are_saved_before_the_run(tmp_path):
+    from qiskit import qpy
+    backend = common.practice_backend()
+    pair = common.links(backend)[0][1]
+    circuits = {ax: common.compile_on(phase.circuit(ax, .2), pair, backend) for ax in ("XY", "XX")}
+    common.save_chip(tmp_path, backend, circuits)
+    chip = common.load(tmp_path / "chip.json")
+    assert chip["calibration_time"] and len(chip["qubits"]) == 156 and chip["links"]
+    with open(tmp_path / "circuits.qpy", "rb") as f:
+        back = qpy.load(f)
+    assert back == list(circuits.values()) and common.load(tmp_path / "circuits.json") == ["XY", "XX"]
+
+
+def test_bad_sx_gate_is_skipped():
+    backend = common.practice_backend()
+    bad = {q[0] for q, p in backend.target["sx"].items() if p and p.error and p.error >= .15}
+    assert bad and not bad & {q for r in common.links(backend) for q in r[1]}

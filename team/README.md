@@ -40,6 +40,10 @@ On Mac or Linux use `python3.14 -m venv .venv` and `source .venv/bin/activate`.
     python block_check.py --submit --backend ibm_kingston
     python command_test.py --submit --backend ibm_kingston
 
+Before a job is sent, the results folder already holds `chip.json` (calibration and links) and
+`circuits.qpy` (the compiled circuits), as Appendix N of the paper asks. `command_test.py` saves only
+`chip.json`, in a folder next to its results. The phase test also reports the signed check of XX.
+
 Each command shows the estimated time and waits for you to type YES. If the window closes while
 a phase or block job is waiting, run the same script with `--resume` and the results folder.
 

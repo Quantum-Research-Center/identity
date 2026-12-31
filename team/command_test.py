@@ -95,6 +95,12 @@ def main():
     else:
         root = common.new_folder(args)
         root.rmdir()                                # his script creates it
+    if args.submit:
+        # His script needs a new folder, so the chip data go next to it. He saves the job ids.
+        side = root.with_name(root.name + "-chip")
+        side.mkdir(parents=True)
+        common.save_chip(side, backend)
+        print("Chip calibration saved in", side)
     ibm_identity.run(argparse.Namespace(submit=args.submit, backend=name, profile=args.profile,
         pairs=pairs, trials=args.trials, max_shots_per_trial=args.max_shots_per_trial, output=root))
     print("\n pair      15% changed?  rejected    95% interval")

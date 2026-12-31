@@ -7,6 +7,10 @@ Measure XY and XX. The paper predicts
 So halving a small phase should halve the first signal and quarter the second.
 A constant detector offset cancels in both.
 
+Averaging +phi and -phi hides any straight-line response of XX. So we also keep the
+signs and fit  mean = c + a cos(phi) + b sin(phi)  as in Appendix N. The paper's model
+predicts b = 0 for XX.
+
   python phase_experiment.py                      practice on this laptop
   python phase_experiment.py --submit --backend ibm_kingston     real chip
 """
@@ -137,6 +141,39 @@ def analyse(rows, draws=4000):
         drift_p=float(chi2.sf(stat, df)) if df else None)
 
 
+def signed_fit(rows):
+    """Fit mean = c + a cos(phi) + b sin(phi) to the signed results of each setting."""
+    agree, total = {}, {}
+    for r in rows:
+        k = (r["axes"], r["phi"])
+        agree[k] = agree.get(k, 0) + even(r["counts"])
+        total[k] = total.get(k, 0) + r["shots"]
+    out = {}
+    for ax in ("XY", "XX"):
+        phi = np.array(sorted(p for x, p in agree if x == ax))
+        n = np.array([total[ax, p] for p in phi], float)
+        # Add half a count to each side, so a perfect setting keeps a nonzero error bar.
+        q = np.array([agree[ax, p] + .5 for p in phi]) / (n + 1)
+        y = np.array([2 * agree[ax, p] / total[ax, p] - 1 for p in phi])
+        w = n / (4 * q * (1 - q))
+        M = np.column_stack((np.ones(len(phi)), np.cos(phi), np.sin(phi)))
+        cov = np.linalg.inv(M.T @ (w[:, None] * M))
+        c, a, b = cov @ M.T @ (w * y)
+        se = np.sqrt(np.diag(cov))
+        out[ax] = dict(offset=float(c), cosine=float(a), sine=float(b), offset_se=float(se[0]),
+                       cosine_se=float(se[1]), sine_se=float(se[2]),
+                       misfit_p=float(chi2.sf(np.sum(w * (y - M @ [c, a, b]) ** 2), len(phi) - 3)))
+    # Appendix N: XX is mainly quadratic at phi when |b| < |a| tan(phi/2).
+    # Two 97.5% bounds hold together at least 95% of the time.
+    f = out["XX"]
+    largest_b = abs(f["sine"]) + 2.2414 * f["sine_se"]
+    smallest_a = max(abs(f["cosine"]) - 1.96 * f["cosine_se"], 0)
+    out["check"] = [dict(phase=float(p), largest_b=largest_b, limit=smallest_a * float(np.tan(p / 2)),
+                         passed=bool(largest_b < smallest_a * np.tan(p / 2)))
+                    for p in sorted({abs(p) for x, p in agree if x == "XX"} - {0.})]
+    return out
+
+
 def write(root, out, plan):
     common.save(root / "summary.json", out)
     with open(root / "table.csv", "w", newline="") as f:
@@ -192,7 +229,7 @@ def main():
         root = common.new_folder(args)
         rows = common.execute(root, items, circuits, backend, args,
                               dict(experiment="phase", pair="-".join(map(str, pair))))
-    out = analyse(rows)
+    out = dict(analyse(rows), signed=signed_fit(rows))
     plan = common.load(root / "plan.json")
     write(root, out, plan)
     print(f"\nPhase test on {plan['backend']}, pair {plan['pair']}")
@@ -210,6 +247,13 @@ def main():
     if out["drift_p"] is not None:
         print(f"Drift check p = {out['drift_p']:.3f}" + ("  (below 0.05: the chip may have drifted)"
               if out["drift_p"] < .05 else "  (no sign of drift)"))
+    f = out["signed"]
+    print("Signed check (Appendix N): straight-line part b, expected 0 for XX")
+    for ax in ("XY", "XX"):
+        print(f"  {ax}  b = {f[ax]['sine']:+.4f} +/- {f[ax]['sine_se']:.4f}")
+    for r in f["check"]:
+        print(f"  phase {r['phase']:.1f}: |b| of XX is at most {r['largest_b']:.4f}, limit {r['limit']:.4f}  "
+              + ("OK, the curve dominates" if r["passed"] else "NOT SHOWN, report it as it is"))
     print("Results:", root)
 
 
