@@ -1,0 +1,19 @@
+{
+ "title": "The price of local tests",
+ "domain": "Certification of states",
+ "question": "How many more copies are needed to certify a state when each qubit must be measured separately and the readout is noisy?",
+ "why": "Two states can differ in a way that no separate look at the parts shows quickly. The gap between local and joint tests measures how much of a state lies in its correlations.",
+ "first": "Compute the best local test of a Bell state when each readout flips with probability e.",
+ "done": "The optimal rate for Bell and GHZ states under symmetric readout noise, with a matching lower bound.",
+ "stage": "question",
+ "opened": "2026-12-31",
+ "updated": "2026-12-31",
+ "results": [],
+ "open": [],
+ "log": [
+  {
+   "date": "2026-12-31",
+   "text": "The question was chosen and the branch opened."
+  }
+ ]
+}
