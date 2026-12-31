@@ -48,18 +48,25 @@ def get_backend(args):
 def links(backend):
     """Every usable direct link as (score, (a, b), gate error, readout a, readout b).
 
-    Same screening as the paper: drop gate error >= 15% and readout error >= 25%.
+    Same screening as the paper: drop gate error >= 15% and readout error >= 25%, and
+    drop a qubit without T1 or T2. Appendix N shows that a bad SX gate can spoil a
+    good looking qubit, so we also drop a qubit whose SX error is >= 15%.
     The score is gate error + both readout errors. Smaller is better.
     """
     target = backend.target
     gate = next(g for g in ("cz", "ecr", "cx") if g in target.operation_names)
     read = {q[0]: p.error for q, p in target["measure"].items() if p and p.error is not None}
+    sx = {q[0]: p.error for q, p in target["sx"].items() if p} if "sx" in target.operation_names else {}
+    life = target.qubit_properties or [None] * target.num_qubits
+    def usable(q):
+        return (q in read and read[q] < .25 and (sx.get(q) is None or sx[q] < .15)
+                and life[q] is not None and None not in (life[q].t1, life[q].t2))
     best = {}
     for edge, prop in target[gate].items():
         if prop is None or prop.error is None or prop.error >= .15:
             continue
         a, b = edge
-        if a not in read or b not in read or max(read[a], read[b]) >= .25:
+        if not usable(a) or not usable(b):
             continue
         key = tuple(sorted(edge))
         row = (prop.error + read[a] + read[b], key, prop.error, read[key[0]], read[key[1]])
@@ -102,7 +109,40 @@ def compile_on(circuit, sites, backend):
     expected = {circuit.find_bit(x.clbits[0]).index: sites[circuit.find_bit(x.qubits[0]).index]
                 for x in circuit.data if x.operation.name == "measure"}
     assert wires == expected, "The compiler moved a qubit"
+    pairs = lambda qc: sum(x.operation.num_qubits == 2 and x.operation.name != "barrier" for x in qc.data)
+    assert pairs(out) == pairs(circuit), "The compiler added or removed a two-qubit gate"
     return out
+
+
+def save_chip(root, backend, circuits=None):
+    """Save what Appendix N asks for BEFORE any data are taken.
+
+    chip.json      calibration times, all links with gate errors, all qubit errors
+    circuits.qpy   the exact compiled circuits (open with qiskit.qpy.load)
+    circuits.json  their names, in the same order
+    """
+    target = backend.target
+    gate = next(g for g in ("cz", "ecr", "cx") if g in target.operation_names)
+    err = lambda name, key: getattr(target[name].get(key), "error", None) if name in target.operation_names else None
+    life = target.qubit_properties or [None] * target.num_qubits
+    try:
+        raw = backend.properties()
+        raw = raw.to_dict() if raw else None
+    except Exception as problem:                   # the target below still has the errors
+        print("Full IBM calibration record not saved:", problem)
+        raw = None
+    save(root / "chip.json", dict(backend=backend.name, saved=datetime.now(timezone.utc).isoformat(),
+        calibration_time=raw and raw.get("last_update_date"), two_qubit_gate=gate,
+        qubits=[dict(qubit=q, readout=err("measure", (q,)), sx=err("sx", (q,)),
+                     t1=getattr(life[q], "t1", None), t2=getattr(life[q], "t2", None))
+                for q in range(target.num_qubits)],
+        links=[dict(a=a, b=b, error=getattr(p, "error", None)) for (a, b), p in sorted(target[gate].items())],
+        ibm_record=raw))
+    if circuits:
+        from qiskit import qpy
+        with open(root / "circuits.qpy", "wb") as f:
+            qpy.dump(list(circuits.values()), f)
+        save(root / "circuits.json", list(circuits))
 
 
 def estimate_seconds(items):
@@ -132,7 +172,7 @@ def load(path):
 def new_folder(args):
     stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
     mode = "live" if args.submit else "practice"
-    root = args.output or Path("results") / f"{args.default_name}-{mode}-{stamp}"
+    root = args.output or Path(__file__).resolve().parent / "results" / f"{args.default_name}-{mode}-{stamp}"
     root.mkdir(parents=True, exist_ok=False)
     return root
 
@@ -155,6 +195,7 @@ def execute(root, items, circuits, backend, args, plan):
          created=datetime.now(timezone.utc).isoformat(), estimated_seconds=round(seconds, 1),
          executions=sum(r["shots"] for r in items)))
     save(root / "order.json", items)
+    save_chip(root, backend, circuits)
     if args.submit:
         from qiskit_ibm_runtime import SamplerV2
         sampler = SamplerV2(mode=backend)
