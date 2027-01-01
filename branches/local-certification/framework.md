@@ -14,7 +14,7 @@ Definitions, assumptions, and the form in which the question can be decided.
 
 ## Method
 
-First step: Compute the best local test of a Bell state when each readout flips with probability e.
+First step: Compute the best local test of a Bell state when each readout flips with probability \(e\).
 
 ## Done when
 
