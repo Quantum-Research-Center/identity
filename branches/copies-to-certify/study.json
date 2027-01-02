@@ -1,0 +1,20 @@
+{
+ "title": "Copies needed to certify a state",
+ "domain": "Bounds",
+ "question": "How many copies does it take, at least, to tell with set confidence that a state is a given distance from the intended one, with the measurements at hand?",
+ "why": "Every test of a prepared state uses up copies, and the measurements a device allows limit what each copy can show. The least number of copies is the bound that every certification scheme in this repository is measured against.",
+ "first": "State the copy count as a function of distance, confidence and the allowed measurements, and collect the known upper and lower bounds for single qubits with independent copies.",
+ "done": "Matching upper and lower bounds on the copy count, for the measurements allowed and a stated noise model.",
+ "fixes": "Trace distance, copies, confidence and allowed measurements, with independent copies and a stated noise model as the assumptions.",
+ "stage": "question",
+ "opened": "2027-01-02",
+ "updated": "2027-01-02",
+ "results": [],
+ "open": [],
+ "log": [
+  {
+   "date": "2027-01-02",
+   "text": "The question was chosen and the branch opened."
+  }
+ ]
+}
